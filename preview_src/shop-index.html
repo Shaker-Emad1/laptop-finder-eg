@@ -17,9 +17,9 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .wrap{max-width:1240px;margin:auto;padding:0 14px}
 /* header */
 header{position:sticky;top:0;z-index:30;background:var(--brand);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18)}
-.top{display:flex;align-items:center;gap:12px;padding:10px 0}
+.top{display:flex;align-items:center;gap:12px;padding-block:10px}
 .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;white-space:nowrap}.logo i{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#fff;color:var(--brand)}
-.search{flex:1;position:relative;min-width:0}.search input{width:100%;border:0;border-radius:12px;padding:12px 44px 12px 14px;font:inherit;font-size:15px;background:#fff;color:#17262a;outline:0}
+.search{flex:1;position:relative;min-width:0}.search input{width:100%;border:0;border-radius:12px;padding:12px 14px;padding-inline-start:52px;text-overflow:ellipsis;font:inherit;font-size:15px;background:#fff;color:#17262a;outline:0}
 .search .go{position:absolute;inset-inline-start:6px;top:5px;bottom:5px;width:40px;border:0;border-radius:9px;background:var(--deal);color:#fff;display:grid;place-items:center}
 .sug{position:absolute;inset-inline:0;top:calc(100% + 6px);background:var(--card);color:var(--ink);border-radius:14px;box-shadow:var(--sh);overflow:hidden;display:none;border:1px solid var(--line)}
 .sug a{display:flex;gap:10px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);font-size:14px}.sug a:last-child{border:0}.sug a:hover{background:var(--mist)}.sug img{width:38px;height:38px;object-fit:contain;background:#fff;border-radius:8px}.sug b{margin-inline-start:auto;color:var(--ac);white-space:nowrap}
@@ -93,6 +93,9 @@ footer{margin-top:40px;background:var(--card);border-top:1px solid var(--line);p
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .ban:before{content:"";position:absolute;inset-inline-end:-60px;top:-70px;width:340px;height:340px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath fill='%23f4a261' fill-opacity='.35' d='M44.7,-58.6C57.5,-48.6,67.1,-34.2,70.8,-18.5C74.5,-2.8,72.3,14.2,64.1,27.6C55.9,41,41.7,50.8,26.6,57.4C11.5,64,-4.5,67.4,-20.3,64.2C-36.1,61,-51.7,51.2,-60.2,37.2C-68.7,23.2,-70.1,5,-65.3,-10.5C-60.5,-26,-49.5,-38.8,-37,-48.9C-24.5,-59,-10.6,-66.4,2.9,-70C16.4,-73.6,31.9,-68.6,44.7,-58.6Z' transform='translate(100 100)'/%3E%3C/svg%3E") center/contain no-repeat;z-index:0}
 .ban{box-shadow:inset 0 -60px 80px -60px rgba(233,196,106,.25)}
+.top{gap:10px}.search{min-width:0}.search input{height:46px;padding-block:0}.search .go{width:38px;inset-inline-start:4px;top:4px;bottom:4px}
+@media(max-width:600px){.top{gap:8px;padding-block:8px}.logo i{width:32px;height:32px}.hbtn{padding:0;width:42px;height:42px;justify-content:center;flex:none}.logo{flex:none}.search input{font-size:14px}}
+.ban .art{display:none!important}
 </style></head><body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
 <symbol id="i-lap" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/></symbol><symbol id="i-ph" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol><symbol id="i-tab" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M11 18h2"/></symbol>
@@ -101,7 +104,7 @@ footer{margin-top:40px;background:var(--card);border-top:1px solid var(--line);p
 </svg>
 <header><div class="wrap top">
 <a class="logo" href="#/"><i><svg class="i"><use href="#i-lap"/></svg></i><b><span>لاب توب مصر</span></b></a>
-<form class="search" id="sf" autocomplete="off"><input id="q" placeholder="دور على لابتوب أو موبايل... مثلا lenovo 16gb" aria-label="بحث"><button class="go" aria-label="بحث"><svg class="i"><use href="#i-se"/></svg></button><div class="sug" id="sug"></div></form>
+<form class="search" id="sf" autocomplete="off"><input id="q" placeholder="ابحث عن لابتوب أو موبايل" aria-label="بحث"><button class="go" aria-label="بحث"><svg class="i"><use href="#i-se"/></svg></button><div class="sug" id="sug"></div></form>
 <button class="hbtn" id="hchat"><svg class="i"><use href="#i-bot"/></svg><span>المساعد</span></button>
 
 </div><nav class="cats"><div class="wrap" id="cats"></div></nav></header>
@@ -130,7 +133,7 @@ function card(x){const n=x.of.length;return`<a class="card" href="#/p/${encodeUR
 function rowSec(t,list,href,cls){if(!list.length)return"";return`<section class="sec"><div class="sh ${cls||""}"><h2>${t}</h2>${href?`<a href="${href}">شوف الكل ›</a>`:""}</div><div class="row">${list.slice(0,14).map(card).join("")}</div></section>`}
 const asc=(a,f)=>[...a].sort((p,q)=>f(p)-f(q));
 function home(){
- const lap=ALL.laptop,deals=asc(P.filter(x=>x.disc>=8&&x.disc<=35),x=>-x.disc),gam=asc(lap.filter(x=>x.gam&&/RTX|GTX/i.test(x.a.gpu||"")&&x.p<45000),x=>x.p),stud=asc(lap.filter(x=>+x.a.ram>=8&&x.p<20000&&!/used/.test(x.a.c||"")),x=>x.p),ph=asc(ALL.phone.filter(x=>x.of.length),x=>x.p);
+ const lap=ALL.laptop,deals=asc([...ALL.laptop,...ALL.phone,...ALL.tablet].filter(x=>x.disc>=8&&x.disc<=25),x=>-x.disc),gam=asc(lap.filter(x=>x.gam&&/RTX|GTX/i.test(x.a.gpu||"")&&x.p<45000),x=>x.p),stud=asc(lap.filter(x=>+x.a.ram>=8&&x.p<20000&&!/used/.test(x.a.c||"")),x=>x.p),ph=asc(ALL.phone.filter(x=>x.of.length),x=>x.p);
  const rv=RV.map(id=>P.find(x=>x.id===id)).filter(Boolean);
  $("#app").innerHTML=`<div class="hero"><div class="ban"><h1>مش عارف تشتري إيه؟ المساعد يختارلك</h1><p>جاوب كام سؤال بسيط وهو يرشحلك أنسب 5 لابتوبات بأسعار المحلات الحقيقية النهاردة.</p><button class="btn" onclick="openChat()">${ic("bot")}ابدأ المحادثة</button><svg class="art" viewBox="0 0 340 230" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="62" y="24" width="216" height="140" rx="14" fill="rgba(255,255,255,.12)"/><path d="M92 128l30-34 24 22 20-18 38 30"/><circle cx="214" cy="72" r="9" fill="#fff" stroke="none"/><path d="M34 176h272l-18 22a10 10 0 0 1-8 4H60a10 10 0 0 1-8-4z" fill="rgba(255,255,255,.12)"/></svg></div>
  <div class="side"><a class="tile" href="#/l/laptop"><img src="img-laptop.webp" alt=""><span>لابتوبات</span></a><a class="tile" href="#/l/phone"><img src="img-phone.webp" alt=""><span>موبايلات</span></a><a class="tile" href="#/l/part"><img src="img-ram.webp" alt=""><span>قطع كمبيوتر</span></a></div></div>
@@ -180,7 +183,7 @@ let CP={},CS=null,BUSY=false;
 function openChat(){$("#chat").classList.add("open");if(!CS)cstart()}$("#fab").onclick=openChat;$("#hchat").onclick=openChat;$("#cx").onclick=()=>$("#chat").classList.remove("open");
 function say(t,c){const d=document.createElement("div");d.className="m "+c;d.textContent=t;$("#log").appendChild(d);$("#log").scrollTop=1e6}
 function mini(pk){pk.forEach(p=>{const x=P.find(y=>y.id==="l"+(ALL.laptop.length&&0)||0)});}
-async function api(b){const r=await fetch("https://laptop-finder-eg.pages.dev/api/chat",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)});return r.json()}
+async function api(b){const r=await fetch("/api/chat",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)});return r.json()}
 function chips(n){$("#qc").innerHTML="";((n&&n.chips)||[]).forEach(c=>{const b=document.createElement("button");b.textContent=c.l;b.onclick=()=>ans(c.l,c.v);$("#qc").appendChild(b)})}
 function showPicks(pk){const raw=window._raw||{};pk.forEach(p=>{const x=raw[p.id];if(!x)return;const d=document.createElement("a");d.className="mini";d.href="#/p/l"+x.m;d.onclick=()=>$("#chat").classList.remove("open");d.innerHTML=`<img src="${esc(x.im)}" alt="" referrerpolicy="no-referrer"><span><b>${esc(x.t.slice(0,70))}</b><small>${esc(p.reason||"")}</small><b style="color:var(--ac)">${fmt(x.p)} جنيه</b></span>`;$("#log").appendChild(d)});$("#log").scrollTop=1e6}
 async function handle(j){CP=j.profile||CP;if(j.reply)say(j.reply,"a");if(j.picks&&j.picks.length)showPicks(j.picks);if(j.next){CS=j.next.key;if(j.next.q&&(j.side||!(j.picks&&j.picks.length)))say(j.next.q,"a");chips(j.next)}}

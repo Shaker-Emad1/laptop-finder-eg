@@ -95,6 +95,7 @@ footer{margin-top:40px;background:var(--card);border-top:1px solid var(--line);p
 .ban{box-shadow:inset 0 -60px 80px -60px rgba(233,196,106,.25)}
 .top{gap:10px}.search{min-width:0}.search input{height:46px;padding-block:0}.search .go{width:38px;inset-inline-start:4px;top:4px;bottom:4px}
 @media(max-width:600px){.top{gap:8px;padding-block:8px}.logo i{width:32px;height:32px}.hbtn{padding:0;width:42px;height:42px;justify-content:center;flex:none}.logo{flex:none}.search input{font-size:14px}}
+.ban .art{display:none!important}
 </style></head><body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
 <symbol id="i-lap" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/></symbol><symbol id="i-ph" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol><symbol id="i-tab" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M11 18h2"/></symbol>
@@ -132,7 +133,7 @@ function card(x){const n=x.of.length;return`<a class="card" href="#/p/${encodeUR
 function rowSec(t,list,href,cls){if(!list.length)return"";return`<section class="sec"><div class="sh ${cls||""}"><h2>${t}</h2>${href?`<a href="${href}">شوف الكل ›</a>`:""}</div><div class="row">${list.slice(0,14).map(card).join("")}</div></section>`}
 const asc=(a,f)=>[...a].sort((p,q)=>f(p)-f(q));
 function home(){
- const lap=ALL.laptop,deals=asc(P.filter(x=>x.disc>=8&&x.disc<=35),x=>-x.disc),gam=asc(lap.filter(x=>x.gam&&/RTX|GTX/i.test(x.a.gpu||"")&&x.p<45000),x=>x.p),stud=asc(lap.filter(x=>+x.a.ram>=8&&x.p<20000&&!/used/.test(x.a.c||"")),x=>x.p),ph=asc(ALL.phone.filter(x=>x.of.length),x=>x.p);
+ const lap=ALL.laptop,deals=asc([...ALL.laptop,...ALL.phone,...ALL.tablet].filter(x=>x.disc>=8&&x.disc<=25),x=>-x.disc),gam=asc(lap.filter(x=>x.gam&&/RTX|GTX/i.test(x.a.gpu||"")&&x.p<45000),x=>x.p),stud=asc(lap.filter(x=>+x.a.ram>=8&&x.p<20000&&!/used/.test(x.a.c||"")),x=>x.p),ph=asc(ALL.phone.filter(x=>x.of.length),x=>x.p);
  const rv=RV.map(id=>P.find(x=>x.id===id)).filter(Boolean);
  $("#app").innerHTML=`<div class="hero"><div class="ban"><h1>مش عارف تشتري إيه؟ المساعد يختارلك</h1><p>جاوب كام سؤال بسيط وهو يرشحلك أنسب 5 لابتوبات بأسعار المحلات الحقيقية النهاردة.</p><button class="btn" onclick="openChat()">${ic("bot")}ابدأ المحادثة</button><svg class="art" viewBox="0 0 340 230" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="62" y="24" width="216" height="140" rx="14" fill="rgba(255,255,255,.12)"/><path d="M92 128l30-34 24 22 20-18 38 30"/><circle cx="214" cy="72" r="9" fill="#fff" stroke="none"/><path d="M34 176h272l-18 22a10 10 0 0 1-8 4H60a10 10 0 0 1-8-4z" fill="rgba(255,255,255,.12)"/></svg></div>
  <div class="side"><a class="tile" href="#/l/laptop"><img src="img-laptop.webp" alt=""><span>لابتوبات</span></a><a class="tile" href="#/l/phone"><img src="img-phone.webp" alt=""><span>موبايلات</span></a><a class="tile" href="#/l/part"><img src="img-ram.webp" alt=""><span>قطع كمبيوتر</span></a></div></div>
