@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "note": "Requirement values below are my starting estimates, to be checked against vendors' official minimum/recommended specs (listed in SOURCES) before launch. The LLM only turns the user's Egyptian-Arabic answers into option ids; the laptops come only from the database through the scoring function.",
+  "questions": [
+    {"id":"job","ask_ar":"شغلك أو دراستك إيه؟ (طالب، مهندس، مصمم، مبرمج، موظف...)","kind":"free_or_choice",
+     "options":{"student_general":"طالب عادي","engineering":"هندسة / معماري","design_video":"تصميم / مونتاج","dev":"برمجة","office":"شغل مكتبي / أوفيس","other":"حاجة تانية"}},
+    {"id":"software","ask_ar":"بتستخدم برامج إيه كتير؟ (فوتوشوب، بريمير، أوتوكاد، ريفيت، فيجوال ستوديو، إكسل...)","kind":"free_multi",
+     "maps_to":"software_table"},
+    {"id":"games","ask_ar":"بتلعب ألعاب؟ لو أه بتلعب إيه؟ (فالورانت، فيفا، ببجي، ألعاب تقيلة...)","kind":"free_multi","maps_to":"games_table"},
+    {"id":"budget","ask_ar":"ميزانيتك كام تقريباً؟ ولو تقدر تزود شوية لو الفرق يستاهل قولي","kind":"number","fields":["budget_egp","flex_pct"]},
+    {"id":"carry","ask_ar":"هتشيله معاك كتير؟ بتحتاج بطارية تعدي اليوم؟","kind":"choice","options":{"yes":"أه كل يوم","sometimes":"أحياناً","no":"لأ مكتبي"}},
+    {"id":"condition","ask_ar":"مرتاح لجهاز استيراد أو كسر زيرو بسعر أقل؟ ولا جديد بضمان وكيل؟","kind":"choice","options":{"new_only":"جديد بضمان","imported_ok":"استيراد عادي","used_ok":"كسر زيرو / مستعمل مفحوص"}},
+    {"id":"screen","ask_ar":"تفضل شاشة صغيرة خفيفة ولا كبيرة؟","kind":"choice","options":{"small":"13-14","mid":"15-16","big":"17+"}}
+  ],
+  "software_table": {
+    "autocad|revit|3ds max|solidworks|اوتوكاد|ريفيت": {"ram_min":16,"gpu":"dedicated_mid","cpu_min_tier":7,"ssd_min":512},
+    "premiere|after effects|davinci|مونتاج": {"ram_min":16,"gpu":"dedicated_mid","cpu_min_tier":7,"ssd_min":512},
+    "photoshop|illustrator|فوتوشوب|اليستريتور": {"ram_min":16,"gpu":"integrated_ok","cpu_min_tier":6,"ssd_min":512},
+    "android studio|docker|visual studio|vs code|برمجة|intellij": {"ram_min":16,"gpu":"integrated_ok","cpu_min_tier":6,"ssd_min":512},
+    "excel|word|office|اكسل|اوفيس": {"ram_min":8,"gpu":"integrated_ok","cpu_min_tier":4,"ssd_min":256}
+  },
+  "games_table": {
+    "valorant|cs2|csgo|league|fortnite|فالورانت|ببجي|pubg": {"gpu":"dedicated_entry","ram_min":16},
+    "gta|cyberpunk|elden|rdr2|ألعاب تقيلة|ألعاب حديثة": {"gpu":"dedicated_high","ram_min":16},
+    "fifa|fc 24|fc 25|فيفا|minecraft|ماين كرافت": {"gpu":"integrated_or_entry","ram_min":8}
+  },
+  "gpu_levels": {"integrated_ok":0,"integrated_or_entry":0,"dedicated_entry":"GTX1650|RTX2050|RTX3050|RTX4050","dedicated_mid":"RTX3050|RTX4050|RTX4060","dedicated_high":"RTX4060|RTX4070|RTX5060+"},
+  "rules": [
+    "Always combine requirements by taking the strictest value across answers (max of ram_min, ssd_min, cpu tier; highest GPU level).",
+    "If budget cannot satisfy the requirements, say so with numbers and show the closest options, never invent a laptop or spec.",
+    "If an answer is unclear, ask one follow-up in Egyptian Arabic; max 7 questions total; always offer 'مش عارف' which falls back to a safe general profile.",
+    "Used/imported never hidden: shown with a label and the score penalty explained."
+  ],
+  "llm_contract": {
+    "input": "user's free Egyptian-Arabic answer + the question id",
+    "output_json": {"question_id":"str","values":"option ids and numbers only","confidence":"0-1","clarify_ar":"str|null"},
+    "forbidden": ["recommending laptops directly","stating any spec or price not present in the data passed in"]
+  }
+}

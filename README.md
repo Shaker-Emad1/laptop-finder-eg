@@ -9,3 +9,6 @@ Collects laptop listings from Egyptian online stores that expose them openly, cl
 - `.github/workflows/daily.yml`: runs daily on GitHub Actions (free).
 
 Stores: see `domains_known.txt`, `domains_discovered.txt`. Blocked/unreachable stores are reported in `out/stores_v2.json` after each run.
+
+## AI chat design (Egyptian Arabic, personal questions)
+`chat/flow.json` defines the question flow ("شغلك إيه؟ بتلعب إيه؟ بتستخدم برامج إيه؟"), how each answer maps to hard requirements (RAM, SSD, CPU tier, GPU level), and the contract for the LLM: it only converts free text to structured values, laptops come only from the database through `score.py`, and the one-sentence reason is generated from the stored score numbers.
