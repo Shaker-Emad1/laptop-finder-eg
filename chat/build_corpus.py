@@ -266,6 +266,38 @@ for step in ["use", "fac", "year", "games", "apps", "screen", "carry", "battery"
             g = None
         V(txt, g, step, p_fr=0.15)
 
+# ---- mobile flow (cat_phone.json brands/prices) ----
+DEV=[("phone",["موبايل","موبيل","هاتف","تليفون","موبايلات"]),("laptop",["لابتوب","لاب توب","نوت بوك"])]
+for val,names in DEV:
+    for nm in names:
+        for tp in ["عايز {}","محتاج {}","{}","بدور على {}","عايزة {}","أنا عايز أشتري {}"]:
+            V(tp.format(nm), val, "device", p_fr=0.15)
+PBRANDS=[("apple",["ابل","ايفون","apple","iphone"]),("samsung",["سامسونج","samsung","جالاكسي"]),
+         ("xiaomi",["شاومي","xiaomi","ريدمي","بوكو"]),("realme",["ريلمي","realme"]),("oppo",["اوبو","oppo"]),
+         ("infinix",["انفينكس","infinix"]),("honor",["هونر","honor"]),("vivo",["فيفو","vivo"]),
+         ("any",["مش فارق","اي ماركة"])]
+for val,names in PBRANDS:
+    for nm in names:
+        for tp in ["{}","عايز {}","بحب {}","أفضل {}"]:
+            V(tp.format(nm), val, "mbrand", p_fr=0.25)
+for st in ["64","128","256","512"]:
+    for tp in ["{}","{} جيجا","مساحة {}"]:
+        V(tp.format(st), st, "mstorage", p_ty=0.15)
+V("مش فارق","any","mstorage"); V("اي مساحة","any","mstorage")
+for txt,g in [("ايوه 5G","5g"),("5g","5g"),("لازم 5G","5g"),("مش شرط","any"),("لا","any"),("4g عادي","any"),("مش فارق","any")]:
+    V(txt,g,"mnet")
+for txt,g in [("الكاميرا","camera"),("كاميرا كويسة","camera"),("التصوير","camera"),("بحب اصور","camera"),
+              ("الألعاب","gaming"),("ببجي","gaming"),("اللعب","gaming"),("جيمنج","gaming"),
+              ("البطارية","battery"),("بطارية تعيش","battery"),("الشحن","battery"),
+              ("متوازن","bal"),("كل حاجة","bal"),("عادي","bal")]:
+    for tp in ["{}","{}"+ " لو سمحت"]:
+        V(tp.format(txt), g, "mprio", p_fr=0.15)
+for i in range(400):
+    v=R.choice([6000,8000,10000,12000,15000,18000,20000,25000,30000,40000,50000])
+    k=v//1000
+    form=R.choice([str(v),f"{k} الف",f"{k} ألف",f"ميزانيتي {k} الف",f"بحدود {k} الف",f"{k}k"])
+    V(form, v, "mbudget", p_ty=0)
+
 # top-up to TOTAL with more game/app combos and budgets
 target_syn = TOTAL - n_lic - n_real
 while sum(1 for r in rows if r["source"] == "synthetic") < target_syn:
@@ -283,7 +315,7 @@ with open(OUT, "w", encoding="utf-8") as f:
         f.write(json.dumps(r, ensure_ascii=False) + "\n")
 
 # ---- retrieval bank for the worker: deduped [step, text, gold] for flow steps with simple gold ----
-FLOW_STEPS = {"use", "fac", "year", "brand", "screen", "carry", "battery", "cond", "budget"}
+FLOW_STEPS = {"use", "fac", "year", "brand", "screen", "carry", "battery", "cond", "budget", "device", "mbrand", "mstorage", "mnet", "mprio"}
 seen, bank = set(), []
 for r in rows:
     if r["step"] not in FLOW_STEPS or r["gold"] in (None, "ALL") or isinstance(r["gold"], dict):

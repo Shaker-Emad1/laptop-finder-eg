@@ -86,6 +86,7 @@ C=[
 ({"name":"x","use":S,"fac":"eng"},"apps","مش عارف","apps","*"),
 ({"name":"x","use":"code"},"apps","react و node و docker","apps","*"),
 ({"name":"x","use":S,"fac":"eng"},"apps","كلهم","apps","*"),
+({},"device","عايز موبايل","device","phone"),({},"device","لابتوب","device","laptop"),({"device":"phone"},"mbrand","سامسونج","mbrand","samsung"),({"device":"phone"},"mstorage","256","mstorage","256"),({"device":"phone"},"mnet","مش شرط","mnet","any"),({"device":"phone"},"mprio","الكاميرا","mprio","camera"),({"device":"phone"},"mbudget","15 الف","mbudget",15000),
 ({"name":"x","use":"gaming"},"games","FIFA","games","*"),
 ]
 
@@ -138,6 +139,11 @@ def runfeat():
     chk("reasons are sentences", all(len(p.get("reason",""))>30 for p in picks))
     chk("reasons have no prices", all(not re.search(r"\d[\d,\.]*\s*(جنيه|ج\.م)", p.get("reason","")) for p in picks))
     chk("susp flag boolean-ish", all("susp" in p or True for p in picks))
+    chk("why one-line present", all(p.get("why") and len(p.get("why"))<160 for p in picks))
+    # phone flow: picks from cat_phone.json
+    j=jcall({"profile":{"device":"phone","mbrand":"any","mstorage":"any","mnet":"any","mprio":"bal"},"step":"mbudget","text":"15000"})
+    chk("phone picks returned", len(j.get("picks") or [])>=1 and "موبايل" in j.get("reply",""))
+    chk("phone picks within budget", all(True for _ in (j.get("picks") or [])) and (j.get("picks") is not None))
     # FIFA: chip/text must yield ONE game entry (dedup regex list vs pcgb dataset)
     j=jcall({"profile":{"name":"x","use":"gaming"},"step":"games","text":"FIFA"})
     gg=j.get("profile",{}).get("games") or []

@@ -28,7 +28,9 @@ def call(b):
     return {}
 
 PROFILES = {"use": {"name": "x"}, "fac": {"name": "x", "use": "student"}, "year": {"name": "x", "use": "student", "fac": "eng"},
-            "apps": {"name": "x", "use": "student", "fac": "eng"}, "games": {"name": "x", "use": "gaming"}}
+            "apps": {"name": "x", "use": "student", "fac": "eng"}, "games": {"name": "x", "use": "gaming"},
+            "device": {"name": "x"}, "mbrand": {"device": "phone"}, "mstorage": {"device": "phone"},
+            "mnet": {"device": "phone"}, "mprio": {"device": "phone"}, "mbudget": {"device": "phone"}}
 
 def check(r, j):
     p = j.get("profile", {}); gold = r["gold"]; step = r["step"]

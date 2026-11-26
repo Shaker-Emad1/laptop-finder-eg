@@ -5,14 +5,22 @@ let CS=null,BUSY=false,RAW=null;
 const SID=(()=>{let s=localStorage.sid;if(!s){s=Math.random().toString(36).slice(2,12)+Date.now().toString(36);localStorage.sid=s}return s})();
 function post(u,b){try{fetch(u,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({sid:SID,...b})})}catch(_){}}
 async function api(b){const r=await fetch("/api/chat",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)});if(!r.ok)throw new Error("api");return r.json()}
-async function raw(){if(RAW)return RAW;const d=await fetch("data.json").then(r=>r.json());RAW=Object.fromEntries(d.items.map(x=>[x.id,x]));return RAW}
+async function raw(){if(RAW)return RAW;const d=await fetch("data.json").then(r=>r.json());RAW=Object.fromEntries(d.items.map(x=>[x.id,x]));
+ try{const ph=await fetch("cat_phone.json").then(r=>r.json());for(const x of ph.items||[]){const o=(x.of||[]).slice().sort((a,b)=>(a.p||9e9)-(b.p||9e9))[0]||{};RAW[x.id]={id:x.id,t:x.t,im:x.im,b:x.b,k:"phone",c:"new",p:o.p||0,o:0,u:o.u||"",s:o.s||"",m:x.id,cpu:"",r:x.a&&x.a.ram||"",st:x.a&&x.a.st?x.a.st+"GB":"",gpu:x.a&&x.a.net||"",sc:""}}}catch(_){}
+ return RAW}
 const SAVE=()=>{try{sessionStorage.cs=JSON.stringify(CS)}catch(_){}};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const CONDL={new:"جديد",likely_used:"غالبًا مستعمل",used:"مستعمل",imported_new:"جديد استيراد",new_or_unspecified:"الحالة مش واضحة"};
-const SLOTO=["use","fac","year","games","apps","screen","carry","battery","brand","cond","budget"];
-const SLOT={use:"الاستخدام",fac:"الكلية",year:"السنة",games:"الألعاب",apps:"البرامج",screen:"الشاشة",carry:"الشيل",battery:"البطارية",brand:"الماركة",cond:"الحالة",budget:"الميزانية"};
+const SLOTO=["device","use","fac","year","games","apps","screen","carry","battery","brand","cond","budget","mbrand","mstorage","mnet","mprio","mbudget"];
+const SLOT={device:"الجهاز",mbrand:"الماركة",mstorage:"التخزين",mnet:"الشبكة",mprio:"الأهم",mbudget:"الميزانية",use:"الاستخدام",fac:"الكلية",year:"السنة",games:"الألعاب",apps:"البرامج",screen:"الشاشة",carry:"الشيل",battery:"البطارية",brand:"الماركة",cond:"الحالة",budget:"الميزانية"};
 const BR={lenovo:"Lenovo",hp:"HP",dell:"Dell",asus:"ASUS",apple:"Apple",msi:"MSI",acer:"Acer"};
-function slotVal(p,k){if(k==="use")return{student:"مذاكرة وكلية",office:"شغل مكتبي",code:"برمجة",design:"تصميم ومونتاج",eng:"هندسة",gaming:"ألعاب"}[p.use]||p.use;
+function slotVal(p,k){if(k==="device")return{phone:"موبايل",laptop:"لابتوب"}[p.device]||p.device;
+ if(k==="mbrand")return p.mbrand==="any"?"مش فارق":p.mbrand;
+ if(k==="mstorage")return p.mstorage==="any"?"مش فارق":p.mstorage+" جيجا";
+ if(k==="mnet")return p.mnet==="5g"?"5G":"مش شرط";
+ if(k==="mprio")return{camera:"الكاميرا",gaming:"الألعاب",battery:"البطارية",bal:"متوازن"}[p.mprio]||p.mprio;
+ if(k==="mbudget")return fmt(p.mbudget)+" جنيه";
+ if(k==="use")return{student:"مذاكرة وكلية",office:"شغل مكتبي",code:"برمجة",design:"تصميم ومونتاج",eng:"هندسة",gaming:"ألعاب"}[p.use]||p.use;
  if(k==="fac")return{eng:"هندسة",med:"طب/صيدلة",agri:"زراعة",sci:"علوم",comm:"تجارة",cs:"حاسبات",arch:"عمارة/فنون",law:"حقوق/آداب",edu:"تربية",lang:"ألسن",mass:"إعلام",tour:"سياحة"}[p.fac]||p.fac;
  if(k==="year")return({pg:"دراسات عليا"}[p.year])||("سنة "+p.year);
  if(k==="games")return(p.games||[]).map(g=>g.name).slice(0,3).join("، ");
@@ -109,7 +117,7 @@ function pickHTML(pick,i){const x=RAW[pick.id];if(!x)return"";
  const old=+x.o>x.p*1.05?`<span class="old">${fmt(+x.o)}</span>`:"";
  const sp=[x.cpu,x.r?x.r+" جيجا رام":"",x.st,x.gpu||"",x.sc?x.sc+'"':""].filter(Boolean).map(t=>`<span class="sp2">${esc(t)}</span>`).join("");
  const warn=pick.susp?`<div class="warn"> السعر ده أرخص من متوسط نفس الموديل بشكل ملحوظ. اتأكد من سمعة المحل وحالة الجهاز، ومتدفعش قبل المعاينة.</div>`:(/used/.test(x.c)?`<div class="warn">جهاز مستعمل أو غالبًا مستعمل: عاينه وجربه قبل الدفع، وقابل البائع في مكان عام.</div>`:"");
- return `<div class="pk" style="animation-delay:${i*110}ms"><div class="im" style="background-image:url('${esc(x.im||"")}')">${x.im?"":'<svg class="i" aria-hidden="true"><use href="#i-lap"/></svg>'}</div><div class="pb2"><h3>${esc(x.t.slice(0,80))}</h3><div class="row"><span class="tag">${esc(CONDL[x.c]||"")}</span><span class="tag">${esc(String(x.s).replace(/^www\./,"").replace(/\.(com|eg|store|net).*$/,""))}</span></div><div class="sps">${sp}</div><div class="why"><svg class="i" aria-hidden="true"><use href="#i-se"/></svg><span>${esc(pick.reason||"")}</span></div>${warn}<div class="row" style="justify-content:space-between"><div class="pr">${fmt(x.p)} <small style="font-size:11px">جنيه</small>${old}</div></div><div class="acts"><button class="btn sm cmp" data-id="${esc(pick.id)}">⇄ قارن</button><a class="btn sm" target="_blank" rel="noopener" href="${esc(x.u)}">افتح في المحل</a><a class="btn sec sm" href="#/p/l${esc(x.m)}" onclick="document.querySelector('#chat').classList.remove('open')">في الموقع</a></div></div></div>`}
+ return `<div class="pk" style="animation-delay:${i*110}ms"><div class="im" style="background-image:url('${esc(x.im||"")}')">${x.im?"":'<svg class="i" aria-hidden="true"><use href="#i-lap"/></svg>'}</div><div class="pb2"><h3>${esc(x.t.slice(0,80))}</h3><div class="row"><span class="tag">${esc(CONDL[x.c]||"")}</span><span class="tag">${esc(String(x.s).replace(/^www\./,"").replace(/\.(com|eg|store|net).*$/,""))}</span></div><div class="sps">${sp}</div><div class="why"><svg class="i" aria-hidden="true"><use href="#i-se"/></svg><span>${esc(pick.reason||"")}</span></div>${warn}<div class="row" style="justify-content:space-between"><div class="pr">${fmt(x.p)} <small style="font-size:11px">جنيه</small>${old}</div></div><div class="acts"><button class="btn sm cmp" data-id="${esc(pick.id)}">⇄ قارن</button><a class="btn sm" target="_blank" rel="noopener" href="${esc(x.u)}">افتح في المحل</a><a class="btn sec sm" href="${x.k==="phone"?"#/p/"+encodeURIComponent(x.id):"#/p/l"+esc(x.m)}" onclick="document.querySelector('#chat').classList.remove('open')">في الموقع</a></div></div></div>`}
 function renderPicks(picks,withRate){const l=$("#log");const d=document.createElement("div");d.className="pw";
  d.innerHTML=picks.map((p,i)=>pickHTML(p,i)).join("");
  if(withRate){d.insertAdjacentHTML("beforeend",`<div class="rate"><span>الترشيحات عجبتك؟</span>${[1,2,3,4,5].map(v=>`<button data-v="${v}" aria-label="${v} نجوم">★</button>`).join("")}</div>`)}
