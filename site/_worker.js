@@ -1,3 +1,4 @@
+import{handleAlerts}from"./alerts.js";
 // Cloudflare Pages worker: /api/chat = guided interview (code-driven flow) + Workers AI for understanding free text and warm acknowledgements.
 // Rules: prices/specs come only from data.json; the AI never writes prices; ranking is code.
 const MODEL="@cf/meta/llama-3.1-8b-instruct-fast";
@@ -288,6 +289,7 @@ async function sideChat(env,p,text,key,url){
 const INNER={
   async fetch(req,env){
     const url=new URL(req.url);globalThis.__url=req.url;
+    if(/^\/api\/(sync|push\/)/.test(url.pathname)){const ar=await handleAlerts(req,env,url);if(ar)return ar}
     if(url.pathname==="/api/save"||url.pathname==="/api/fb"){
       if(req.method!=="POST"||!env.LOGS)return Response.json({ok:false});
       let b;try{b=await req.json()}catch(e){return Response.json({ok:false},{status:400})}
@@ -378,5 +380,5 @@ const INNER={
 
 const CORS_OK=o=>/^https:\/\/([a-z0-9-]+\.)?laptop-finder-eg\.pages\.dev$/.test(o||"");
 export default{async fetch(req,env){const o=req.headers.get("origin");const api=new URL(req.url).pathname.startsWith("/api/");
- if(api&&req.method==="OPTIONS"&&CORS_OK(o))return new Response(null,{status:204,headers:{"access-control-allow-origin":o,"access-control-allow-methods":"POST,OPTIONS","access-control-allow-headers":"content-type","access-control-max-age":"86400",vary:"Origin"}});
+ if(api&&req.method==="OPTIONS"&&CORS_OK(o))return new Response(null,{status:204,headers:{"access-control-allow-origin":o,"access-control-allow-methods":"GET,POST,OPTIONS","access-control-allow-headers":"content-type","access-control-max-age":"86400",vary:"Origin"}});
  const r=await INNER.fetch(req,env);if(api&&CORS_OK(o)){const h=new Headers(r.headers);h.set("access-control-allow-origin",o);h.set("vary","Origin");return new Response(r.body,{status:r.status,headers:h})}return r}};
