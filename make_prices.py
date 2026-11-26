@@ -7,6 +7,6 @@ for x in d['items']:
 out={'l'+m:[x['p'],x['t'][:60]] for m,x in g.items()}
 for k in('phone','tablet'):
     for x in json.load(open(f'site/cat_{k}.json'))['items']:
-        if x.get('of'):out['c'+x['id']]=[min(o['p'] for o in x['of']),x['t'][:60]]
+        if x.get('of') and not x.get('na'):out['c'+x['id']]=[min(o['p'] for o in x['of']),x['t'][:60]]
 json.dump(out,open('site/prices.json','w'),ensure_ascii=False,separators=(',',':'))
 print(len(out))

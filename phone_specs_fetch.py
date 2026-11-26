@@ -12,7 +12,7 @@ def ok(u):
         rp[b]=r
     r=rp[b]
     return True if r is None else r.can_fetch(UA,u)
-n=0;skip=0;fail=0
+n=0;skip=0;fail=0;CAP=int(os.environ.get('CAP','150'))
 import os as _o
 DONE=json.load(open('data/phones/page_specs.json')) if _o.path.exists('data/phones/page_specs.json') else {}
 os.makedirs('cache/phonepages',exist_ok=True)
@@ -21,6 +21,7 @@ for x in d:
     for o in x['of'][:1]:
         u=o['u'];f='cache/phonepages/'+hashlib.md5(u.encode()).hexdigest()+'.html'
         if os.path.exists(f):continue
+        if n>=CAP:continue
         if not ok(u): skip+=1;print('robots-blocked',u);continue
         try:
             html=urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":UA}),timeout=20).read()

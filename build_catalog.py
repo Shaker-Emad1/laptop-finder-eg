@@ -17,6 +17,7 @@ def stor(t):
     out=[(int(a)*(1024 if u.lower()=='tb' else 1),u) for a,u in m]
     return out
 def key(t):
+    t=re.sub(r'(?i)^(mobile-.*?\d+\s?(?:gb|tb))\b.*$',r'\1',t)
     s=re.sub(r'\(.*?\)','',t.lower());s=re.sub(COL,'',s)
     s=re.sub(r'mobile[- ]|smartphone|dual sim|phone|\b[45]g\b|5g|4g|[-/,|]',' ',s)
     s=re.sub(r'(?:\d{1,2}\s*gb\s*ram)','',s);s=re.sub(r'\s+',' ',s).strip()
@@ -31,13 +32,13 @@ def group(items,keyf):
     for it in items:g.setdefault(keyf(it),[]).append(it)
     out=[]
     for k,v in g.items():
-        v.sort(key=lambda z:z['p']);f=v[0]
+        v.sort(key=lambda z:(z.get('ns',0),z['p']));f=v[0]
         seen=set();offers=[]
         for z in v:
-            kk=(z['s'],z['p'])
+            kk=(z['s'],z['p'],z.get('ns',0))
             if kk in seen:continue
-            seen.add(kk);offers.append({'s':z['s'],'u':z['u'],'p':z['p'],'o':z['o']})
-        out.append({'id':hashlib.md5(k.encode()).hexdigest()[:10],'t':f['t'],'im':next((z['im'] for z in v if z['im']),''),'k':f['k'],'b':f['b'],'a':f.get('a',{}),'of':offers[:8],'n':len(offers)})
+            seen.add(kk);offers.append({'s':z['s'],'u':z['u'],'p':z['p'],'o':z['o'],**({'ns':1} if z.get('ns') else {})})
+        out.append({'id':hashlib.md5(k.encode()).hexdigest()[:10],'t':f['t'],'im':next((z['im'] for z in v if z['im']),''),'k':f['k'],'b':f['b'],'a':f.get('a',{}),'of':offers[:8],'n':len(offers),**({'na':1} if all(z.get('ns') for z in v) else {})})
     return out
 def attrs(t):
     a={};s=stor(t)
@@ -57,16 +58,18 @@ def attrs(t):
 phones=[];tabs=[];parts=[];spares=[];accs=[]
 PARTCATS={'cpu','gpu','motherboard','ssd_hdd','psu','ram','case','monitor','prebuilt_pc','cooler'}
 for x in rows:
-    if x['in_stock']!='1':continue
+    ns=x['in_stock']!='1'
+    if ns and x['category']!='phone':continue
     t=x['title'];p=pnum(x['price_egp']);c=x['category']
     if p<=0:continue
     isacc=bool(ACC.search(t))
-    if re.search(r'\bipad\b|galaxy tab|\btablet\b|\btab [a-z]?\d|lenovo tab|xiaomi pad|redmi pad|matepad',t,re.I) and not isacc and p>=2500:
+    if re.search(r'\bipad\b|galaxy tab|\btablet\b|\btab [a-z]?\d|lenovo tab|xiaomi pad|redmi pad|matepad',t,re.I) and not isacc and p>=2500 and not ns:
         it=mk(x,'tablet',brand(t,PHB+[('apple',r'ipad')]));it['a']=attrs(t);tabs.append(it);continue
     if c=='phone' and not isacc and p>=3000 and not PHX.search(t):
         b=brand(t,PHB)
         if not b or not (stor(t) or re.search(r'\b[45]g\b',t,re.I)):continue
-        it=mk(x,'phone',b);it['a']=attrs(t);phones.append(it);continue
+        it=mk(x,'phone',b);it['a']=attrs(t);it['ns']=1 if ns else 0;phones.append(it);continue
+    if ns:continue
     if c in PARTCATS:
         if PARTOK.get(c) and not re.search(PARTOK[c],t,re.I):continue
         if re.search(r'holder|bracket|support|riser|backplate|water ?block|cable|sleeve|extension|adapter|stand\b|screw|thermal|paste|bag|poster|keychain',t,re.I) and c in('gpu','cpu','ram','ssd_hdd','motherboard','psu'):continue
