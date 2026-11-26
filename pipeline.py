@@ -132,6 +132,7 @@ def run(d):
         rows=ld(r);meth=meth+"+jsonld" if meth else "jsonld"
     r["method"]=meth;r["n"]=len(rows or []);r.pop("rp",None);return r,rows
 import os,sys,threading
+os.makedirs("cache",exist_ok=True)
 def cached(d):
     f="cache/"+d+".json"
     if os.path.exists(f):
