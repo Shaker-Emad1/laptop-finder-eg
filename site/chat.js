@@ -42,8 +42,8 @@ const CSS=`
 #chat header button.hb:hover{background:var(--mist,#eef4f2)}
 #chat .pbar{height:3px;background:var(--mist,#eef4f2)}#chat .pbar i{display:block;height:100%;background:var(--brand,#1d7a74);width:4%;transition:width .4s;border-radius:99px}
 #chat .pt{font-size:11px;color:var(--mut,#6b7a77);padding:4px 12px 0;text-align:start}
-#chat .eds{display:flex;gap:5px;flex-wrap:wrap;padding:6px 12px 0}
-#chat .eds button{font-size:11px;padding:3px 9px;border-radius:99px;border:1px dashed var(--br,#cfddda);background:transparent;color:var(--mut,#5a6b68);cursor:pointer}
+#chat .eds{display:flex;gap:5px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:5px 12px 2px;flex:none;scrollbar-width:none;-webkit-overflow-scrolling:touch}#chat .eds::-webkit-scrollbar{display:none}
+#chat .eds button{font-size:11px;padding:3px 9px;border-radius:99px;border:1px dashed var(--br,#cfddda);background:transparent;color:var(--mut,#5a6b68);cursor:pointer;flex:none;white-space:nowrap}
 #chat .eds button:hover{border-color:var(--brand,#1d7a74);color:var(--brand,#1d7a74)}
 #chat .eds button b{color:var(--ink,#1c2b28);font-weight:600}
 #chat .log{gap:10px}
@@ -111,7 +111,7 @@ function addMsg(r,t,anim){const l=$("#log");if(!l)return Promise.resolve();const
  l.appendChild(d);const tx=d.querySelector(".tx");
  if(anim&&r==="a")return typeInto(tx,t);tx.textContent=t;scrollLog();return Promise.resolve()}
 async function typeInto(tx,t){tx.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';scrollLog();await sleep(420+Math.min(t.length*5,650));tx.textContent="";const step=Math.max(1,Math.ceil(t.length/55));for(let i=0;i<t.length;i+=step){tx.textContent=t.slice(0,i+step);await sleep(13)}scrollLog()}
-function renderEds(){const e=$("#eds");if(!e)return;const p=CS&&CS.profile||{};const ks=SLOTO.filter(k=>p[k]&&k!=="games"||k==="games"&&p.games&&p.games.length||k==="apps"&&p.apps&&p.apps.length);
+function renderEds(){const e=$("#eds");if(!e)return;const p=CS&&CS.profile||{};const ks=SLOTO.filter(k=>(p[k]&&k!=="games"||k==="games"&&p.games&&p.games.length||k==="apps"&&p.apps&&p.apps.length)&&!(k==="budget"&&p.device==="phone"&&p.mbudget));
  e.innerHTML="";ks.forEach(k=>{const v=slotVal(p,k);if(!v)return;const b=document.createElement("button");b.innerHTML=`${SLOT[k]}: <b>${esc(String(v).slice(0,26))}</b> ✏️`;b.title="دوس لتعديل الإجابة دي";b.onclick=()=>editSlot(k);e.appendChild(b)})}
 function pickHTML(pick,i){const x=RAW[pick.id];if(!x)return"";
  const old=+x.o>x.p*1.05?`<span class="old">${fmt(+x.o)}</span>`:"";

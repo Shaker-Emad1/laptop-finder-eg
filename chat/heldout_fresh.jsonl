@@ -1,0 +1,186 @@
+{"step": "device", "user_text": "ممكن موبايل لو سمحت", "gold": "phone", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "device", "user_text": "هاتف محمول", "gold": "phone", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "device", "user_text": "محتاج موبايل ضروري", "gold": "phone", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "device", "user_text": "لاب توب لو تكرمت", "gold": "laptop", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "device", "user_text": "عايزة لابتوب للجامعة", "gold": "laptop", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "device", "user_text": "3ayza mobile", "gold": "phone", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "device", "user_text": "law sm7t laptop", "gold": "laptop", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "device", "user_text": "موبيل حديث", "gold": "phone", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "device", "user_text": "بدور على تليفون", "gold": "phone", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "device", "user_text": "نوتبوك", "gold": "laptop", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "use", "user_text": "هشتغل جرافيك ومونتاج", "gold": "design", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "use", "user_text": "طالب في ثانوية عامة", "gold": "student", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "use", "user_text": "بكتب كود بايثون", "gold": "code", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "use", "user_text": "للعب و بس", "gold": "gaming", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "use", "user_text": "شغل اونلاين واجتماعات", "gold": "office", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "use", "user_text": "بذاكر محاسبة", "gold": "student", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "use", "user_text": "مونتاج فيديوهات يوتيوب", "gold": "design", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "use", "user_text": "برمجة تطبيقات", "gold": "code", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "use", "user_text": "العاب اونلاين", "gold": "gaming", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "use", "user_text": "افتح ايميلات واكسل", "gold": "office", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "use", "user_text": "talib gam3a", "gold": "student", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "use", "user_text": "برمجه ويب", "gold": "code", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "use", "user_text": "مذاكرة بس ويوتيوب", "gold": "student", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "use", "user_text": "تصاميم هندسية", "gold": "eng", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "use", "user_text": "جيمز اونلاين", "gold": "gaming", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "use", "user_text": "شغل محاسبة وورد", "gold": "office", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "use", "user_text": "عايز لابتوب العاب روج بحدود 50 الف", "gold": {"use": "gaming", "budget": 50000, "brand": "asus"}, "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "use", "user_text": "طالب حاسبات ومعلومات ميزانيتي 25 الف", "gold": {"use": "student", "fac": "cs", "budget": 25000}, "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "use", "user_text": "بشتغل مونتاج وتصميم ميزانيتي 60 الف", "gold": {"use": "design", "budget": 60000}, "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "use", "user_text": "مبرمج ومحتاج ديل في حدود 40 الف", "gold": {"use": "code", "budget": 40000, "brand": "dell"}, "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "fac", "user_text": "صيدلة", "gold": "med", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "fac", "user_text": "طب اسنان", "gold": "med", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "fac", "user_text": "حقوق", "gold": "law", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "fac", "user_text": "تجارة انجليزي", "gold": "comm", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "fac", "user_text": "حاسبات ومعلومات", "gold": "cs", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "fac", "user_text": "علوم", "gold": "sci", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "fac", "user_text": "زراعة", "gold": "agri", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "fac", "user_text": "تمريض", "gold": "med", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "fac", "user_text": "هندسة مدني", "gold": "eng", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "fac", "user_text": "اداب", "gold": "law", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "fac", "user_text": "عمارة", "gold": "arch", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "fac", "user_text": "اعلام", "gold": "mass", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "year", "user_text": "سنة تالتة", "gold": "3", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "year", "user_text": "تانيه", "gold": "2", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "year", "user_text": "رابعه", "gold": "4", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "year", "user_text": "امتياز", "gold": "5", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "year", "user_text": "لسه اولى", "gold": "1", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "year", "user_text": "اخر سنة", "gold": "4", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "year", "user_text": "ماجستير", "gold": "pg", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "year", "user_text": "ثالثه", "gold": "3", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "year", "user_text": "اولى", "gold": "1", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "year", "user_text": "خامسة", "gold": "5", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "games", "user_text": "جتا 5", "gold": "GTA", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "games", "user_text": "فورتنايت", "gold": "Fortnite", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "games", "user_text": "روكيت ليج", "gold": "Rocket League", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "games", "user_text": "apex legends", "gold": "Apex Legends", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "games", "user_text": "ماينكرافت", "gold": "Minecraft", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "games", "user_text": "اوفرواتش", "gold": "Overwatch", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "games", "user_text": "كاونتر سترايك", "gold": "CS", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "games", "user_text": "ليج اوف ليجندز", "gold": "League of Legends", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "games", "user_text": "ببجي", "gold": "PUBG", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "games", "user_text": "ريد ديد 2", "gold": "Red Dead Redemption", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "games", "user_text": "الدن رينج", "gold": "Elden Ring", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "games", "user_text": "فيفا 23", "gold": "FIFA", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "apps", "user_text": "اوتوكاد و ريفيت", "gold": "AutoCAD", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "apps", "user_text": "بريمير برو", "gold": "Premiere", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "apps", "user_text": "باور بي و اكسيل", "gold": "Power BI", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "apps", "user_text": "فيجما لوحدها", "gold": "Figma", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "apps", "user_text": "بايثون و جافا", "gold": "Python", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "apps", "user_text": "ماتلاب وسيميولينك", "gold": "MATLAB", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "apps", "user_text": "اس بي اس اس", "gold": "SPSS", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "apps", "user_text": "تيمز للاجتماعات", "gold": "Zoom", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "apps", "user_text": "فوتوشوب و لايتروم", "gold": "Photoshop", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "apps", "user_text": "سوليد وركس", "gold": "SolidWorks", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "apps", "user_text": "اندرويد ستوديو", "gold": "Android Studio", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "apps", "user_text": "اكسل و وورد", "gold": "Excel", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "apps", "user_text": "ويب ديفيلوبمنت", "gold": "Web", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "apps", "user_text": "يونيتي", "gold": "Unity", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "screen", "user_text": "شاشة كبيرة", "gold": "s17", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "screen", "user_text": "17 بوصه", "gold": "s17", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "screen", "user_text": "صغيرة وخفيفة", "gold": "s13", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "screen", "user_text": "متوسطة كده", "gold": "s15", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "screen", "user_text": "مش فارق الحجم", "gold": "any", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "screen", "user_text": "15 انش", "gold": "s15", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "screen", "user_text": "هههههه", "gold": null, "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "screen", "user_text": "بقولك ايه انت", "gold": null, "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "carry", "user_text": "هشيله الجامعة يوميا", "gold": "yes", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "carry", "user_text": "لا ثابت في البيت", "gold": "no", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "carry", "user_text": "نادرا ما بتحرك بيه", "gold": "no", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "carry", "user_text": "ساعات ساعات", "gold": "some", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "carry", "user_text": "دايما معايا في الشنطة", "gold": "yes", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "carry", "user_text": "في البيت على طول", "gold": "no", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "carry", "user_text": "احيان بس", "gold": "some", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "carry", "user_text": "لا خالص ثابت", "gold": "no", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "battery", "user_text": "لازم بطارية قوية", "gold": "yes", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "battery", "user_text": "عادي مش مهمة", "gold": "no", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "battery", "user_text": "مهمة جدا", "gold": "yes", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "battery", "user_text": "الشاحن هيبقى جنبي", "gold": "no", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "battery", "user_text": "اه مهمه", "gold": "yes", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "battery", "user_text": "مش فارقة خالص", "gold": "no", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "battery", "user_text": "مهم اوي الشحن", "gold": "yes", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "battery", "user_text": "مش قوي الاهمية", "gold": "no", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "brand", "user_text": "لينوفو لو سمحت", "gold": "lenovo", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "brand", "user_text": "اتش بي", "gold": "hp", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "brand", "user_text": "روج", "gold": "asus", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "brand", "user_text": "نيترو", "gold": "acer", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "brand", "user_text": "مش فارقه معايا", "gold": "any", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "brand", "user_text": "عايز ماك", "gold": "apple", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "brand", "user_text": "ديل", "gold": "dell", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "brand", "user_text": "ايسر", "gold": "acer", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "brand", "user_text": "ههههه", "gold": null, "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "brand", "user_text": "بقولك ايه انت", "gold": null, "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "cond", "user_text": "جديد طبعا", "gold": "new", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "cond", "user_text": "مستعمل ينفع", "gold": "used", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "cond", "user_text": "زيرو بس", "gold": "new", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "cond", "user_text": "يوزد مستعمل", "gold": "used", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "cond", "user_text": "الاتنين ينفعوا", "gold": "any", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "cond", "user_text": "ولا يهمك", "gold": null, "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "cond", "user_text": "استيراد", "gold": "used", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "cond", "user_text": "بكر", "gold": "new", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "budget", "user_text": "25000", "gold": 25000, "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "budget", "user_text": "بحدود 60 الف", "gold": 60000, "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "budget", "user_text": "30k", "gold": 30000, "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "budget", "user_text": "ميزانيتي 45 الف", "gold": 45000, "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "budget", "user_text": "معايا 50 الف", "gold": 50000, "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "budget", "user_text": "حوالي 35 الف", "gold": 35000, "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "budget", "user_text": "70000", "gold": 70000, "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "budget", "user_text": "19 الف", "gold": 19000, "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "budget", "user_text": "42 الف", "gold": 42000, "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "budget", "user_text": "150 الف", "gold": 150000, "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "budget", "user_text": "9000", "gold": 9000, "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "budget", "user_text": "مش عارف كام", "gold": null, "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "budget", "user_text": "55 الف", "gold": 55000, "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "budget", "user_text": "110000", "gold": 110000, "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mbrand", "user_text": "شاومي", "gold": "xiaomi", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mbrand", "user_text": "انفينكس", "gold": "infinix", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mbrand", "user_text": "هونر", "gold": "honor", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mbrand", "user_text": "فيفو", "gold": "vivo", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mbrand", "user_text": "ايفون بس", "gold": "apple", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mbrand", "user_text": "ريلمي", "gold": "realme", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mbrand", "user_text": "مش فارق الماركة", "gold": "any", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mbrand", "user_text": "سامسونج طبعا", "gold": "samsung", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mstorage", "user_text": "256 جيجا", "gold": "256", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mstorage", "user_text": "128", "gold": "128", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mstorage", "user_text": "512", "gold": "512", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mstorage", "user_text": "1 تيرا", "gold": "1024", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mstorage", "user_text": "مش فارقة المساحة", "gold": "any", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mstorage", "user_text": "64 جيجا تكفي", "gold": "64", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mstorage", "user_text": "ههه", "gold": null, "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mstorage", "user_text": "256 جيجا لو سمحت", "gold": "256", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mnet", "user_text": "5g طبعا", "gold": "5g", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mnet", "user_text": "لازم فايف جي", "gold": "5g", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mnet", "user_text": "لا مش شرط", "gold": "any", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mnet", "user_text": "4g يكفي", "gold": "any", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mnet", "user_text": "g5", "gold": "5g", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mnet", "user_text": "ايوه خمسة جي", "gold": "5g", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mnet", "user_text": "مش فارقة", "gold": "any", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mnet", "user_text": "مش مهمة", "gold": "any", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mprio", "user_text": "كاميرا للتصوير", "gold": "camera", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mprio", "user_text": "ببجي و جيمينج", "gold": "gaming", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mprio", "user_text": "بطارية تعيش اليوم", "gold": "battery", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mprio", "user_text": "متوازن كده", "gold": "bal", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mprio", "user_text": "اصور فيديوهات", "gold": "camera", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mprio", "user_text": "العاب تقيلة", "gold": "gaming", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mprio", "user_text": "شحن يقعد", "gold": "battery", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mprio", "user_text": "كل حاجة مع بعض", "gold": "bal", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mprio", "user_text": "هههه", "gold": null, "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mprio", "user_text": "التصوير اهم", "gold": "camera", "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mbudget", "user_text": "15000", "gold": 15000, "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mbudget", "user_text": "20 الف", "gold": 20000, "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mbudget", "user_text": "10k", "gold": 10000, "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mbudget", "user_text": "بحدود 25 الف", "gold": 25000, "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mbudget", "user_text": "ميزانيتي للموبايل 30 الف", "gold": 30000, "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mbudget", "user_text": "8000 جنيه", "gold": 8000, "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mbudget", "user_text": "6000", "gold": 6000, "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mbudget", "user_text": "45000", "gold": 45000, "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mbudget", "user_text": "مش عارف", "gold": null, "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mbudget", "user_text": "50k", "gold": 50000, "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mbudget", "user_text": "12 الف", "gold": 12000, "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "mbudget", "user_text": "35 الف", "gold": 35000, "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "side", "user_text": "عندكم ضمان؟", "gold": null, "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "side", "user_text": "التوصيل بياخد وقت قد ايه؟", "gold": null, "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "side", "user_text": "فين الفروع؟", "gold": null, "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "side", "user_text": "بتقسطوا؟", "gold": null, "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "side", "user_text": "فيه خصم للطلبة؟", "gold": null, "kind": "flow", "source": "heldout-fresh", "split": "heldout"}
+{"step": "side", "user_text": "ايه طرق الدفع؟", "gold": null, "kind": "flow", "source": "heldout-fresh", "split": "heldout"}

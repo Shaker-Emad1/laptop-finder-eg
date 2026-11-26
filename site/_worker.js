@@ -16,7 +16,7 @@ const norm=s=>{let t=String(s||"").replace(/[\u064B-\u0652\u0640]/g,"").replace(
 
 // ---------- games: approximate GPU tier from publishers' recommended specs (1 integrated ok, 2 GTX1650/RTX3050 class, 3 RTX4050-4060 class, 4 RTX4070+ class) ----------
 const GAMES=[
-["fifa|fc ?2|fc ?2[0-9]|ea fc|فيفا|اي ايه اف سي|efootball|pes|بيس",1,"FIFA/EA FC"],["valorant|فالورانت|فالورنت",1,"Valorant"],["cs ?2|csgo|counter|كاونتر",1,"CS2"],["league of legends|lol |ليج اوف|ليج",1,"League of Legends"],["minecraft|ماينكرافت|ماين كرافت",1,"Minecraft"],["roblox|روبلوكس",1,"Roblox"],["rocket league|روكيت",1,"Rocket League"],["free ?fire|فري فاير",1,"Free Fire"],["dota|دوتا",1,"Dota 2"],["fortnite|فورت نايت|فورتنايت",2,"Fortnite"],["pubg|ببجي",2,"PUBG"],["gta ?5|gta ?v|gta|جتا|جي تي اي|جراند ثفت|grand theft",2,"GTA V"],["apex|ايبكس",2,"Apex"],["overwatch|اوفرواتش",2,"Overwatch 2"],["rainbow|ريمبو|r6",2,"Rainbow Six"],["warzone|call of duty|cod|كول اوف|كود",3,"Call of Duty"],["cyberpunk|سايبر",3,"Cyberpunk 2077"],["red dead|rdr|ريد ديد",3,"Red Dead 2"],["elden|ايلدن",3,"Elden Ring"],["hogwarts|هوجورتس|هاري بوتر",3,"Hogwarts Legacy"],["witcher|ويتشر",3,"Witcher 3"],["forza|فورزا",3,"Forza"],["god of war|جود اوف وور",3,"God of War"],["spider|سبايدر",3,"Spider-Man"],["last of us|لاست اوف",3,"The Last of Us"],["black myth|wukong|وكونج",4,"Black Myth: Wukong"],["alan wake|الان ويك",4,"Alan Wake 2"],["gta ?6|gta ?vi",4,"GTA VI"]];
+["fifa|fc ?2|fc ?2[0-9]|ea fc|فيفا|اي ايه اف سي|efootball|pes|بيس",1,"FIFA/EA FC"],["valorant|فالورانت|فالورنت",1,"Valorant"],["cs ?2|csgo|counter|كاونتر",1,"CS2"],["league of legends|lol |ليج اوف|ليج",1,"League of Legends"],["minecraft|ماينكرافت|ماين كرافت",1,"Minecraft"],["roblox|روبلوكس",1,"Roblox"],["rocket league|روكيت",1,"Rocket League"],["free ?fire|فري فاير",1,"Free Fire"],["dota|دوتا",1,"Dota 2"],["fortnite|فورت نايت|فورتنايت",2,"Fortnite"],["pubg|ببجي",2,"PUBG"],["gta ?5|gta ?v|gta|جتا|جي تي اي|جراند ثفت|grand theft",2,"GTA V"],["apex|ايبكس",2,"Apex"],["overwatch|اوفرواتش",2,"Overwatch 2"],["rainbow|ريمبو|r6",2,"Rainbow Six"],["warzone|call of duty|cod|كول اوف|كود",3,"Call of Duty"],["cyberpunk|سايبر",3,"Cyberpunk 2077"],["red dead|rdr|ريد ديد",3,"Red Dead 2"],["elden|ايلدن|الدن ?رينج|الدن",3,"Elden Ring"],["hogwarts|هوجورتس|هاري بوتر",3,"Hogwarts Legacy"],["witcher|ويتشر",3,"Witcher 3"],["forza|فورزا",3,"Forza"],["god of war|جود اوف وور",3,"God of War"],["spider|سبايدر",3,"Spider-Man"],["last of us|لاست اوف",3,"The Last of Us"],["black myth|wukong|وكونج",4,"Black Myth: Wukong"],["alan wake|الان ويك",4,"Alan Wake 2"],["gta ?6|gta ?vi",4,"GTA VI"]];
 function findGames(t){const n=" "+norm(t)+" ";const out=[];for(const [re,tier,name] of GAMES){if(new RegExp(re).test(n))out.push({name,tier})}return out}
 
 // apps/software/majors -> [regex, level 1-3, min RAM GB, GPU tier needed (0 none,2 GTX,4 RTX4060+), name] (approximate, from vendors' recommended specs; AI estimates are labeled)
@@ -46,7 +46,7 @@ law:[["عادي|word|pdf|مذاكره|بحث|zoom",1,8,0,"Word وPDF ومذاك�
 };
 const FACQ={eng:"أنهي برامج هندسية هتحتاجها فعلًا؟ (AutoCAD، Revit، SolidWorks، MATLAB، ETABS، ANSYS...)",med:"كليات الطب غالبًا احتياجها خفيف  هتحتاج إيه غير المحاضرات وPDF؟ (SPSS للأبحاث، تشريح 3D وصور أشعة، مونتاج).",agri:"هتحتاج برامج زي ArcGIS/QGIS للخرائط، أو SPSS وR للإحصاء، ولا مذاكرة وأبحاث عادية؟",sci:"في كلية العلوم بتحتاج إيه؟ (SPSS، MATLAB، Python/R، ChemDraw/Gaussian، LaTeX...)",comm:"في التجارة بتحتاج إيه؟ (Excel متقدم، ERP/SAP، Power BI، SPSS، برامج محاسبة...)",cs:"بتشتغل بإيه في الحاسبات؟ (ويب، Python وداتا، ذكاء اصطناعي، Android، Docker/VMs، Unity...)",arch:"في العمارة والفنون البرامج تقيلة  هتستخدم إيه؟ (Revit، AutoCAD، Lumion، SketchUp، 3ds Max، Photoshop...)",law:"في كليتك غالبًا الاحتياج خفيف. هتحتاج إيه؟ (Word وPDF ومذاكرة، ولا تصميم ومونتاج؟)"};
 const FACCH={eng:["AutoCAD","Revit","SolidWorks","MATLAB","ETABS/SAP","ANSYS"],med:["PDF ومحاضرات","SPSS وأبحاث","تشريح 3D وأشعة"],agri:["ArcGIS/QGIS","SPSS/R","مذاكرة وأبحاث"],sci:["SPSS","MATLAB","Python/R","ChemDraw","LaTeX"],comm:["Excel متقدم","ERP/SAP","Power BI","SPSS","برامج محاسبة"],cs:["ويب","Python وداتا","ذكاء اصطناعي","Android","Docker/VMs"],arch:["Revit","AutoCAD","Lumion","SketchUp","3ds Max","Photoshop"],law:["Word وPDF ومذاكرة","تصميم ومونتاج"]};
-const FACKW=[["eng",/هندس/],["med",/طب|صحي|صيدل|اسنان|تمريض|علاج طبيعي|بيطر/],["agri",/زراع/],["sci",/علوم|فيزياء|كيميا|احياء|جيولوج/],["comm",/تجار|محاسب|اقتصاد|ادار/],["cs",/حاسب|معلومات|ذكاء|برمج/],["arch",/عمار|فنون|تصميم|ديكور|جميل/],["law",/حقوق|اداب|اعلام|لغات|تربي|خدم|سياس/]];
+const FACKW=[["eng",/هندس/],["med",/طب|صحي|صيدل|اسنان|تمريض|علاج طبيعي|بيطر/],["agri",/زراع/],["sci",/(^|[^ء-ي])علوم([^ء-ي]|$)|فيزياء|كيميا|احياء|جيولوج/],["comm",/تجار|محاسب|اقتصاد|ادار/],["cs",/حاسب|معلومات|ذكاء|برمج/],["arch",/عمار|فنون|تصميم|ديكور|جميل/],["law",/حقوق|اداب|اعلام|لغات|تربي|خدم|سياس/]];
 
 // ---- coverage expansion (approximate, from vendors' recommended specs / typical curricula; same format [regex, level, minRAM, gpuTier, name]) ----
 const X_SWF={
@@ -60,7 +60,7 @@ arch:[["rhino|رينو|grasshopper|جراسهوبر",3,32,4,"Rhino/Grasshopper"]
 law:[["endnote|zotero|مراجع|ورقه بحثيه|turnitin|اقتباس",1,8,0,"Zotero/EndNote (بحث)"],["premiere|davinci|capcut|مونتاج|اخراج|اذاعه|تلفزيون|بودكاست|audition|اديشن",2,16,0,"مونتاج صوت وفيديو"],["indesign|انديزاين|canva|كانفا|جرافيك",2,16,0,"InDesign/Canva"],["nvivo|atlas|تحليل نوعي|maxqda",1,8,0,"NVivo (تحليل نوعي)"],["ترجمه|trados|memoq|cat tool",1,8,0,"Trados/MemoQ (ترجمة)"]]
 };
 Object.entries(X_SWF).forEach(([k,v])=>{SWF[k]=(SWF[k]||[]).concat(v)});
-const COMMON_APPS=[["power ?bi|باور ?بي",2,16,0,"Power BI"],["excel|اكسل|اكسيل",1,8,0,"Excel"],["word|وورد|pdf",1,8,0,"Word/PDF"],["zoom|زوم|teams|تيمز|ميتينج|اجتماع",1,8,0,"Zoom/Teams"],["spss|اس بي اس اس|احصاء",1,8,0,"SPSS"],["vs ?code|في اس كود|visual studio",1,8,0,"VS Code"],["matlab|ماتلاب",2,16,0,"MATLAB"]];
+const COMMON_APPS=[["power ?bi|باور ?بي",2,16,0,"Power BI"],["excel|اكسل|اكسيل",1,8,0,"Excel"],["word|وورد|pdf",1,8,0,"Word/PDF"],["zoom|زوم|ز وم|teams|تيمز|ميتينج|اجتماع",1,8,0,"Zoom/Teams"],["spss|اس بي اس اس|ا سبي اس اس|سبي اس|احصاء",1,8,0,"SPSS"],["vs ?code|في اس كود|visual studio",1,8,0,"VS Code"],["matlab|ماتلاب",2,16,0,"MATLAB"],["photoshop|فوتو ?شوب",2,16,2,"Adobe Photoshop"],["figma|فيجما",1,8,0,"Figma"],["python|بايثون",2,16,0,"Python"],["ويب|web|فرونت|frontend|باك ?اند",1,8,0,"Web"],["unity|يونيتي",3,16,4,"Unity"],["3ds ?max|ثري ?دي ?ماكس|3d ?max|لوميون|lumion",3,16,4,"3ds Max/Lumion"],["solidworks|سوليد ?و? ?وركس|سوليدو ?ركس",3,16,4,"SolidWorks"],["android ?studio|اندرويد ?ستوديو|اندرويد",3,16,0,"Android Studio"]];
 Object.keys(SWF).forEach(k=>{for(const e of COMMON_APPS){if(!SWF[k].some(x=>x[4]===e[4]))SWF[k]=SWF[k].concat([e])}});
 // new faculties: put before the general 'law' catch-all
 const X_FAC={edu:["edu","تربية / تعليم",[["smart ?board|سمارت|kahoot|كاهوت|zoom|تيمز|teams|google classroom",1,8,0,"أدوات تدريس أونلاين"],["powerpoint|بوربوينت|canva|كانفا|عرض",1,8,0,"PowerPoint/Canva"],["premiere|مونتاج|فيديو|تسجيل شرح|obs",2,16,0,"تسجيل شروحات ومونتاج"],["spss|بحث|احصاء|ماجستير|دكتوراه",1,8,0,"SPSS/بحث"]],"edu",/تربي|تعليم|رياض اطفال|طفوله/],
@@ -117,7 +117,7 @@ function nextStep(p){
 const TOTAL=8;const totalOf=p=>p.device==="phone"?6:(p.use==="student"?10:8)+1;function progress(p){const keys=p.device==="phone"?["device","mbrand","mstorage","mnet","mprio","mbudget"]:["device","use",...(p.use==="student"?["fac","year"]:[]),p.use==="gaming"?"games":"apps","screen","carry","battery","brand","cond","budget"];return keys.filter(k=>p[k]||p[k]===0).length}
 // ---------- answer parsing ----------
 function parseBudget(t){const n=norm(t).replace(/,/g,"");const m=n.match(/(\d+(?:\.\d+)?)\s*(الف|k|ألف)?/);if(!m)return null;let v=parseFloat(m[1]);if(m[2]||(v<1000&&v>=5))v*=1000;if(/مليون/.test(n))v*=1000;return v>=3000&&v<=500000?Math.round(v):null}
-const USEKW=[[/لعب|العاب|جيمنج|جيمز|جيم|gaming|game|بلاي ?ستيشن|فيفا|ببجي|fifa|pubg|valorant|فالورانت|warzone|كود/,"gaming"],[/برمج|كود|developer|programming|ويب|software/,"code"],[/تصميم|مونتاج|فوتوشوب|جرافيك|فيديو|design|premiere|blender|3d/,"design"],[/مذاكر|طالب|كليه|دراس|مدرس|جامع|ثانويه|معهد|student/,"student"],[/هندس|اوتوكاد|autocad|معمار|ريفيت|solidworks/,"eng"],[/شغل|مكتب|اوفيس|office|اكسل|وورد|ايميل|عادي|بسيط|محاسب|شركه|تصفح|يوتيوب بس/,"office"]];
+const USEKW=[[/لعب|العاب|جيمنج|جيمز|جيم|gaming|game|بلاي ?ستيشن|فيفا|ببجي|fifa|pubg|valorant|فالورانت|warzone/,"gaming"],[/برمج|كود|developer|programming|ويب|software/,"code"],[/تصميم|مونتاج|فوتوشوب|جرافيك|فيديو|design|premiere|blender|3d/,"design"],[/مذاكر|ذاكر|زاكر|طالب|كليه|دراس|مدرس|جامع|ثانويه|معهد|student/,"student"],[/هندس|اوتوكاد|autocad|معمار|ريفيت|solidworks/,"eng"],[/شغل|مكتب|اوفيس|office|اكسل|وورد|ايميل|عادي|بسيط|محاسب|شركه|تصفح|يوتيوب بس/,"office"]];
 async function aiPick(env,question,options,text,key){try{let ex="";if(key){const top=fsTop(await getBank(env),key,text);if(top.length)ex="\nReal examples from this site's users (message -> correct value): "+top.map(([s,t,v])=>`"${t}" -> ${v}`).join("; ")}
  const out=await llm(env,[{role:"system",content:`The user writes Egyptian Arabic or Franco-Arabic (Arabic in Latin letters, e.g. 3ayez, ana talib), with typos and slang. Map the answer to exactly one option value. Question: ${question}\nOptions: ${options.map(o=>o.v+" = "+o.l).join("; ")}\nOutput ONLY JSON like {"v":"<value or null>"}. Use null if the answer does not clearly match.${ex}`},{role:"user",content:text}],40,0);const m=out.match(/\{[\s\S]*\}/);const v=m&&JSON.parse(m[0]).v;return options.some(o=>o.v===v)?v:null}catch(e){return null}}
 async function aiGameTier(env,names){try{const out=await llm(env,[{role:"system",content:`For each PC game name, estimate the laptop GPU level needed for 1080p smooth play: 1=integrated graphics ok (esports/light), 2=GTX1650/RTX3050 class, 3=RTX4050-4060 class, 4=RTX4070 or better. Output ONLY JSON array like [{"name":"..","tier":2}]. If a name is not a game, use tier null. Real examples: "Baldur's Gate 3" -> [{"name":"Baldur's Gate 3","tier":4}]; "Elden Ring" -> [{"name":"Elden Ring","tier":4}]; "Hogwarts Legacy" -> [{"name":"Hogwarts Legacy","tier":4}]; "Helldivers 2" -> [{"name":"Helldivers 2","tier":4}]; "Starfield" -> [{"name":"Starfield","tier":4}]; "Red Dead Redemption 2" -> [{"name":"Red Dead Redemption 2","tier":4}]; "Palworld" -> [{"name":"Palworld","tier":3}]; "Hades" -> [{"name":"Hades","tier":1}]; "Stardew Valley" -> [{"name":"Stardew Valley","tier":1}]; "Among Us" -> [{"name":"Among Us","tier":1}]; "لعبة اسمها xyzzyq" -> []`},{role:"user",content:names}],150,0);const m=out.match(/\[[\s\S]*\]/);return JSON.parse(m[0]).filter(g=>g&&[1,2,3,4].includes(g.tier)).map(g=>({name:String(g.name).slice(0,30),tier:g.tier,est:true}))}catch(e){return[]}}
@@ -126,10 +126,10 @@ const KW={
  year:[["pg",/عليا|ماجستير|دكتوراه/],["4",/اخر سنه|اخر|تخرج|رابع|4/],["1",/لسه داخل|طازه|مستجد|اول|1|أول/],["2",/تاني|ثاني|2/],["3",/تالت|ثالث|3/],["4",/رابع|4/],["5",/خامس|سادس|5|6|امتياز/]],
  screen:[["any",/فارق|اي حجم|اي واحد/],["s17",/17|18|كبير/],["s13",/13|14|صغير|خفيف/],["s15",/15|16|متوسط|عادي/]],
  carry:[["no",/^لا|لا خالص|لا يا|مكان|بيت|البيت|ثابت|مش هشيل|مش هشيله|مش كتير|نادرا|قليل/],["some",/احيان|ساعات|شويه|نص نص/],["yes",/ايوه|ايوا|اه|اكيد|كتير|دايما|خفيف|اشيل|هشيل|سفر|جامع|كليه|شغل|اوي/]],
- battery:[["no",/^لا|^لأ|^لا |مش مهم|الفيشه|مش فارق|مش مشكله|شاحن جنب|مش لازم|ملهاش لازمه|مش قوي|مش اوي/],["yes",/ايوه|ايوا|اه|اكيد|مهم|جدا|ساعات|ايوة|نعم|yes/]],
- cond:[["new",/مش مستعمل|مش عايز مستعمل|جديد|زيرو|بكر|new/],["used",/مستعمل|استيراد|يوزد|used/],["any",/فارق|الاتنين|اي/]]
+ battery:[["no",/(^لا )|(^لا$)|(^لأ )|(^لأ$)|مش مهم|الفيشه|مش فارق|مش مشكله|شاحن جنب|الشاحن هيبق|هيبق.*جنب|مش لازم|ملهاش لازمه|مش قوي|مش اوي/],["yes",/ايوه|ايوا|اه|اكيد|مهم|جدا|ساعات|ايوة|نعم|yes|قويه|قوية|تعيش|تدوم|لازم بطاريه/]],
+ cond:[["new",/مش مستعمل|مش عايز مستعمل|جديد|زيرو|بكر|new/],["used",/مستعمل|استيراد|يوزد|used/],["any",/فارق|الاتنين|(^|[^ء-ي])اي([^ء-ي]|$)/]]
 };
-const DK=/مش عارف|معرفش|مش متاكد|مش فاكر|مرفش|عارفش|مش فاهم|اي حاجه|اي واحد|اي حاجة|مش مهم|مش فارق|ولا اعرف|مفيش|ماليش|م3arf|ma3rf|msh 3arf|mesh 3aref|msh 3aref|msh fakr|mesh faker|لا اعرف|لست متاكد/;
+const DK=/مش عارف|معرفش|مش متاكد|مش فاكر|مرفش|عارفش|عرفش|ماعرفش|ميفرقش|هيفرق|يفرقش|مش فاهم|اي حاجه|اي واحد|اي حاجة|مش مهم|مش فارق|ولا اعرف|مفيش|ماليش|م3arf|ma3rf|msh 3arf|mesh 3aref|msh 3aref|msh fakr|mesh faker|لا اعرف|لست متاكد/;
 const DKDEF={screen:"any",carry:"some",battery:"no",brand:"any",cond:"any"};
 function kwPick(key,t){const n=norm(t);if(DKDEF[key]&&DK.test(n)&&!/(ايوه|اه|اكيد)/.test(n))return DKDEF[key];for(const [v,re] of (KW[key]||[]))if(re.test(n))return v;return null}
 async function absorb(env,key,p,text,value){
@@ -138,7 +138,7 @@ async function absorb(env,key,p,text,value){
   if(key==="device"){let v=value;if(!v){const n=norm(t);if(/لابتوب|لاب توب|laptop|نوت ?بوك/.test(n))v="laptop";else if(/موبايل|موبيل|هاتف|تليفون|موبايلات|phone|ايفون|سامسونج|اندرويد/.test(n))v="phone";else if(/الاتنين|مش عارف|مش فارق/.test(n))v=null}if(!v)v=await aiPick(env,"laptop or mobile phone",st.chips,t,"device");if(!v)return false;p.device=v;return true}
   if(key==="mbrand"){let v=value;if(!v){const n=norm(t);for(const [re,k] of PBR)if(re.test(n)){v=k;break}if(!v&&(DK.test(n)||/فارق|اي ماركه/.test(n)))v="any"}if(!v)v=await aiPick(env,"preferred phone brand",st.chips,t,"mbrand");if(!v)return false;p.mbrand=v;return true}
   if(key==="mstorage"){let v=value;if(!v){const n=norm(t);const m=n.match(/(64|128|256|512|1 ?تيرا|1024)/);if(m)v=m[1].replace(/\D/g,"")==="1"?"1024":m[1].replace(/\D/g,"");else if(DK.test(n)||/فارق|اي مساحه/.test(n))v="any"}if(!v)return false;p.mstorage=v;return true}
-  if(key==="mnet"){let v=value;if(!v){const n=norm(t);if(/5\s?(جي|g)|فايف/.test(n))v="5g";else if(DK.test(n)||/مش شرط|فارق|4g|4 ?جي|لا/.test(n))v="any"}if(!v)return false;p.mnet=v;return true}
+  if(key==="mnet"){let v=value;if(!v){const n=norm(t);if(/5\s?(جي|g)|(جي|g)\s?5|فايف|خمسه ?جي/.test(n))v="5g";else if(DK.test(n)||/مش شرط|فارق|4g|4 ?جي|لا/.test(n))v="any"}if(!v)return false;p.mnet=v;return true}
   if(key==="mprio"){let v=value;if(!v){const n=norm(t);if(/كاميرا|تصوير|سيلفي|صور/.test(n))v="camera";else if(/لعب|العاب|جيمنج|ببجي|جيم|gaming/.test(n))v="gaming";else if(/بطاريه|شحن/.test(n))v="battery";else if(/متوازن|كل حاجه|عادي|الكل/.test(n))v="bal"}if(!v)v=await aiPick(env,"most important in a phone",st.chips,t,"mprio");if(!v)return false;p.mprio=v;return true}
   if(key==="mbudget"){const b2=parseBudget(value||t);if(!b2)return false;p.mbudget=b2;return true}
   if(key==="use"){let v=value;if(!v){const n=norm(t);for(const [re,u] of USEKW)if(re.test(n)){v=u;break}}if(!v)v=await aiPick(env,"what will the laptop be used for",st.chips,t,"use");if(!v)return false;p.use=v;return true}
@@ -146,8 +146,8 @@ async function absorb(env,key,p,text,value){
   if(key==="fac"){let v=value;if(!v){const n=norm(t);for(const [f,re] of FACKW)if(re.test(n)){v=f;break}}if(!v)v=await aiPick(env,"university faculty",FACS.map(([a,b])=>O(a,b)),t,"fac");if(!v||!SWF[v])return false;p.fac=v;return true}
   if(key==="apps"){let nm=value&&value.startsWith("g:")?value.slice(2):t;if(/^(كلهم|كل دول|كلهن|الكل|كل البرامج)$/.test(norm(nm).trim()))nm=st.chips.filter(c=>c.v.startsWith("g:")&&c.v!=="g:عادي").map(c=>c.v.slice(2)).join("، ");if(nm==="عادي"||DK.test(norm(nm))&&nm.length<25){p.apps=[{name:"استخدام عادي",level:1,ram:8,gpu:0}]}else{let a=findApps(p.use,nm,p);if(!a.length)a=await aiApps(env,p.use==='student'?'university faculty '+p.fac:p.use,nm);if(!a.length)return false;p.apps=a}p.level=Math.max(...p.apps.map(x=>x.level));p.ramMin=Math.max(...p.apps.map(x=>x.ram));p.gpuNeed=Math.max(...p.apps.map(x=>x.gpu));return true}
   if(key==="budget"){const b=parseBudget(value||t);if(!b)return false;p.budget=b;return true}
-  if(key==="brand"){let v=value;if(!v){const n=norm(t);const BS=[["dell",/ديل|dell/],["lenovo",/لينوفو|لينفو|lenovo|thinkpad|ثينك ?باد/],["hp",/اتش ?بي|اتشبي|\bhp\b|هيوليت/],["asus",/اسوس|ايسوس|asus|روج|rog|tuf/],["apple",/ابل|ماك|apple|macbook|ماكبوك/],["msi",/ام اس اي|ايم اس اي|\bmsi\b/],["acer",/ايسر|acer|نيترو|nitro/]];const hb=BS.find(([k,re])=>re.test(n));v=hb?hb[0]:(DK.test(n)||/فارق|اي ماركه/.test(n)?"any":null);if(!v){const hit=st.chips.find(c=>c.v!=="any"&&n.includes(c.v));v=hit?hit.v:null}if(!v)v=await aiPick(env,"preferred brand",st.chips,t,"brand")}if(!v)return false;p.brand=v;return true}
-  let v=value;if(!v)v=kwPick(key,t);if(!v)v=await aiPick(env,key,st.chips,t,key);if(!v)return false;if(!st.chips.some(c=>c.v===v))return false;p[key]=v;return true;
+  if(key==="brand"){let v=value;if(!v){const n=norm(t);const BS=[["dell",/ديل|dell/],["lenovo",/لينوفو|لينفو|lenovo|thinkpad|ثينك ?باد/],["hp",/اتش ?بي|اتشبي|\bhp\b|هيوليت/],["asus",/اسوس|ايسوس|asus|روج|rog|tuf/],["apple",/ابل|ماك|apple|macbook|ماكبوك/],["msi",/ام اس اي|ايم اس اي|\bmsi\b/],["acer",/ايسر|acer|نيترو|nitro/]];const hb=BS.find(([k,re])=>re.test(n));v=hb?hb[0]:(DK.test(n)||/فارق|اي ماركه/.test(n)?"any":null);if(!v){const hit=st.chips.find(c=>c.v!=="any"&&n.includes(c.v));v=hit?hit.v:null}if(!v)v=await aiPick(env,"preferred brand",st.chips,t,"brand");if(v==="any"&&!DK.test(n)&&!/فارق/.test(n))v=null}if(!v)return false;p.brand=v;return true}
+  let v=value,src=value?"chip":"";if(!v){v=kwPick(key,t);if(v)src="kw"}const nn=norm(t);if(!v){v=await aiPick(env,key,st.chips,t,key);src="ai"}if(!v)return false;if(src==="ai"&&(v==="any"||DKDEF[key]===v)&&!DK.test(nn)&&!/فارق|الاتنين/.test(nn))return false;if(!st.chips.some(c=>c.v===v))return false;p[key]=v;return true;
 }
 
 // ---- opportunistic slot filling: use clear signals in any message to fill other empty slots ----
@@ -155,7 +155,7 @@ function harvest(p,t){const n=norm(t);
  if(!p.device&&!p.use){if(/موبايل|موبيل|هاتف|تليفون|ايفون|سامسونج/.test(n))p.device="phone";else if(/لابتوب|لاب توب/.test(n))p.device="laptop"}
  if(!p.use&&p.device!=="phone"){for(const [re,u] of USEKW)if(re.test(n)){p.use=u;break}}
  if(!p.budget&&/(ميزاني|حدود|بحدود|فلوس|ادفع|\d\s*(الف|k)|الف)/.test(n)){const b=parseBudget(t);if(b)p.budget=b}
- if(!p.brand){const BS=[["dell",/ديل|\bdell\b/],["lenovo",/لينوفو|lenovo/],["hp",/اتش ?بي|\bhp\b/],["asus",/اسوس|asus/],["apple",/ابل|ماك بوك|macbook/],["msi",/ام اس اي|\bmsi\b/],["acer",/ايسر|acer/]];const h=BS.find(([k,re])=>re.test(n));if(h)p.brand=h[0]}
+ if(!p.brand){const BS=[["dell",/ديل|\bdell\b/],["lenovo",/لينوفو|لينفو|lenovo|thinkpad|ثينك ?باد/],["hp",/اتش ?بي|\bhp\b/],["asus",/اسوس|asus/],["apple",/ابل|ماك بوك|macbook/],["msi",/ام اس اي|ايم اس اي|\bmsi\b/],["acer",/ايسر|acer|نيترو|nitro/],["asus2",/روج|\brog\b|\btuf\b/]];const h=BS.find(([k,re])=>re.test(n));if(h)p.brand=h[0]==="asus2"?"asus":h[0]}
  if(!p.cond){if(/مستعمل|يوزد/.test(n))p.cond="used";else if(/جديد|زيرو/.test(n))p.cond="new"}
  if(!p.fac&&p.use==="student"){for(const [f,re] of FACKW)if(re.test(n)){p.fac=f;break}}}
 const UL={student:"مذاكرة وكلية",office:"شغل مكتبي",code:"برمجة",design:"تصميم ومونتاج",eng:"هندسة",gaming:"ألعاب"};
@@ -221,7 +221,7 @@ function phoneReason(x,p,i){const b=[],f0=n=>Math.round(n).toLocaleString("en-US
  if(x.st)b.push("تخزين "+x.st+" جيجا");if(x.ram)b.push("رام "+x.ram+" جيجا");if(x.net)b.push(x.net);
  if(p.mbrand&&p.mbrand!=="any"&&x.b===p.mbrand)b.push("من الماركة اللي اخترتها");
  const left=p.mbudget-x.p;if(left>=500)b.push("أقل من ميزانيتك بحوالي "+f0(left/1000)+" ألف");
- if(p.mprio==="camera")b.push("فئة الموديل توحي بكاميرا أحسن (تقدير من الفئة، المحلات مبتكتبش تفاصيل الكاميرا)");
+ if(p.mprio==="camera")b.push(x.mp?"كاميرا "+x.mp+" ميجابكسل (من صفحة المحل)":"كاميرا الفئة السعرية دي عادة كويسة");
  return b.join("، ")+"."}
 const withTimeout=(pr,ms)=>Promise.race([pr,new Promise(r=>setTimeout(()=>r(null),ms))]);
 // ---------- two-sentence reasons via AI (validated; template fallback) ----------
@@ -263,7 +263,7 @@ const SMX=[
  [/(شكرا|تسلم|متشكر|thanks|thx|ميرسي|الله يكرمك)/,"العفو، دي مهمتي! "],
  [/(انت مين|انتي مين|انت ايه|اسمك ايه|بتعمل ايه|مين عملك|انت روبوت|انت بشر)/,"أنا مساعد الموقع، ذكاء اصطناعي بيساعدك تختار لابتوب مناسب من أسعار المحلات الحقيقية. مش بكتب أسعار من عندي، والأسعار بتيجي من المحلات بس."],
  [/(نكته|نكتة|هزار|اضحكني)/,"هههه، نكتتي الوحيدة: اللابتوب اللي بيسخن بيقولك أنا بشتغل بجد! بس خليني في اللي بعرفه."],
- [/(مع السلامه|(^|[^ء-ي])باي([^ء-ي]|$)|سلام عليكم ورحمه|(^|[^a-z])bye([^a-z]|$)|تصبح على خير)/,"في رعاية الله! ارجعلي في أي وقت."],
+ [/(مع السلامه|(^|[^ء-ي])باي([^ء-ي]|$)|سلام عليكم ورحمه|(^|[^a-z])bye([^a-z]|$)|تصبح على خير)/,"في رعاية الله! ارجعلي في أي وقت."],[/ضمان|كفاله|كفالة/,"الضمان والكفالة من المحل اللي هتشتري منه مباشرة، راجع شروطهم على صفحة المنتج عندهم قبل الشراء."],
  [/(طقس|ماتش|الاهلي|الزمالك|انتخابات|سياسه|رئيس|دين|وصفه|طبخ|فيلم|مسلسل|اغنيه|برج|حظي|دولار|ذهب|عمله|بيتكوين|كورة)/,"ده برا اختصاصي شوية، أنا متخصص في اللابتوبات والموبايلات وأسعارها في المحلات. "],
 ];
 const BRM=[[/لينوفو|lenovo|ثينك ?باد|thinkpad|ايديا ?باد|ideapad|لينوفا/,"lenovo"],[/اتش ?بي|\bhp\b|هيولت|بافيليون|pavilion|اومن|omen|elitebook/,"hp"],[/ديل|dell|لاتيتيود|latitude|اليين ?وير|alienware|xps/,"dell"],[/اسوس|asus|ايسوس|روج|rog|تاف|tuf|زين ?بوك/,"asus"],[/ابل|apple|ماك ?بوك|macbook|ماك/,"apple"],[/ام ?اس ?اي|\bmsi\b/,"msi"],[/ايسر|acer|نيترو|nitro|ابسرون/,"acer"]];
@@ -281,8 +281,9 @@ function sideSearch(p,text,data){
   return{reply:`لقيت ${L.length.toLocaleString("en-US")} لابتوب مطابق${br?" من "+BR[br]:""}${max?" تحت "+fm(max)+" جنيه":""}. دي أحسن 3 من بينهم (الأسعار من المحلات النهاردة):`,picks:top.map(x=>({id:x.id,susp:suspOf(x)||undefined,reason:[x.cpu,x.r?x.r+" جيجا رام":"",x.st,x.gpu].filter(Boolean).join("، ")+" بسعر "+fm(x.p)+" جنيه من "+x.s+"."}))}}
 async function sideChat(env,p,text,key,url){
   const n=norm(text);if(n.length>140&&!SRCH.test(n))return null;
-  for(const [i,[re,msg]] of SMX.entries()){if(re.test(n)&&(i<2||n.length<60)){return{reply:msg+((re===SMX[0][0]||re===SMX[1][0])?"":"\nخلينا نكمل: ")}}}
-  if(SRCH.test(n)||/(تحت|لحد|حدود|اقل من)\s*\d/.test(n)&&/(لابتوب|لاب توب)/.test(n)){const d=await getData(env,url);return sideSearch(p,text,d)}
+  for(const [i,[re,msg]] of SMX.entries()){if(re.test(n)&&(i<2||n.length<60)&&!(key&&kwPick(key,text))){return{reply:msg+((re===SMX[0][0]||re===SMX[1][0])?"":"\nخلينا نكمل: ")}}}
+  const SRCHCMD=/^(وريني|ورينا|ابحث|دو?ر|دوّر|هات|جيب|اعرض|عرض)/;const FLOWHIT=SRCHCMD.test(n)?{}:{use:USEKW.some(([re])=>re.test(n)),fac:typeof FACKW!=="undefined"&&FACKW.some(([,re])=>re.test(n)),brand:/ديل|لينوفو|لينفو|thinkpad|ثينك ?باد|اتش ?بي|اتشبي|\bhp\b|اسوس|ايسوس|ابل|ماكبوك|ام اس اي|ايم اس اي|ايسر|\bmsi\b|\bacer\b|\bdell\b|\basus\b|\blenovo\b/.test(n)};
+  if(!(key&&FLOWHIT[key])&&(SRCH.test(n)||/(تحت|لحد|حدود|اقل من)\s*\d/.test(n)&&/(لابتوب|لاب توب|laptop)/.test(n))){const d=await getData(env,url);return sideSearch(p,text,d)}
   return null}
 const INNER={
   async fetch(req,env){
@@ -306,8 +307,28 @@ const INNER={
       if(v==="bw:up"){try{const bc=await budgetCheck(env,p,url);if(bc)p.budget=Math.ceil(bc.min/1000)*1000}catch(e){}}
       else if(v!=="bw:keep"){const nb=parseBudget(String(b.text||v));if(nb)p.budget=nb}
       b={profile:p,step:"budget",text:String(Math.round(p.budget||0)),value:String(Math.round(p.budget||0))}}
-    const key=b.step&&STEPS[b.step]?b.step:nextStep(p);
     const mk=(k)=>({key:k,q:STEPS[k].q(p),chips:CH(k,p),done:progress(p),total:totalOf(p)});
+    if(b.step==="done"){
+      const text=String(b.text||"").slice(0,300),n2=norm(text),f0=n=>Math.round(n).toLocaleString("en-US");
+      const donext=()=>({key:"done",q:"",chips:[O("restart"," شات جديد"),O("bw:more"," وريني بميزانية أعلى 25%")],done:totalOf(p),total:totalOf(p)});
+      const bk=p.device==="phone"?"mbudget":"budget";
+      const ch=/أرخص|ارخص|أقل سعر|اقل سعر|أوفر|اوفر/.test(n2)?0.8:(/أغلى|اغلى|أحسن|احسن|أعلى|اعلى|اقوي|أقوى/.test(n2)?1.25:0);
+      if(b.value==="bw:more"&&p[bk]){const nb=Math.round(p[bk]*1.25/500)*500;delete p._bw;b={profile:p,step:bk,text:String(nb),value:String(nb)}}
+      else if(ch&&p[bk]){const nb=Math.max(3000,Math.round(p[bk]*ch/500)*500);delete p._bw;b={profile:p,step:bk,text:String(nb),value:String(nb)}}
+      else if(!text.trim())return Response.json({profile:p,reply:"اختار من الزراير تحت، أو اكتب سؤالك (مثلًا: عايز أرخص، قارن بينهم).",side:true,next:donext()});
+      else if(p.device!=="phone"&&/موبايل|موبيل|هاتف|تليفون/.test(n2)){p.device="phone";["mbrand","mstorage","mnet","mprio","mbudget","use","fac","year","apps","games","level","ramMin","gpuNeed","brand","cond","budget","screen","carry","battery"].forEach(k=>delete p[k]);return Response.json({profile:p,reply:"نتحول للموبايلات 📱 هسألك كام سؤال سريعين عشان أظبطلك الأنسب.",next:mk("mbrand")})}
+      else if(p.device==="phone"&&/لابتوب|لاب توب/.test(n2)){p.device="laptop";["mbrand","mstorage","mnet","mprio","mbudget","use","fac","year","apps","games","level","ramMin","gpuNeed","brand","cond","budget","screen","carry","battery"].forEach(k=>delete p[k]);return Response.json({profile:p,reply:"نتحول للابتوبات 💻 نبدأ من الأول بسرعة.",next:mk("use")})}
+      else if(/فرق|قارن|مقارن/.test(n2)){
+        const items=p.device==="phone"?await getPhones(env):(await getData(env,url)).items;
+        const top=(p.device==="phone"?rankPhones(items,p):rank(items,p,3)).slice(0,3);
+        if(top.length>=2){const lines=top.map((o,i)=>{const x=o.x||o;return `${i+1}) ${x.t} — ${f0(x.p)} جنيه${x.a&&x.a.mp?` — كاميرا ${x.a.mp}MP`:""}${x.a&&x.a.ram?` — رام ${x.a.ram}`:x.r?` — رام ${x.r}`:""}${x.gpu?` — ${x.gpu}`:""}`});
+          return Response.json({profile:p,reply:`مقارنة سريعة بين أول ${top.length} ترشيحات:\n${lines.join("\n")}\nأول واحد هو الأنسب لإجاباتك. لو عايز أركّز على حاجة معينة (السعر، الكاميرا، الأداء) قولّي.`,picks:[],side:true,next:donext()})}
+        return Response.json({profile:p,reply:"مفيش ترشيحات كفاية أقارن بينها. جرب نبدأ من جديد.",side:true,next:donext()})}
+      else{const sd=await sideChat(env,p,text,null,url);
+        if(sd)return Response.json({profile:p,reply:sd.reply,picks:sd.picks||[],side:true,next:donext()});
+        return Response.json({profile:p,reply:"أقدر أساعدك بالنتايج دي: اكتب «عايز أرخص» أو «قارن بينهم» أو «وريني موبايل/لابتوب بدل ده». ولو عايز تبدأ من الصفر دوس «شات جديد».",side:true,next:donext()})}
+    }
+    const key=b.step&&STEPS[b.step]?b.step:nextStep(p);
     if(b.action==="goto"&&STEPS[b.target]){const t=b.target;delete p[t];if(t==="use"){["fac","year","apps","games","level","ramMin","gpuNeed"].forEach(k=>delete p[k])}if(t==="apps"||t==="games"){["level","ramMin","gpuNeed"].forEach(k=>delete p[k])}if(t==="budget")delete p._bw;const SL={device:"نوع الجهاز",mbrand:"الماركة",mstorage:"التخزين",mnet:"الشبكة",mprio:"الأولوية",mbudget:"الميزانية",use:"الاستخدام",fac:"الكلية",year:"السنة الدراسية",games:"الألعاب",apps:"البرامج",screen:"حجم الشاشة",carry:"الشيل",battery:"البطارية",brand:"الماركة",cond:"الحالة",budget:"الميزانية"};return Response.json({profile:p,reply:"ماشي، نرجع لسؤال "+(SL[t]||t)+".",next:mk(t)})}
     if(b.start||!key&&!b.step)return Response.json({profile:{},reply:"أهلًا بيك ونورت!  أنا مساعدك هنا، شغلتي أظبطلك أنسب لابتوب على مزاجك وميزانيتك، بأسعار المحلات الحقيقية النهاردة. هسألك كام سؤال سريع على راحتنا، ولو عايز تدور على حاجة معينة على طول اكتبها براحتك.",next:mk("device")});
     const text=String(b.text||"").slice(0,300);
@@ -326,15 +347,15 @@ const INNER={
     }
     if(p.device==="phone"){
       const PH2=await getPhones(env);const tp=rankPhones(PH2,p);
-      if(!tp.length){const cheapest=PH2.slice().sort((a,b)=>a.p-b.p)[0];return Response.json({profile:p,reply:`${a}\nمفيش موبايل بالشروط دي في الميزانية دي دلوقتي.${cheapest?" أقل موبايل متاح عندنا حاليًا بـ"+Math.round(cheapest.p).toLocaleString("en-US")+" جنيه ("+cheapest.s+").":""} جرب تزود الميزانية شوية.`,next:{key:"mbudget",q:"تحب تجرب ميزانية أعلى؟",chips:[O(String(Math.round(p.mbudget*1.25/1000)*1000),"زوّد 25%"),O("restart","ابدأ من جديد")],done:progress(p),total:totalOf(p)},picks:[]})}
-      const approx=p.mprio==="camera"?"\n ملحوظة صريحة: المحلات مبتكتبش تفاصيل الكاميرا، فترتيب الكاميرا ده تقدير من فئة الموديل والسعر، مش قياس حقيقي.":p.mprio==="battery"?"\n ملحوظة صريحة: مفيش بيانات بطارية من المحلات، فالترتيب تقريبي بالفئة السعرية.":"";
+      if(!tp.length){const cheapest=PH2.slice().sort((a,b)=>a.p-b.p)[0];return Response.json({profile:p,reply:`${a}\nمفيش موبايل بالشروط دي في الميزانية دي دلوقتي.${cheapest?" أقل موبايل متاح عندنا حاليًا بـ"+Math.round(cheapest.p).toLocaleString("en-US")+" جنيه ("+cheapest.s+").":""} جرب تزود الميزانية شوية.`,next:{key:"mbudget",q:"تحب تجرب ميزانية أعلى؟",chips:[O(String(Math.round(p.mbudget*1.25/1000)*1000),"زوّد 25%"),O("restart","شات جديد")],done:progress(p),total:totalOf(p)},picks:[]})}
+      const approx=p.mprio==="camera"?"\n ترتيب الكاميرا مبني على الميجابكسل المكتوبة في صفحات المحلات لما تكون متاحة.":p.mprio==="battery"?"\n ملحوظة صريحة: مفيش بيانات بطارية من المحلات، فالترتيب تقريبي بالفئة السعرية.":"";
       const picks=tp.map((x,i)=>({id:x.id,reason:phoneReason(x,p,i),ai:false}));
       picks.forEach(q=>{q.why=q.reason.split("،").slice(0,2).join("،")});
-      return Response.json({profile:p,reply:`${a}\nخلصنا! دي أفضل ${tp.length} موبايلات على إجاباتك بأسعار المحلات الحقيقية النهاردة.${approx}`,picks,next:{key:"done",q:"",chips:[O("restart"," ابدأ من جديد"),O(String(Math.round(p.mbudget*1.25/1000)*1000)," بميزانية أعلى 25%")],done:totalOf(p),total:totalOf(p)}})}
+      return Response.json({profile:p,reply:`${a}\nخلصنا! دي أفضل ${tp.length} موبايلات على إجاباتك بأسعار المحلات الحقيقية النهاردة.${approx}`,picks,next:{key:"done",q:"",chips:[O("restart"," شات جديد"),O(String(Math.round(p.mbudget*1.25/1000)*1000)," بميزانية أعلى 25%")],done:totalOf(p),total:totalOf(p)}})}
     const data=await getData(env,url);
     let top=rank(data.items,p,5),relaxed=false;
     if(!top.length){const q={...p,brand:"any",screen:"any"};top=rank(data.items,q,5);relaxed=top.length>0}
-    if(!top.length)return Response.json({profile:p,reply:`${a}\nمفيش لابتوب مناسب لكل شروطك بالميزانية دي دلوقتي. جرب تزود الميزانية شوية أو تقبل مستعمل.`,next:{key:"budget",q:"تحب تجرب ميزانية أعلى؟",chips:[O(String(Math.round(p.budget*1.25/1000)*1000),"زوّد 25%"),O("restart","ابدأ من جديد")],done:TOTAL,total:totalOf(p)},picks:[]});
+    if(!top.length)return Response.json({profile:p,reply:`${a}\nمفيش لابتوب مناسب لكل شروطك بالميزانية دي دلوقتي. جرب تزود الميزانية شوية أو تقبل مستعمل.`,next:{key:"budget",q:"تحب تجرب ميزانية أعلى؟",chips:[O(String(Math.round(p.budget*1.25/1000)*1000),"زوّد 25%"),O("restart","شات جديد")],done:TOTAL,total:totalOf(p)},picks:[]});
     const fm=n=>Math.round(n).toLocaleString("en-US");
     const picks=top.map((o,i)=>{const x=o.x,pr=[],sz=parseFloat(x.sc)||0,gt=gpuTier(x.gpu);
       if(p.use==="gaming"){const gm=(p.games||[]).map(g=>g.name).slice(0,3).join(" و");pr.push(x.gpu?`كارت ${x.gpu} مناسب لـ${gm} (حسب متطلباتها)`:`مفيش كارت شاشة مخصص، يعني مناسب بس للألعاب الخفيفة`)}
@@ -351,7 +372,7 @@ const INNER={
     const nm=p.name?`${p.name}، `:"";
     const anyUsed=top.some(o=>/used/.test(o.x.c))||picks.some(q=>q.susp);
     const scam=anyUsed?"\n نصيحة أمان مهمة: لو الجهاز مستعمل أو سعره أرخص من المعتاد بكتير، متدفعش عربون ولا تحول فلوس قبل ما تعاين الجهاز وتجربه بنفسك، وقابل البائع في مكان عام.":"";
-    return Response.json({profile:p,reply:`${a}\n${nm}خلصنا الأسئلة!  على أساس كل إجاباتك دي أفضل 5 اختيارات${relaxed?" (خففت شرط الماركة أو الشاشة عشان ألاقي نتايج)":""}. الأسعار والمواصفات من المحلات مباشرة، والذكاء الاصطناعي بيفهم كلامك بس، مش بيكتب أسعار.${scam}`,picks,next:{key:"done",q:"",chips:[O("restart"," ابدأ من جديد"),O(String(Math.round(p.budget*1.25/1000)*1000)," وريني بميزانية أعلى 25%")],done:TOTAL,total:totalOf(p)}});
+    return Response.json({profile:p,reply:`${a}\n${nm}خلصنا الأسئلة!  على أساس كل إجاباتك دي أفضل 5 اختيارات${relaxed?" (خففت شرط الماركة أو الشاشة عشان ألاقي نتايج)":""}. الأسعار والمواصفات من المحلات مباشرة، والذكاء الاصطناعي بيفهم كلامك بس، مش بيكتب أسعار.${scam}`,picks,next:{key:"done",q:"",chips:[O("restart"," شات جديد"),O(String(Math.round(p.budget*1.25/1000)*1000)," وريني بميزانية أعلى 25%")],done:TOTAL,total:totalOf(p)}});
   }
 };
 

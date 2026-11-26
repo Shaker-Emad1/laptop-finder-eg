@@ -6,19 +6,27 @@ import json, sys, random, urllib.request, time
 from concurrent.futures import ThreadPoolExecutor
 
 BASE = (sys.argv[1] if len(sys.argv) > 1 else "https://laptop-finder-eg.pages.dev")
-N = int(sys.argv[2]) if len(sys.argv) > 2 else 240
+ROWSFILE = sys.argv[2] if len(sys.argv) > 2 and sys.argv[2].endswith(".jsonl") else None
+N = 0 if ROWSFILE else (int(sys.argv[2]) if len(sys.argv) > 2 else 240)
 U = BASE + "/api/chat"
 R = random.Random(7)
 
-rows = [json.loads(l) for l in open("chat/train_qa_30k.jsonl")]
-flow = [r for r in rows if r["split"] == "eval" and r["kind"] == "flow" and r["step"] != "name"]
+if ROWSFILE:
+    flow = [json.loads(l) for l in open(ROWSFILE, encoding="utf-8")]
+    flow = [r for r in flow if r["kind"] == "flow" and r["step"] != "name"]
+else:
+    rows = [json.loads(l) for l in open("chat/train_qa_30k.jsonl")]
+    flow = [r for r in rows if r["split"] == "eval" and r["kind"] == "flow" and r["step"] != "name"]
 bystep = {}
 for r in flow: bystep.setdefault(r["step"], []).append(r)
-per = max(4, N // max(1, len(bystep)))
-sample = []
-for s, rs in sorted(bystep.items()):
-    R.shuffle(rs); sample += rs[:per]
-R.shuffle(sample)
+if ROWSFILE:
+    sample = flow
+else:
+    per = max(4, N // max(1, len(bystep)))
+    sample = []
+    for s, rs in sorted(bystep.items()):
+        R.shuffle(rs); sample += rs[:per]
+    R.shuffle(sample)
 
 def call(b):
     req = urllib.request.Request(U, json.dumps(b).encode(), {"content-type": "application/json", "user-agent": "Mozilla/5.0 corpus-eval"})
