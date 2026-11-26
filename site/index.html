@@ -1,0 +1,56 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لاب توب مصر - أفضل 5 لابتوبات</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0f172a">
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--tx:#e2e8f0;--mut:#94a3b8;--ac:#38bdf8;--ok:#4ade80;--bad:#f87171}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5}
+header{position:sticky;top:0;background:#0b1220;padding:10px 14px;display:flex;gap:10px;align-items:center;z-index:5;flex-wrap:wrap}
+header b{font-size:18px}nav a{color:var(--mut);margin-inline-start:12px;text-decoration:none;cursor:pointer}nav a.on{color:var(--ac)}
+main{max-width:960px;margin:auto;padding:12px}.card{background:var(--card);border-radius:12px;padding:12px;margin:10px 0}
+button,select,input{font:inherit;background:#0b1220;color:var(--tx);border:1px solid #334155;border-radius:8px;padding:8px 10px}
+button.p{background:var(--ac);color:#04121f;border:0;font-weight:700;cursor:pointer}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pr{font-size:20px;font-weight:800;color:var(--ok)}.mut{color:var(--mut);font-size:13px}.tag{display:inline-block;padding:1px 8px;border-radius:99px;background:#334155;font-size:12px;margin-inline-end:4px}
+.tag.used{background:#78350f}.tag.imp{background:#1e3a8a}a{color:var(--ac)}img{max-width:90px;max-height:70px;border-radius:6px;background:#fff;object-fit:contain}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #334155;padding:6px;text-align:start;vertical-align:top;font-size:14px}
+.opt{margin:4px}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+</style></head><body>
+<header><b>💻 لاب توب مصر</b><nav><a data-v="chat">اسألني</a><a data-v="browse">كل اللابتوبات</a><a data-v="compare">قارن</a><a data-v="rank">إزاي بنرتب</a></nav><span class="mut" id="upd"></span></header>
+<main id="m">جاري التحميل...</main>
+<script>
+let D=[],V="chat",CMP=JSON.parse(localStorage.cmp||"[]"),FAV=JSON.parse(localStorage.fav||"[]");
+const $=s=>document.querySelector(s),fmt=n=>Math.round(n).toLocaleString("en-US")+" جنيه";
+const CL={new:"جديد",imported_new:"استيراد جديد",used:"مستعمل",likely_used:"غالبًا مستعمل",new_or_unspecified:"جديد (غير مؤكد)"};
+const e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function cond(c){return `<span class="tag ${c.includes("used")?"used":c=="imported_new"?"imp":""}">${CL[c]||c}</span>`}
+function card(x,extra=""){const f=FAV.includes(x.id);return `<div class="card"><div class="row"><img loading="lazy" src="${e(x.im)}" alt=""><div style="flex:1;min-width:200px"><div>${e(x.t.slice(0,110))}</div><div class="mut">${e(x.s)} · ${cond(x.c)} ${x.cpu?e(x.cpu):""} ${x.r?x.r+"GB RAM":""} ${x.gpu?e(x.gpu):""}</div>${extra}</div><div><div class="pr">${fmt(x.p)}</div><a href="${e(x.u)}" target="_blank" rel="noopener nofollow">افتح عند المحل</a></div></div><div class="row" style="margin-top:6px"><button onclick="tc('${x.id}')">${CMP.includes(x.id)?"شيل من المقارنة":"قارن"}</button><button onclick="tf('${x.id}')">${f?"★ محفوظ":"☆ احفظ"}</button><button onclick="mp('${e(x.m)}')">كل المحلات والسعر عبر الأيام</button></div></div>`}
+function tc(id){CMP=CMP.includes(id)?CMP.filter(i=>i!=id):[...CMP,id].slice(-3);localStorage.cmp=JSON.stringify(CMP);go(V)}
+function tf(id){FAV=FAV.includes(id)?FAV.filter(i=>i!=id):[...FAV,id];localStorage.fav=JSON.stringify(FAV);go(V)}
+// ---- scoring (same rules shown on "how we rank") ----
+const USE={student:{cpu:1,ram:1,gpu:0},office:{cpu:1,ram:1,gpu:0},code:{cpu:2,ram:2,gpu:0},design:{cpu:2,ram:2,gpu:2},gaming:{cpu:2,ram:1,gpu:3},eng:{cpu:2,ram:2,gpu:1}};
+function cpuTier(c){c=(c||"").toLowerCase();if(/apple m[1-9]/.test(c))return /pro|max/.test(c)?5:4;if(/ultra 9|i9|ryzen 9/.test(c))return 5;if(/ultra 7|i7|ryzen 7/.test(c))return 4;if(/ultra 5|i5|ryzen 5|core 5/.test(c))return 3;if(/i3|ryzen 3/.test(c))return 2;return 1}
+function gpuTier(g){g=(g||"").toUpperCase();const m=g.match(/RTX(\d{4})/);if(m){const n=+m[1];return n>=5070?5:n>=4060?4:3}if(/MX|GTX/.test(g))return 2;if(/QUADRO|RTXA|RTX\d+ADA/.test(g))return 3;return 0}
+function score(x,q){const u=USE[q.use]||USE.office;let why=[],s=0;
+const ct=cpuTier(x.cpu),gt=gpuTier(x.gpu),r=+x.r||0;
+s+=ct*u.cpu*5;s+=Math.min(r,32)/4*u.ram*3;s+=gt*u.gpu*6;
+if(x.g&&x.g>=11)s+=6,why.push("جيل معالج حديث ("+x.g+")");if(x.g&&x.g<8)s-=8,why.push("جيل معالج قديم");
+if(r>=16)why.push("رام "+r+" جيجا");else if(r&&r<8)s-=8,why.push("رام قليلة");
+if(u.gpu>=2&&gt>=3)why.push("كارت شاشة "+x.gpu);if(u.gpu>=3&&!gt)s-=25,why.push("مفيش كارت شاشة مخصص");
+if(q.cond=="new"&&/used/.test(x.c))s-=100;if(q.cond=="used"&&!/used/.test(x.c))s-=15;
+if(/likely_used|new_or_unspecified/.test(x.c))why.push("حالة غير مؤكدة، اسأل المحل");
+const v=s/(x.p/10000);s+=Math.min(v,8)*2;if(q.budget)s-=Math.max(0,x.p-q.budget)/1000*3;
+return {s,why}}
+function top5(q){const ok=D.filter(x=>(!q.budget||x.p<=q.budget)&&x.g!==""&&x.r&&x.cpu&&!/apple/i.test(x.b)||(/apple/i.test(x.b)&&x.cpu&&(!q.budget||x.p<=q.budget)));
+const seen=new Set(),res=[];ok.map(x=>({x,...score(x,q)})).sort((a,b)=>b.s-a.s).forEach(o=>{if(res.length<5&&!seen.has(o.x.m)){seen.add(o.x.m);res.push(o)}});return res}
+// ---- views ----
+function chat(){$("#m").innerHTML=`<div class="card"><h3>اسألني وأنا أرشحلك 5 لابتوبات</h3><div class="row"><select id="u"><option value="student">طالب عادي</option><option value="office">شغل مكتبي</option><option value="code">برمجة</option><option value="design">تصميم / مونتاج</option><option value="eng">هندسة</option><option value="gaming">ألعاب</option></select><input id="b" type="number" placeholder="ميزانيتك بالجنيه" value="25000" inputmode="numeric"><select id="cd"><option value="any">جديد أو مستعمل</option><option value="new">جديد بس</option><option value="used">مستعمل لا بأس</option></select><button class="p" onclick="ask()">رشحلي</button></div></div><div id="res"></div>`}
+function ask(){const q={use:$("#u").value,budget:+$("#b").value||0,cond:$("#cd").value};const r=top5(q);$("#res").innerHTML=r.length?r.map((o,i)=>card(o.x,`<div class="mut">#${i+1} · ليه: ${o.why.join("، ")||"أفضل قيمة في الميزانية"}</div>`)).join(""):'<div class="card">مفيش نتيجة بالميزانية دي، جرب تزود شوية.</div>'}
+function browse(){const bs=[...new Set(D.map(x=>x.b))].sort();$("#m").innerHTML=`<div class="card row"><input id="q" placeholder="ابحث" oninput="fb()"><select id="fbr" onchange="fb()"><option value="">كل الماركات</option>${bs.map(b=>`<option>${e(b)}</option>`)}</select><select id="fc" onchange="fb()"><option value="">كل الحالات</option><option value="new">جديد</option><option value="used">مستعمل</option></select><select id="fr" onchange="fb()"><option value="0">الرام</option><option>8</option><option>16</option><option>32</option></select><input id="fmax" type="number" placeholder="أقصى سعر" oninput="fb()"><select id="fs" onchange="fb()"><option value="p">الأرخص</option><option value="pd">الأغلى</option></select></div><div id="list"></div>`;fb()}
+function fb(){let a=D.filter(x=>(!$("#q").value||x.t.toLowerCase().includes($("#q").value.toLowerCase()))&&(!$("#fbr").value||x.b==$("#fbr").value)&&(!$("#fc").value||(/used/.test(x.c)==($("#fc").value=="used")))&&(!+$("#fr").value||+x.r>=+$("#fr").value)&&(!$("#fmax").value||x.p<=+$("#fmax").value));a.sort((p,q)=>$("#fs").value=="p"?p.p-q.p:q.p-p.p);$("#list").innerHTML=`<div class="mut">${a.length} نتيجة</div>`+a.slice(0,60).map(x=>card(x)).join("")}
+function cmp(){const a=CMP.map(i=>D.find(x=>x.id==i)).filter(Boolean);$("#m").innerHTML=a.length<2?'<div class="card">اختار 2 أو 3 لابتوبات من "كل اللابتوبات" بزر قارن.</div>':`<div class="card"><table><tr><th></th>${a.map(x=>`<th>${e(x.t.slice(0,40))}</th>`).join("")}</tr>${[["السعر",x=>fmt(x.p)],["المحل",x=>x.s],["الحالة",x=>CL[x.c]||x.c],["المعالج",x=>x.cpu||"-"],["الرام",x=>x.r||"-"],["التخزين",x=>x.storage||x.st||"-"],["كارت الشاشة",x=>x.gpu||"-"],["الشاشة",x=>x.sc||"-"]].map(([k,f])=>`<tr><td>${k}</td>${a.map(x=>`<td>${e(f(x))}</td>`).join("")}</tr>`).join("")}</table></div>`}
+function mp(m){const a=D.filter(x=>x.m==m).sort((p,q)=>p.p-q.p);if(!a.length)return;const days=[...new Set(a.flatMap(x=>Object.keys(x.h)))].sort();
+$("#m").innerHTML=`<div class="card"><h3>${e(a[0].t.slice(0,90))}</h3><div class="mut">${a.length} محل · من ${fmt(a[0].p)} لحد ${fmt(a[a.length-1].p)}</div></div>`+a.map(x=>card(x)).join("")+`<div class="card"><b>تاريخ السعر</b><table>${days.map(d=>`<tr><td>${d}</td><td>${a.map(x=>x.h[d]?e(x.s)+": "+fmt(x.h[d]):"").filter(Boolean).join(" · ")}</td></tr>`).join("")}</table><div class="mut">التاريخ بيبدأ من أول يوم جمع (${days[0]}). كل يوم بيتضاف يوم جديد.</div></div>`;scrollTo(0,0)}
+function rank(){$("#m").innerHTML=`<div class="card"><h3>إزاي بنرتب؟</h3><p>السعر والمواصفات بتيجي من صفحات المحلات العامة. بنحسب نقاط: قوة المعالج وجيله، الرام، كارت الشاشة (للألعاب والتصميم)، وبنخصم لو قديم أو الرام قليلة، وبنزود نقاط للقيمة (أداء مقابل السعر). مفيش محل بيدفع عشان يظهر أعلى. الحالة (جديد/مستعمل) بنستنتجها من العنوان والسعر وممكن تكون غلط، فاتأكد من المحل. الذكاء الاصطناعي ممنوع يحدد سعر، الأسعار من المحلات بس.</p><p class="mut">نسخة تجريبية: الترتيب لسه بيتظبط ومش نهائي.</p></div>`}
+function go(v){V=v;document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.v==v));({chat,browse,compare:cmp,rank})[v]()}
+document.querySelectorAll("nav a").forEach(a=>a.onclick=()=>go(a.dataset.v));
+fetch("data.json").then(r=>r.json()).then(j=>{D=j.items;$("#upd").textContent="آخر تحديث "+j.updated+" · "+D.length+" عرض";go("chat")});
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");
+</script></body></html>
