@@ -13,9 +13,9 @@ def cpu_gen(cpu):
     return None
 def parse_specs(t):
     d={}
-    m=re.search(r"(core\s?ultra\s?[3579]\s?\d{3}\w*|core\s?[3579]\s?\d{3}\w*|i[3579][- ]?\d{4,5}\w*|i[3579][- ]?(?:\d{1,2})(?:th|st|nd|rd)|i[3579]\b|ryzen\s?[3579]\s?\w*|apple\s?m[1-5]\w*|\bm[1-5]\b(?: pro| max)?|celeron\s?\w*|snapdragon\s?\w+|pentium\s?\w*)",t,re.I)
+    m=re.search(r"(core\s?ultra\s?[3579]\s?\d{3}\w*|core\s?[3579]\s?\d{3}\w*|i[3579][- ]?\d{4,5}\w*|i[3579][- ]?(?:\d{1,2})(?:th|st|nd|rd)|i[3579]\b|ryzen\s?[3579]\s?\w*|apple\s?m[1-5]\w*|(?<!core )(?<!core\s)(?<!core-)\bm[1-5]\b(?: pro| max)?|celeron\s?\w*|snapdragon\s?\w+|pentium\s?\w*)",t,re.I)
     d["cpu"]=m.group(1).strip() if m else ""
-    g=re.search(r"(\d{1,2})\s?(?:th|st|nd|rd)\s?gen|جيل\s?(\d{1,2})|(\d{1,2})th",t,re.I)
+    g=re.search(r"(\d{1,2})\s?(?:th|st|nd|rd)\s?gen|جيل\s?(\d{1,2})|\b(\d{1,2})th\b",t,re.I)
     d["gen_text"]=int([x for x in g.groups() if x][0]) if g else None
     ram=None
     for m in re.finditer(r"(\d{1,3})\s?(?:GB|G|جيجا\w*|جيجا)\b(?!\s?(?:SSD|NVMe|PCIe|M\.2|HDD|هارد|VRAM))|(?:رام|ram|ذاكرة\w*)\s?(\d{1,3})",t,re.I):
@@ -45,6 +45,7 @@ def classify(x):
     if b=="used_or_kasr_zero": basis="store_tag"
     else: basis=None
     if b=="used_or_kasr_zero": return "used","store_tag_or_collection"
+    if re.search(r"\bA1[0-9]{3}\b",t) and re.search(r"macbook|imac",tl): return "likely_used","inferred_old_apple_model_number"
     g0=cpu_gen(x["cpu"]);yr=re.search(r"\((?:mid\s)?\(?(20[01]\d)\)?\)|\b(20[01]\d)\b",t)
     if (g0 and g0<=9) or (yr and int(yr.group(1) or yr.group(2))<=2020): return "likely_used","inferred_old_cpu_or_year"
     if BIZ.search(t):
@@ -69,7 +70,7 @@ def mkey(x,cond):
     return hashlib.md5(key.encode()).hexdigest()[:12],key
 if os.path.exists(DB) and "--fresh" in sys.argv: os.remove(DB)
 db=sqlite3.connect(DB)
-db.executescript("""create table if not exists listings(id text primary key,store text,url text,title text,brand text,model_id text,model_key text,condition text,cond_basis text,cpu text,cpu_gen int,ram_gb int,storage text,screen_in real,gpu text,image text,first_seen text);
+db.executescript("""create table if not exists listings(id text primary key,store text,url text,title text,brand text,model_id text,model_key text,condition text,cond_basis text,cpu text,cpu_gen int,ram_gb int,storage text,screen_in real,gpu text,image text,first_seen text,price_flag text,age_known int);
 create table if not exists prices(listing_id text,date text,price real,compare_at real,in_stock int,primary key(listing_id,date));""")
 n=0;seen=set()
 for x in rows:
@@ -90,11 +91,28 @@ for x in rows:
     ram=int(x["ram_gb"]) if str(x["ram_gb"]).isdigit() else None
     if ram and ram>128: ram=None
     sc=float(x["screen_in"]) if x["screen_in"] else None
-    db.execute("insert or ignore into listings values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",(lid,x["store"],x["url"],x["title"],x["brand"],mid,key,cond,basis,x["cpu"],cpu_gen(x["cpu"]) or ps['gen_text'],ram,x["storage"],sc,gpu(x["title"]),x["image"],today))
+    db.execute("insert or ignore into listings values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",(lid,x["store"],x["url"],x["title"],x["brand"],mid,key,cond,basis,x["cpu"],cpu_gen(x["cpu"]) or ps['gen_text'],ram,x["storage"],sc,gpu(x["title"]),x["image"],today,"",1 if (cpu_gen(x["cpu"]) or ps['gen_text'] or re.search(r'apple|ultra|core [3579] \d{3}|ryzen',x['cpu'],re.I)) else 0))
     try: ca=float(x["compare_at"]) if x["compare_at"] else None
     except: ca=None
     db.execute("insert or replace into prices values(?,?,?,?,?)",(lid,today,p,ca,1 if str(x["in_stock"]) in("True","1","true") else 0));n+=1
+import statistics,collections
+def norm(c): return re.sub(r"\W","",(c or "").lower())
+rows2=db.execute("select l.id,l.brand,l.cpu,l.ram_gb,l.storage,l.condition,p.price from listings l join prices p on p.listing_id=l.id and p.date=?",(today,)).fetchall()
+grp=collections.defaultdict(list)
+for i,b,c,r,st,cond,pr in rows2:
+    if re.search(r"\d{3}|apple|ultra|ryzen",c or "",re.I) and r and st: grp[(norm(c),r,st,cond in("used","likely_used"))].append(pr)
+flag=collections.Counter()
+for i,b,c,r,st,cond,pr in rows2:
+    f=""
+    g=grp.get((norm(c),r,st,cond in("used","likely_used")),[])
+    if re.search(r"apple|\bm[1-5]\b",c or "",re.I) and cond=="new" and pr<30000: f="low_outlier_apple_floor"
+    elif len(g)>=3:
+        m=statistics.median(g)
+        if pr<0.45*m: f="low_outlier"
+        elif pr>2.5*m: f="high_outlier"
+    if f: db.execute("update listings set price_flag=? where id=?",(f,i));flag[f]+=1
 db.commit()
+print("price flags:",dict(flag))
 print(today,"listings priced:",n)
 for q in["select count(*) from listings","select count(distinct model_id) from listings","select count(*) from (select model_id from listings group by model_id having count(distinct store)>1)","select condition,count(*) from listings group by 1","select cond_basis,count(*) from listings group by 1","select count(*) from listings where cpu='' or ram_gb is null"]:
     print(q,db.execute(q).fetchall())

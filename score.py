@@ -39,7 +39,7 @@ def run(need,budget,allow_used=True,top=5):
         g=grp[gk(r)]
         return len(g)>=4 and r["price"]<0.45*statistics.median(g)
     for r in allr:
-        if r["price"]>budget or not r["ram_gb"] or suspect(r): continue
+        if r["price"]>budget or not r["ram_gb"] or suspect(r) or r["price_flag"] or not r["age_known"]: continue
         if r["condition"] in("used","likely_used") and not allow_used: continue
         if not r["storage"]: continue
         st=r["storage"];sg=int(float(re.sub(r"\D","",st) or 0))*(1000 if "TB" in st else 1) if st else 0
