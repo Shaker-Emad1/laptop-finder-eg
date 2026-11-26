@@ -56,3 +56,6 @@ All from Wikimedia Commons, resized to WebP 720px. License checked on each file 
 - fffuel: waves are 1-2 layered paths at different opacity, anchored to the bottom of a container and tinted by the accent. We use CSS masks so one path follows the theme color.
 - Uiverse: buttons feel good through a short hover sweep, a press scale and a focus ring. We implemented those once as shared rules (.btn/.chip/.fchip) and kept reduced-motion off.
 - unDraw: spot illustration recolored to the primary color. We use own inline SVGs (currentColor) instead because their terms forbid automated download.
+
+## Shop-style preview (branch deploy "preview", not the live site)
+Layout patterns studied (public UX conventions, nothing copied): sticky header with a wide search bar, category strip, trust strip, banner + promo tiles, horizontal deal rows, price-first cards with real discount badges (only when the store lists a higher original price, capped at 35% to avoid junk compare-at prices), filter sidebar / mobile bottom sheet, buy box with store offers, recently viewed, similar products. No ratings or invented numbers. Libraries used: @formkit/auto-animate (MIT, 4KB) on grids; own IntersectionObserver reveal. Rejected for weight: GSAP/ScrollTrigger (46KB), Lenis, Swiper, Lottie, three.js/particles.
