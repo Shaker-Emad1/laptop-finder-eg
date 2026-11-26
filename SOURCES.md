@@ -26,3 +26,11 @@ Rejected:
 ## Coverage expansion (2026-11-26)
 - Software/faculty tables: hand-written from typical curricula and vendors' recommended specs (no third-party dataset copied). Approximate; marked as such in the UI.
 - Screen size inference: rule-based from public model-naming conventions (Dell/HP/Lenovo/Apple); flagged `sci=1` and shown with "≈".
+
+## Front-end libraries and assets (self-hosted in site/vendor and site/fonts)
+- GSAP 3.15 + ScrollTrigger: GSAP "Standard no-charge license" (https://gsap.com/standard-license), free for this use. Lazy-loaded, ~46KB gzip.
+- Lenis 1.3: MIT, ~6KB gzip, desktop pointer devices only.
+- @formkit/auto-animate 0.11: MIT, ~4KB gzip (vendored, not yet wired).
+- Lucide icons (lucide-static 1.81): ISC. Only ~45 icons inlined as an SVG sprite (about 10KB).
+- Readex Pro (Fontsource): SIL OFL 1.1. 4 woff2 subsets, ~50KB, font-display swap.
+- Not used: lottie / dotLottie (WASM runtime is heavy for cheap phones; SVG + CSS used instead).

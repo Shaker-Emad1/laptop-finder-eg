@@ -4,7 +4,15 @@ const MODEL="@cf/meta/llama-3.1-8b-instruct-fast";
 let DATA=null,DATA_AT=0;
 async function getData(env,url){if(DATA&&Date.now()-DATA_AT<300000)return DATA;const r=await env.ASSETS.fetch(new Request(new URL("/data.json",url)));DATA=await r.json();DATA_AT=Date.now();return DATA}
 async function llm(env,messages,max=200,t=0.4){const r=await env.AI.run(MODEL,{messages,max_tokens:max,temperature:t});const o=r.response;return typeof o==="string"?o:(o==null?"":JSON.stringify(o))}
-const AR="٠١٢٣٤٥٦٧٨٩";const norm=s=>String(s||"").replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").toLowerCase();
+const AR="٠١٢٣٤٥٦٧٨٩";
+const FRANCO={"talib":"طالب","talb":"طالب","taleb":"طالب","kolleya":"كليه","kolleyet":"كليه","koleya":"كليه","koleyet":"كليه","kolia":"كليه","handasa":"هندسه","handasah":"هندسه","tegara":"تجاره","tigara":"تجاره","7asabat":"حاسبات","hasabat":"حاسبات","tb":"طب","moza2ra":"مذاكره","mozakra":"مذاكره","mozakera":"مذاكره","laptop":"لابتوب","labtop":"لابتوب","games":"العاب","gaming":"العاب","gamez":"العاب","gamer":"العاب","alf":"الف","alaf":"الف","3ayez":"عايز","3ayz":"عايز","3ayza":"عايزه","ayez":"عايز","3awez":"عايز","3ayez":"عايز","sho8l":"شغل","shoghl":"شغل","shughl":"شغل","sheghl":"شغل","barmaga":"برمجه","bargama":"برمجه","montage":"مونتاج","msh":"مش","mesh":"مش","a3raf":"اعرف","aaraf":"اعرف","gdn":"جدا","gedan":"جدا","geddan":"جدا","ah":"اه","aywa":"ايوه","ayowa":"ايوه","la":"لا","la2":"لا","lenovo":"lenovo","dell":"dell","hp":"hp","mac":"ماك","fe":"في","fi":"في","ana":"","el":"","w":"و","wala":"ولا","kebeer":"كبير","kbeer":"كبير","so3'ayar":"صغير","so8ayar":"صغير","sghir":"صغير","5afeef":"خفيف","khafif":"خفيف","gded":"جديد","gedid":"جديد","mosta3mal":"مستعمل","mosta3mel":"مستعمل","3adi":"عادي","3ady":"عادي","edara":"ادارة","fanon":"فنون","alsun":"السن","tarbeya":"تربيه","e3lam":"اعلام"};
+const TENS={"عشره":10,"عشرين":20,"ثلاثين":30,"تلاتين":30,"اربعين":40,"خمسين":50,"ستين":60,"سبعين":70,"ثمانين":80,"تمانين":80,"تسعين":90,"مئه":100,"ميه":100,"مايه":100};
+const UNITS={"واحد":1,"اتنين":2,"ثلاثه":3,"تلاته":3,"اربعه":4,"خمسه":5,"خمس":5,"سته":6,"ست":6,"سبعه":7,"سبع":7,"ثمانيه":8,"تمانيه":8,"تسعه":9,"تسع":9,"عشره":10,"حداشر":11,"اتناشر":12,"تلتاشر":13,"اربعتاشر":14,"خمستاشر":15,"ستاشر":16,"سبعتاشر":17,"تمنتاشر":18,"تسعتاشر":19};
+const norm=s=>{let t=String(s||"").replace(/[\u064B-\u0652\u0640]/g,"").replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").toLowerCase();
+ t=t.replace(/[a-z0-9']+/g,w=>(w in FRANCO)?FRANCO[w]:w);
+ // number words: "خمسه وعشرين الف" -> 25 الف
+ const tk=t.split(/(\s+)/);for(let i=0;i<tk.length;i++){const a=tk[i].replace(/^و/,"");if(UNITS[tk[i]]!=null&&tk[i+2]&&tk[i+2][0]==="و"&&TENS[tk[i+2].slice(1)]){tk[i]=String(UNITS[tk[i]]+TENS[tk[i+2].slice(1)]);tk[i+1]="";tk[i+2]=""}else if(TENS[tk[i]]!=null){tk[i]=String(TENS[tk[i]])}else if(UNITS[tk[i]]!=null&&/^(الف|الاف|k)$/.test(tk[i+2]||"")){tk[i]=String(UNITS[tk[i]])}}
+ return tk.join("").replace(/\s+/g," ")};
 
 // ---------- games: approximate GPU tier from publishers' recommended specs (1 integrated ok, 2 GTX1650/RTX3050 class, 3 RTX4050-4060 class, 4 RTX4070+ class) ----------
 const GAMES=[
@@ -21,7 +29,7 @@ office:[["excel|اكسل|power ?bi|داتا|محاسب|حسابات",2,16,0,"Exc
 };
 function findApps(use,t,p){const n=" "+norm(t)+" ";return ((use==="student"&&p&&p.fac)?SWF[p.fac]:SW[use]||[]).filter(a=>new RegExp(a[0]).test(n)).map(a=>({name:a[4],level:a[1],ram:a[2],gpu:a[3]}))}
 async function aiApps(env,use,t){try{const out=await llm(env,[{role:"system",content:`The person uses a laptop for "${use}" and named software/stack/major. For each item estimate: level 1-3 (1 light, 2 medium, 3 heavy), min RAM GB (8/16/32), GPU tier needed (0 none, 2 GTX1650/RTX3050 class, 4 RTX4060+). Output ONLY JSON array [{"name":"..","level":2,"ram":16,"gpu":0}]. Empty array if nothing is software/major.`},{role:"user",content:t}],200,0);const m=out.match(/\[[\s\S]*\]/);return JSON.parse(m[0]).filter(a=>a&&[1,2,3].includes(a.level)).map(a=>({name:String(a.name).slice(0,30),level:a.level,ram:[8,16,32].includes(a.ram)?a.ram:16,gpu:[0,2,4].includes(a.gpu)?a.gpu:0,est:true}))}catch(e){return[]}}
-const APPQ={design:"تمام 🎨 بتشتغل على أنهي برامج؟ (مثلًا Photoshop، Premiere، After Effects، Blender، DaVinci، Figma). اكتب كل البرامج اللي بتستخدمها.",code:"حلو 👨‍💻 بتشتغل بإيه؟ الـ stack أو المجال (مثلًا ويب React/Node، Python وداتا، ذكاء اصطناعي، Android/Flutter، Docker وVMs، Unity).",eng:"تمام 📐 أنهي برامج هندسية هتشتغل عليها؟ (مثلًا AutoCAD، Revit، SolidWorks، MATLAB، ETABS، 3ds Max، Lumion).",student:"جميل 📚 بتدرس إيه؟ اكتب الكلية أو التخصص (طب، تجارة، هندسة، حاسبات، عمارة...) وأي برامج هتحتاجها.",office:"تمام 💼 شغلك بيعتمد على إيه أكتر؟ (Excel وPower BI، اجتماعات أونلاين، Office عادي، نظام ERP...)"};
+const APPQ={design:"تمام  بتشتغل على أنهي برامج؟ (مثلًا Photoshop، Premiere، After Effects، Blender، DaVinci، Figma). اكتب كل البرامج اللي بتستخدمها.",code:"حلو ‍ بتشتغل بإيه؟ الـ stack أو المجال (مثلًا ويب React/Node، Python وداتا، ذكاء اصطناعي، Android/Flutter، Docker وVMs، Unity).",eng:"تمام  أنهي برامج هندسية هتشتغل عليها؟ (مثلًا AutoCAD، Revit، SolidWorks، MATLAB، ETABS، 3ds Max، Lumion).",student:"جميل  بتدرس إيه؟ اكتب الكلية أو التخصص (طب، تجارة، هندسة، حاسبات، عمارة...) وأي برامج هتحتاجها.",office:"تمام  شغلك بيعتمد على إيه أكتر؟ (Excel وPower BI، اجتماعات أونلاين، Office عادي، نظام ERP...)"};
 const APPCH={design:["Photoshop","Premiere Pro","After Effects","Blender","Figma"],code:["ويب React/Node","Python وداتا","ذكاء اصطناعي ML","Android/Flutter","Docker وVMs"],eng:["AutoCAD","Revit","SolidWorks","MATLAB","3ds Max"],student:["طب/صيدلة","تجارة/حقوق","هندسة","حاسبات","عمارة/فنون"],office:["Excel وPower BI","اجتماعات أونلاين","Office عادي"]};
 
 // faculty -> software/tools (level 1-3, minRAM, GPU tier) from typical university curricula + vendors' recommended specs (approximate; AI estimates are labeled)
@@ -36,7 +44,7 @@ cs:[["web|ويب|react|node|php|html|laravel",1,8,0,"Web"],["python|بايثون
 arch:[["revit|ريفيت",3,32,2,"Revit"],["autocad|اوتوكاد",2,16,0,"AutoCAD"],["lumion|لوميون|enscape|vray|v-ray",3,32,4,"Lumion/V-Ray"],["sketchup|سكتش",3,32,2,"SketchUp"],["3ds ?max|ماكس|blender|بلندر|rhino|رينو",3,32,4,"3D (Max/Blender/Rhino)"],["photoshop|فوتوشوب|illustrator|اليستريتور|indesign",2,16,0,"Photoshop/Illustrator"],["after|premiere|مونتاج",3,16,2,"مونتاج"]],
 law:[["عادي|word|pdf|مذاكره|بحث|zoom",1,8,0,"Word وPDF ومذاكرة"],["فوتوشوب|photoshop|premiere|مونتاج|فيديو|اعلام",2,16,0,"تصميم ومونتاج"],["spss|احصاء",1,8,0,"SPSS"]]
 };
-const FACQ={eng:"أنهي برامج هندسية هتحتاجها فعلًا؟ (AutoCAD، Revit، SolidWorks، MATLAB، ETABS، ANSYS...)",med:"كليات الطب غالبًا احتياجها خفيف 😊 هتحتاج إيه غير المحاضرات وPDF؟ (SPSS للأبحاث، تشريح 3D وصور أشعة، مونتاج).",agri:"هتحتاج برامج زي ArcGIS/QGIS للخرائط، أو SPSS وR للإحصاء، ولا مذاكرة وأبحاث عادية؟",sci:"في كلية العلوم بتحتاج إيه؟ (SPSS، MATLAB، Python/R، ChemDraw/Gaussian، LaTeX...)",comm:"في التجارة بتحتاج إيه؟ (Excel متقدم، ERP/SAP، Power BI، SPSS، برامج محاسبة...)",cs:"بتشتغل بإيه في الحاسبات؟ (ويب، Python وداتا، ذكاء اصطناعي، Android، Docker/VMs، Unity...)",arch:"في العمارة والفنون البرامج تقيلة 🏗️ هتستخدم إيه؟ (Revit، AutoCAD، Lumion، SketchUp، 3ds Max، Photoshop...)",law:"في كليتك غالبًا الاحتياج خفيف. هتحتاج إيه؟ (Word وPDF ومذاكرة، ولا تصميم ومونتاج؟)"};
+const FACQ={eng:"أنهي برامج هندسية هتحتاجها فعلًا؟ (AutoCAD، Revit، SolidWorks، MATLAB، ETABS، ANSYS...)",med:"كليات الطب غالبًا احتياجها خفيف  هتحتاج إيه غير المحاضرات وPDF؟ (SPSS للأبحاث، تشريح 3D وصور أشعة، مونتاج).",agri:"هتحتاج برامج زي ArcGIS/QGIS للخرائط، أو SPSS وR للإحصاء، ولا مذاكرة وأبحاث عادية؟",sci:"في كلية العلوم بتحتاج إيه؟ (SPSS، MATLAB، Python/R، ChemDraw/Gaussian، LaTeX...)",comm:"في التجارة بتحتاج إيه؟ (Excel متقدم، ERP/SAP، Power BI، SPSS، برامج محاسبة...)",cs:"بتشتغل بإيه في الحاسبات؟ (ويب، Python وداتا، ذكاء اصطناعي، Android، Docker/VMs، Unity...)",arch:"في العمارة والفنون البرامج تقيلة  هتستخدم إيه؟ (Revit، AutoCAD، Lumion، SketchUp، 3ds Max، Photoshop...)",law:"في كليتك غالبًا الاحتياج خفيف. هتحتاج إيه؟ (Word وPDF ومذاكرة، ولا تصميم ومونتاج؟)"};
 const FACCH={eng:["AutoCAD","Revit","SolidWorks","MATLAB","ETABS/SAP","ANSYS"],med:["PDF ومحاضرات","SPSS وأبحاث","تشريح 3D وأشعة"],agri:["ArcGIS/QGIS","SPSS/R","مذاكرة وأبحاث"],sci:["SPSS","MATLAB","Python/R","ChemDraw","LaTeX"],comm:["Excel متقدم","ERP/SAP","Power BI","SPSS","برامج محاسبة"],cs:["ويب","Python وداتا","ذكاء اصطناعي","Android","Docker/VMs"],arch:["Revit","AutoCAD","Lumion","SketchUp","3ds Max","Photoshop"],law:["Word وPDF ومذاكرة","تصميم ومونتاج"]};
 const FACKW=[["eng",/هندس/],["med",/طب|صيدل|اسنان|تمريض|علاج طبيعي|بيطر/],["agri",/زراع/],["sci",/علوم|فيزياء|كيميا|احياء|جيولوج/],["comm",/تجار|محاسب|اقتصاد|ادار/],["cs",/حاسب|معلومات|ذكاء|برمج/],["arch",/عمار|فنون|تصميم|ديكور|جميل/],["law",/حقوق|اداب|اعلام|لغات|تربي|خدم|سياس/]];
 
@@ -73,10 +81,10 @@ async function lookupGames(env,text){const GL=await getGames(env);const items=St
 const O=(v,l)=>({v,l});
 const CH=(k,p)=>{const c=STEPS[k].chips;return typeof c==="function"?c(p):c};
 const STEPS={
- name:{q:()=>"أهلًا بيك! 👋 أنا مساعدك في اختيار اللابتوب المناسب، وهسألك كام سؤال بسيط عشان أرشحلك بالظبط اللي يناسبك. تحب أناديك بإيه؟",chips:[O("skip","مش مهم")]},
- use:{q:p=>`هتستخدم اللابتوب في إيه أكتر حاجة؟ لو أكتر من استخدام قولّي الأهم.`,chips:[O("student","📚 مذاكرة وكلية"),O("office","💼 شغل مكتبي"),O("code","👨‍💻 برمجة"),O("design","🎨 تصميم ومونتاج"),O("eng","📐 هندسة (أوتوكاد وغيره)"),O("gaming","🎮 ألعاب")]},
- games:{q:()=>"حلو! 🎮 بتلعب إيه بالظبط؟ اكتب أسماء الألعاب (مثلًا FIFA، GTA، Valorant، Cyberpunk) وأنا هبص على متطلباتها وأختار الكارت المناسب.",chips:[O("g:FIFA","FIFA"),O("g:GTA V","GTA V"),O("g:Valorant","Valorant"),O("g:PUBG","PUBG"),O("g:Call of Duty","Call of Duty"),O("g:Cyberpunk","Cyberpunk")]},
- fac:{q:p=>`حلو${p.name?" يا "+p.name:""}! 📚 إنت في أنهي كلية؟ اختار أقرب واحدة، ولو كليتك مش موجودة اكتبها.`,chips:()=>FACS.map(([v,l])=>O(v,l))},
+ name:{q:()=>"أهلًا بيك!  أنا مساعدك في اختيار اللابتوب المناسب، وهسألك كام سؤال بسيط عشان أرشحلك بالظبط اللي يناسبك. تحب أناديك بإيه؟",chips:[O("skip","مش مهم")]},
+ use:{q:p=>`هتستخدم اللابتوب في إيه أكتر حاجة؟ لو أكتر من استخدام قولّي الأهم.`,chips:[O("student"," مذاكرة وكلية"),O("office"," شغل مكتبي"),O("code","‍ برمجة"),O("design"," تصميم ومونتاج"),O("eng"," هندسة (أوتوكاد وغيره)"),O("gaming"," ألعاب")]},
+ games:{q:()=>"حلو!  بتلعب إيه بالظبط؟ اكتب أسماء الألعاب (مثلًا FIFA، GTA، Valorant، Cyberpunk) وأنا هبص على متطلباتها وأختار الكارت المناسب.",chips:[O("g:FIFA","FIFA"),O("g:GTA V","GTA V"),O("g:Valorant","Valorant"),O("g:PUBG","PUBG"),O("g:Call of Duty","Call of Duty"),O("g:Cyberpunk","Cyberpunk")]},
+ fac:{q:p=>`حلو${p.name?" يا "+p.name:""}!  إنت في أنهي كلية؟ اختار أقرب واحدة، ولو كليتك مش موجودة اكتبها.`,chips:()=>FACS.map(([v,l])=>O(v,l))},
  year:{q:()=>"وفي أنهي سنة دراسية؟ ده بيفرق، لأن برامج التخصص غالبًا بتبدأ من سنة تانية أو تالتة.",chips:()=>[O("1","سنة أولى"),O("2","تانية"),O("3","تالتة"),O("4","رابعة"),O("5","خامسة+"),O("pg","دراسات عليا")]},
  apps:{q:p=>(p.use==="student"&&FACQ[p.fac])||APPQ[p.use]||"بتشتغل على إيه بالظبط؟",chips:p=>[...((p.use==="student"?FACCH[p.fac]:APPCH[p.use])||[]).map(x=>O("g:"+x,x)),O("g:عادي","مش عارف / عادي")]},
  screen:{q:()=>"حجم الشاشة اللي مريحك إيه؟",chips:[O("s13","صغيرة 13-14 بوصة"),O("s15","متوسطة 15-16"),O("s17","كبيرة 17+"),O("any","مش فارق")]},
@@ -95,29 +103,44 @@ function nextStep(p){
 const TOTAL=8;const totalOf=p=>p.use==="student"?10:8;function progress(p){const keys=["use",...(p.use==="student"?["fac","year"]:[]),p.use==="gaming"?"games":"apps","screen","carry","battery","brand","cond","budget"];return keys.filter(k=>p[k]||p[k]===0).length}
 // ---------- answer parsing ----------
 function parseBudget(t){const n=norm(t).replace(/,/g,"");const m=n.match(/(\d+(?:\.\d+)?)\s*(الف|k|ألف)?/);if(!m)return null;let v=parseFloat(m[1]);if(m[2]||(v<1000&&v>=5))v*=1000;if(/مليون/.test(n))v*=1000;return v>=3000&&v<=500000?Math.round(v):null}
-const USEKW=[[/لعب|العاب|جيمنج|gaming|game|بلايستيشن|فيفا|ببجي/,"gaming"],[/برمج|كود|developer|programming|ويب|software/,"code"],[/تصميم|مونتاج|فوتوشوب|جرافيك|فيديو|design|premiere|blender|3d/,"design"],[/هندس|اوتوكاد|autocad|معمار|ريفيت|solidworks/,"eng"],[/مذاكر|طالب|كليه|دراس|مدرس|جامع|student/,"student"],[/شغل|مكتب|اوفيس|office|اكسل|ايميل|عادي|بسيط/,"office"]];
-async function aiPick(env,question,options,text){try{const out=await llm(env,[{role:"system",content:`Map the user's Egyptian-Arabic answer to exactly one option value. Question: ${question}\nOptions: ${options.map(o=>o.v+" = "+o.l).join("; ")}\nOutput ONLY JSON like {"v":"<value or null>"}. Use null if the answer does not clearly match.`},{role:"user",content:text}],40,0);const m=out.match(/\{[\s\S]*\}/);const v=m&&JSON.parse(m[0]).v;return options.some(o=>o.v===v)?v:null}catch(e){return null}}
+const USEKW=[[/لعب|العاب|جيمنج|جيمز|جيم|gaming|game|بلاي ?ستيشن|فيفا|ببجي|fifa|pubg|valorant|فالورانت|warzone|كود/,"gaming"],[/برمج|كود|developer|programming|ويب|software/,"code"],[/تصميم|مونتاج|فوتوشوب|جرافيك|فيديو|design|premiere|blender|3d/,"design"],[/مذاكر|طالب|كليه|دراس|مدرس|جامع|ثانويه|student/,"student"],[/هندس|اوتوكاد|autocad|معمار|ريفيت|solidworks/,"eng"],[/شغل|مكتب|اوفيس|office|اكسل|وورد|ايميل|عادي|بسيط|محاسب|شركه|تصفح|يوتيوب بس/,"office"]];
+async function aiPick(env,question,options,text){try{const out=await llm(env,[{role:"system",content:`The user writes Egyptian Arabic or Franco-Arabic (Arabic in Latin letters, e.g. 3ayez, ana talib), with typos and slang. Map the answer to exactly one option value. Question: ${question}\nOptions: ${options.map(o=>o.v+" = "+o.l).join("; ")}\nOutput ONLY JSON like {"v":"<value or null>"}. Use null if the answer does not clearly match.`},{role:"user",content:text}],40,0);const m=out.match(/\{[\s\S]*\}/);const v=m&&JSON.parse(m[0]).v;return options.some(o=>o.v===v)?v:null}catch(e){return null}}
 async function aiGameTier(env,names){try{const out=await llm(env,[{role:"system",content:`For each PC game name, estimate the laptop GPU level needed for 1080p smooth play: 1=integrated graphics ok (esports/light), 2=GTX1650/RTX3050 class, 3=RTX4050-4060 class, 4=RTX4070 or better. Output ONLY JSON array like [{"name":"..","tier":2}]. If a name is not a game, use tier null.`},{role:"user",content:names}],150,0);const m=out.match(/\[[\s\S]*\]/);return JSON.parse(m[0]).filter(g=>g&&[1,2,3,4].includes(g.tier)).map(g=>({name:String(g.name).slice(0,30),tier:g.tier,est:true}))}catch(e){return[]}}
 
 const KW={
- year:[["pg",/عليا|ماجستير|دكتوراه/],["1",/اول|1|أول/],["2",/تاني|ثاني|2/],["3",/تالت|ثالث|3/],["4",/رابع|4/],["5",/خامس|سادس|5|6|امتياز/]],
+ year:[["pg",/عليا|ماجستير|دكتوراه/],["4",/اخر سنه|اخر|تخرج|رابع|4/],["1",/اول|1|أول/],["2",/تاني|ثاني|2/],["3",/تالت|ثالث|3/],["4",/رابع|4/],["5",/خامس|سادس|5|6|امتياز/]],
  screen:[["any",/فارق|اي حجم|اي واحد/],["s17",/17|18|كبير/],["s13",/13|14|صغير|خفيف/],["s15",/15|16|متوسط|عادي/]],
- carry:[["no",/مكان|بيت|البيت|ثابت|مش هشيل|مش هشيله|مش كتير|نادرا|قليل/],["some",/احيان|ساعات|شويه|نص نص/],["yes",/ايوه|ايوا|اه|اكيد|كتير|دايما|خفيف|اشيل|هشيل|سفر|جامع|كليه|شغل|اوي/]],
+ carry:[["no",/^لا|لا خالص|لا يا|مكان|بيت|البيت|ثابت|مش هشيل|مش هشيله|مش كتير|نادرا|قليل/],["some",/احيان|ساعات|شويه|نص نص/],["yes",/ايوه|ايوا|اه|اكيد|كتير|دايما|خفيف|اشيل|هشيل|سفر|جامع|كليه|شغل|اوي/]],
  battery:[["no",/^لا|^لأ|^لا |مش مهم|الفيشه|مش فارق|مش مشكله|شاحن جنب|مش لازم|ملهاش لازمه/],["yes",/ايوه|ايوا|اه|اكيد|مهم|جدا|ساعات|ايوة|نعم|yes/]],
  cond:[["new",/مش مستعمل|مش عايز مستعمل|جديد|زيرو|بكر|new/],["used",/مستعمل|استيراد|يوزد|used/],["any",/فارق|الاتنين|اي/]]
 };
-function kwPick(key,t){const n=norm(t);for(const [v,re] of (KW[key]||[]))if(re.test(n))return v;return null}
+const DK=/مش عارف|معرفش|مش متاكد|مش فاهم|اي حاجه|اي واحد|اي حاجة|مش مهم|مش فارق|ولا اعرف|مفيش|ماليش/;
+const DKDEF={screen:"any",carry:"some",battery:"no",brand:"any",cond:"any"};
+function kwPick(key,t){const n=norm(t);if(DKDEF[key]&&DK.test(n)&&!/(ايوه|اه|اكيد)/.test(n))return DKDEF[key];for(const [v,re] of (KW[key]||[]))if(re.test(n))return v;return null}
 async function absorb(env,key,p,text,value){
   const st={chips:CH(key,p)},t=String(text||"").trim();
-  if(key==="name"){if(value==="skip"){p.name="";return true}const w=t.replace(/^(انا|أنا|اسمي|اسمى|معاك|انا اسمي)\s+/i,"").trim().split(/\s+/).slice(0,2).join(" ");if(!w||w.length>24)return false;p.name=w;return true}
+  if(key==="name"){if(value==="skip"){p.name="";return true}if(/عايز|محتاج|لابتوب|ميزانيه|الف|جيم|العاب|برمج|مذاكر|شغل|كليه|طالب|ابغ|ارشح|مش عارف|\d/.test(norm(t))||/^[a-z0-9 ]+$/i.test(t)&&t.split(" ").length>2){p.name="";harvest(p,t);return true}const w=t.replace(/^(انا|أنا|اسمي|اسمى|معاك|انا اسمي)\s+/i,"").trim().split(/\s+/).slice(0,2).join(" ");if(!w||w.length>24)return false;p.name=w;return true}
   if(key==="use"){let v=value;if(!v){const n=norm(t);for(const [re,u] of USEKW)if(re.test(n)){v=u;break}}if(!v)v=await aiPick(env,"what will the laptop be used for",st.chips,t);if(!v)return false;p.use=v;return true}
   if(key==="games"){let names=value&&value.startsWith("g:")?value.slice(2):t;const toNeed=t=>t>=4?5:t===3?4:t===2?2:0;let g=findGames(names).map(x=>({...x,need:toNeed(x.tier)}));const ds=await lookupGames(env,names);for(const d of ds){const i=g.findIndex(x=>x.name.toLowerCase().includes(d.name.toLowerCase().slice(0,5)));if(i>=0)g.splice(i,1);g.push({...d,tier:d.need>=5?4:d.need>=4?3:d.need>=2?2:1})}if(!g.length&&names.length>1){g=(await aiGameTier(env,names)).map(x=>({...x,need:toNeed(x.tier)}))}if(!g.length)return false;p.games=g;p.level=Math.max(...g.map(x=>x.tier));p.gpuNeed=Math.max(...g.map(x=>x.need));return true}
   if(key==="fac"){let v=value;if(!v){const n=norm(t);for(const [f,re] of FACKW)if(re.test(n)){v=f;break}}if(!v)v=await aiPick(env,"university faculty",FACS.map(([a,b])=>O(a,b)),t);if(!v||!SWF[v])return false;p.fac=v;return true}
-  if(key==="apps"){let nm=value&&value.startsWith("g:")?value.slice(2):t;if(nm==="عادي"){p.apps=[{name:"استخدام عادي",level:1,ram:8,gpu:0}]}else{let a=findApps(p.use,nm,p);if(!a.length)a=await aiApps(env,p.use==='student'?'university faculty '+p.fac:p.use,nm);if(!a.length)return false;p.apps=a}p.level=Math.max(...p.apps.map(x=>x.level));p.ramMin=Math.max(...p.apps.map(x=>x.ram));p.gpuNeed=Math.max(...p.apps.map(x=>x.gpu));return true}
+  if(key==="apps"){let nm=value&&value.startsWith("g:")?value.slice(2):t;if(nm==="عادي"||DK.test(norm(nm))&&nm.length<25){p.apps=[{name:"استخدام عادي",level:1,ram:8,gpu:0}]}else{let a=findApps(p.use,nm,p);if(!a.length)a=await aiApps(env,p.use==='student'?'university faculty '+p.fac:p.use,nm);if(!a.length)return false;p.apps=a}p.level=Math.max(...p.apps.map(x=>x.level));p.ramMin=Math.max(...p.apps.map(x=>x.ram));p.gpuNeed=Math.max(...p.apps.map(x=>x.gpu));return true}
   if(key==="budget"){const b=parseBudget(value||t);if(!b)return false;p.budget=b;return true}
-  if(key==="brand"){let v=value;if(!v){const n=norm(t);const hit=st.chips.find(c=>c.v!=="any"&&n.includes(c.v));v=hit?hit.v:(/فارق|اي|ايه|مش مهم|اي ماركه/.test(n)?"any":null);if(!v)v=await aiPick(env,"preferred brand",st.chips,t)}if(!v)return false;p.brand=v;return true}
+  if(key==="brand"){let v=value;if(!v){const n=norm(t);const BS=[["dell",/ديل|dell/],["lenovo",/لينوفو|لينفو|lenovo|thinkpad/],["hp",/اتش ?بي|اتشبي|\bhp\b|هيوليت/],["asus",/اسوس|ايسوس|asus|روج|rog|tuf/],["apple",/ابل|ماك|apple|macbook|ماكبوك/],["msi",/ام اس اي|ايم اس اي|\bmsi\b/],["acer",/ايسر|acer|نيترو|nitro/]];const hb=BS.find(([k,re])=>re.test(n));v=hb?hb[0]:(DK.test(n)||/فارق|اي ماركه/.test(n)?"any":null);if(!v){const hit=st.chips.find(c=>c.v!=="any"&&n.includes(c.v));v=hit?hit.v:null}if(!v)v=await aiPick(env,"preferred brand",st.chips,t)}if(!v)return false;p.brand=v;return true}
   let v=value;if(!v)v=kwPick(key,t);if(!v)v=await aiPick(env,key,st.chips,t);if(!v)return false;if(!st.chips.some(c=>c.v===v))return false;p[key]=v;return true;
 }
+
+// ---- opportunistic slot filling: use clear signals in any message to fill other empty slots ----
+function harvest(p,t){const n=norm(t);
+ if(!p.use){for(const [re,u] of USEKW)if(re.test(n)){p.use=u;break}}
+ if(!p.budget&&/(ميزاني|حدود|بحدود|فلوس|ادفع|\d\s*(الف|k)|الف)/.test(n)){const b=parseBudget(t);if(b)p.budget=b}
+ if(!p.brand){const BS=[["dell",/ديل|\bdell\b/],["lenovo",/لينوفو|lenovo/],["hp",/اتش ?بي|\bhp\b/],["asus",/اسوس|asus/],["apple",/ابل|ماك بوك|macbook/],["msi",/ام اس اي|\bmsi\b/],["acer",/ايسر|acer/]];const h=BS.find(([k,re])=>re.test(n));if(h)p.brand=h[0]}
+ if(!p.cond){if(/مستعمل|يوزد/.test(n))p.cond="used";else if(/جديد|زيرو/.test(n))p.cond="new"}
+ if(!p.fac&&p.use==="student"){for(const [f,re] of FACKW)if(re.test(n)){p.fac=f;break}}}
+const UL={student:"مذاكرة وكلية",office:"شغل مكتبي",code:"برمجة",design:"تصميم ومونتاج",eng:"هندسة",gaming:"ألعاب"};
+function recap(p){const a=[];if(p.name)a.push("اسمك "+p.name);if(p.use)a.push("الاستخدام: "+UL[p.use]);if(p.fac)a.push("الكلية: "+((FACS.find(f=>f[0]===p.fac)||[,""])[1].split(" /")[0]));if(p.year)a.push("السنة: "+({pg:"دراسات عليا"}[p.year]||p.year));if(p.games)a.push("الألعاب: "+p.games.map(g=>g.name).join("، "));if(p.apps)a.push("البرامج: "+p.apps.map(g=>g.name).join("، "));if(p.screen)a.push("الشاشة: "+({s13:"صغيرة",s15:"متوسطة",s17:"كبيرة",any:"أي حجم"}[p.screen]));if(p.brand)a.push("الماركة: "+(p.brand==="any"?"مش فارق":p.brand));if(p.cond)a.push("الحالة: "+({new:"جديد",used:"مستعمل",any:"مش فارق"}[p.cond]));if(p.budget)a.push("الميزانية: "+Math.round(p.budget/1000)+" ألف");return a}
+const CLAR={name:"تحب أناديك بإيه؟ (أو دوس مش مهم)",use:"هتستخدم اللابتوب في إيه أكتر حاجة؟ مثلًا مذاكرة، شغل، برمجة، تصميم، ألعاب.",games:"اكتب اسم لعبة أو اتنين زي ما بتتكتب (FIFA، GTA V، Valorant...) أو اختار من تحت.",fac:"اكتب اسم كليتك أو اختار أقرب واحدة من تحت (هندسة، طب، تجارة، حاسبات...).",year:"إنت في سنة كام؟ اكتب رقم من 1 لـ5.",budget:"اكتب الرقم كده: 30 ألف، أو اختار من تحت. ولو مش عارف ابدأ بـ 25 ألف وأنا أوريك إيه المتاح.",apps:"اكتب اسم برنامج أو اتنين (أو اختار من تحت)، ولو مش عارف دوس عادي."};
+function graceful(p,key,text){const r=recap(p);const off=!/[\u0600-\u06FFa-z0-9]/i.test(text)||text.length<2;
+ return (off?"مش قادر أقرأ الرسالة دي كويس. ":"آسف، مش متأكد إني فهمت قصدك في السؤال ده. ")+(r.length?`لحد دلوقتي فهمت: ${r.join("، ")}. `:"لسه في أول الكلام، ")+`\n${CLAR[key]||"ممكن توضحلي أو تختار من الاختيارات؟"}`}
 // ---------- ranking (code only) ----------
 const WS=/precision|zbook|thinkpad p\d|workstation|quadro|rtx ?a\d{3,4}|mobile workstation/i;
 function cpuTier(c){c=(c||"").toLowerCase();if(/apple m[1-9]/.test(c))return /pro|max/.test(c)?5:4;if(/ultra 9|i9|ryzen 9/.test(c))return 5;if(/ultra 7|i7|ryzen 7/.test(c))return 4;if(/ultra 5|i5|ryzen 5|core 5/.test(c))return 3;if(/i3|ryzen 3/.test(c))return 2;return 1}
@@ -146,18 +169,18 @@ function rank(items,p,k=5){
 const BR={lenovo:"Lenovo",hp:"HP",dell:"Dell",asus:"Asus",apple:"Apple",msi:"MSI",acer:"Acer"};
 function ack(p,key){const n=p.name?" يا "+p.name:"";
  const T={
-  use:{gaming:`ألعاب؟ حلو ده${n}! 🎮`,code:`برمجة، جميل${n}! 👨‍💻 الجهاز لازم يتحمل شغلك.`,design:`تصميم ومونتاج! 🎨 ده شغل محتاج جهاز قوي ومظبوط${n}.`,eng:`هندسة${n}، 📐 برامجها بتحتاج جهاز مش هين.`,student:`مذاكرة وكلية${n}، 📚 ربنا يوفقك.`,office:`شغل مكتبي${n}، 💼 يعني الاعتماد والراحة أهم حاجة.`}[p.use],
-  fac:`${(FACS.find(f=>f[0]===p.fac)||[,""])[1].split(" /")[0]}${n}، حلو! 🎓`,
-  year:{1:"سنة أولى، بداية جميلة! غالبًا برامج التخصص لسه مبدأتش، فهراعي إن الجهاز يكمل معاك السنين الجاية.",2:"سنة تانية، التخصص بيبدأ يسخن 💪",3:"سنة تالتة، يعني البرامج الحقيقية بدأت.",4:"سنة رابعة، قربت تخلّص! 🎓 ومشروع التخرج محتاج جهاز مريح.",5:"سنين كتير جامعة، ربنا يوفقك! 🙏",pg:"دراسات عليا، ربنا يعينك 🙏 الأبحاث محتاجة جهاز يعتمد عليه."}[p.year],
-  screen:{s13:"شاشة صغيرة، يعني الأهم الوزن الخفيف ✔️",s15:"15 أو 16 بوصة، الحجم المريح لأغلب الناس 👌",s17:`شاشة كبيرة${n}، هتبقى مساحة ممتعة 👍`,any:"تمام، مش هنقيّد نفسنا بحجم معين."}[p.screen],
+  use:{gaming:`ألعاب؟ حلو ده${n}! `,code:`برمجة، جميل${n}! ‍ الجهاز لازم يتحمل شغلك.`,design:`تصميم ومونتاج!  ده شغل محتاج جهاز قوي ومظبوط${n}.`,eng:`هندسة${n}،  برامجها بتحتاج جهاز مش هين.`,student:`مذاكرة وكلية${n}،  ربنا يوفقك.`,office:`شغل مكتبي${n}،  يعني الاعتماد والراحة أهم حاجة.`}[p.use],
+  fac:`${(FACS.find(f=>f[0]===p.fac)||[,""])[1].split(" /")[0]}${n}، حلو! `,
+  year:{1:"سنة أولى، بداية جميلة! غالبًا برامج التخصص لسه مبدأتش، فهراعي إن الجهاز يكمل معاك السنين الجاية.",2:"سنة تانية، التخصص بيبدأ يسخن ",3:"سنة تالتة، يعني البرامج الحقيقية بدأت.",4:"سنة رابعة، قربت تخلّص!  ومشروع التخرج محتاج جهاز مريح.",5:"سنين كتير جامعة، ربنا يوفقك! ",pg:"دراسات عليا، ربنا يعينك  الأبحاث محتاجة جهاز يعتمد عليه."}[p.year],
+  screen:{s13:"شاشة صغيرة، يعني الأهم الوزن الخفيف ✔️",s15:"15 أو 16 بوصة، الحجم المريح لأغلب الناس ",s17:`شاشة كبيرة${n}، هتبقى مساحة ممتعة `,any:"تمام، مش هنقيّد نفسنا بحجم معين."}[p.screen],
   carry:{yes:"طبعًا، لو هتشيله كتير الوزن بيفرق، هركز على الأخف.",some:"تمام، هراعي إنه ميبقاش تقيل أوي.",no:"حلو، كده نقدر نختار جهاز أقوى براحتنا."}[p.carry],
   battery:{yes:"فاهمك، ساعات من غير شاحن مريحة. (ملحوظة صريحة: المحلات مبتكتبش عمر البطارية، فهراعيها بشكل تقريبي من نوع الجهاز.)",no:"تمام، يبقى نركز على القوة بدل البطارية."}[p.battery],
   brand:p.brand==="any"?"حلو، كده الاختيار أوسع.":`${BR[p.brand]||p.brand}؟ ماشي، هديله أولوية.`,
   cond:{new:"جديد بس، أمان أكتر ✔️",used:"المستعمل بحالة كويسة ممكن يوفر كتير، وهنبهك تتأكد من المحل.",any:"تمام، هنقارن الاتنين."}[p.cond]
  };
- const g=p.games&&key==="games"?`${p.games.map(x=>x.name).join(" و")}، اختيار حلو${n}! 🔥`:null;
- const a=key==="apps"&&p.apps?`${p.apps.map(x=>x.name).join(" و")}، كده فهمت شغلك${n} 👌`:null;
- return g||a||T[key]||"تمام 👌"}
+ const g=p.games&&key==="games"?`${p.games.map(x=>x.name).join(" و")}، اختيار حلو${n}! `:null;
+ const a=key==="apps"&&p.apps?`${p.apps.map(x=>x.name).join(" و")}، كده فهمت شغلك${n} `:null;
+ return g||a||T[key]||"تمام "}
 const SYS2=`You write short reasons for laptop picks, in casual friendly Egyptian Arabic, 1-2 sentences each, speaking to the person. Use ONLY the facts given (cpu, ram, gpu, condition, screen). Never state or guess prices or battery life, never invent specs. If condition is used or unconfirmed, say honestly to confirm with the store. Link each pick to what the person asked for (games, screen, weight, etc). Output ONLY a JSON array of strings, one per laptop in order.`;
 export default{
   async fetch(req,env){
@@ -180,8 +203,9 @@ export default{
     if(b.start||!key&&!b.step)return Response.json({profile:{},reply:"",next:mk("name")});
     const text=String(b.text||"").slice(0,300);
     const okk=await absorb(env,key,p,text,b.value);
-    if(!okk){return Response.json({profile:p,reply:key==="budget"?"مقدرتش أفهم الرقم 🙈 اكتبه كده مثلًا: 30 ألف، أو اختار من تحت.":"مفهمتش قصدك بالظبط 😅 ممكن تختار من الاختيارات أو تكتبها بشكل تاني؟",next:mk(key)})}
-    const a=key==="name"?(p.name?`أهلًا يا ${p.name}! 😊 اسم حلو، فرصة سعيدة.`:"ولا يهمك، نكمل! 😊"):ack(p,key);
+    if(!okk){if(env.LOGS&&text){try{await env.LOGS.put("x:"+Date.now()+":"+Math.random().toString(36).slice(2,6),JSON.stringify({step:key,text:text.slice(0,120)}),{expirationTtl:60*60*24*90})}catch(e){}}return Response.json({profile:p,reply:graceful(p,key,text),next:mk(key),unclear:true})}
+    if(key!=="name")harvest(p,text);
+    const a=key==="name"?(p.name?`أهلًا يا ${p.name}!  اسم حلو، فرصة سعيدة.`:"ولا يهمك، نكمل! "):ack(p,key);
     const nk=nextStep(p);
     if(nk){
       let extra="";
@@ -205,6 +229,6 @@ export default{
       const left=p.budget-x.p;if(left>=1000)pr.push(`أقل من ميزانيتك بحوالي ${fm(left/1000)} ألف`);
       return{id:x.id,reason:(i===0?"الأنسب لإجاباتك: ":"")+pr.slice(0,4).join("، ")+".",ai:false}});
     const nm=p.name?`${p.name}، `:"";
-    return Response.json({profile:p,reply:`${a}\n${nm}خلصنا الأسئلة! 🎉 على أساس كل إجاباتك دي أفضل 5 اختيارات${relaxed?" (خففت شرط الماركة أو الشاشة عشان ألاقي نتايج)":""}. الأسعار والمواصفات من المحلات مباشرة، والذكاء الاصطناعي بيفهم كلامك بس، مش بيكتب أسعار.`,picks,next:{key:"done",q:"",chips:[O("restart","🔄 ابدأ من جديد"),O(String(Math.round(p.budget*1.25/1000)*1000),"💰 وريني بميزانية أعلى 25%")],done:TOTAL,total:totalOf(p)}});
+    return Response.json({profile:p,reply:`${a}\n${nm}خلصنا الأسئلة!  على أساس كل إجاباتك دي أفضل 5 اختيارات${relaxed?" (خففت شرط الماركة أو الشاشة عشان ألاقي نتايج)":""}. الأسعار والمواصفات من المحلات مباشرة، والذكاء الاصطناعي بيفهم كلامك بس، مش بيكتب أسعار.`,picks,next:{key:"done",q:"",chips:[O("restart"," ابدأ من جديد"),O(String(Math.round(p.budget*1.25/1000)*1000)," وريني بميزانية أعلى 25%")],done:TOTAL,total:totalOf(p)}});
   }
 };
