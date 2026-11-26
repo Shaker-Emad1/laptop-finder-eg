@@ -12,7 +12,7 @@ for f in glob.glob("cache/*.json"):
 def get(u):
     try: return urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":UA}),timeout=12).read(30000000).decode("utf8","ignore")
     except Exception: return ""
-CATS=[("laptop",r"laptop|notebook|لاب\s?توب|macbook"),
+CATS=[("phone",r"\b(iphone\s?\d+|galaxy\s?[sazm]\d+|smart ?phone|mobile phone|موبايل|redmi|poco|realme|infinix|tecno|honor|oppo|vivo|xiaomi\s?\d|pixel \d|nokia|itel)\b.*(\d+\s?gb|5g|4g)|\b(iphone|galaxy (s|a|z)|redmi note)\b"),("laptop",r"laptop|notebook|لاب\s?توب|macbook"),
 ("gpu",r"geforce|radeon|\brtx\s?\d{3,4}|\bgtx\s?\d{3,4}|graphics card|كارت شاشة|\bvga\b.*(gddr|\d+gb)|rx\s?\d{4}"),
 ("motherboard",r"motherboard|mainboard|مازر|\b[abhxzq]\d{2,3}[0-9a-z]?m?\b.*(am[45]|lga ?\d{4}|socket)|\b(am[45]|lga ?1[0-9]{3})\b.*(wifi|ddr[45]|atx)"),
 ("cpu",r"(processor|cpu|معالج)|\b(ryzen\s?[3579]\s?\d{4}\w*|core\s?i[3579][- ]\d{4,5}\w*|core ultra [3579] \d{3}\w*)\b.*(box|tray|am[45]|lga|processor)"),
@@ -23,9 +23,12 @@ CATS=[("laptop",r"laptop|notebook|لاب\s?توب|macbook"),
 ("cooler",r"cpu cooler|\baio\b|liquid cooler|air cooler|مروحة معالج"),
 ("monitor",r"\bmonitor\b|شاشة\s?(جيمنج|كمبيوتر)|\b(144|165|240)\s?hz\b.*(ips|va)"),
 ("prebuilt_pc",r"gaming pc|desktop pc|prebuilt|pre-built|\bpc build|تجميعة|all[- ]in[- ]one|\bmini pc\b")]
+SPARE=r"laptop (ssd|ram|memory|battery|charger|screen|keyboard|fan)|battery|بطارية|شاحن لاب|charger|adapter|screen replacement|lcd|palmrest|hinge|laptop fan|power adapter|so-?dimm"
+ACC=r"keyboard|mouse|headset|headphone|sleeve|bag\b|backpack|cable|stand\b|webcam|speaker|controller|gamepad|mousepad|mouse pad|\bpad\b|hub\b|dock|usb|flash|ماوس|كيبورد|حقيبة|شنطة|سماعة|cooling pad|printer|router"
 def cat(t,pt=""):
     tx=t+" "+pt
-    if re.search(r"keyboard|mouse|headset|sleeve|bag\b|cable|adapter|charger|stand\b|webcam|speaker|controller|chair|desk|pad\b|ماوس|كيبورد|حقيبة|laptop (ssd|ram|memory|battery|charger)",tx,re.I) and not re.search(r"graphics card|motherboard",tx,re.I): return None
+    if re.search(SPARE,tx,re.I): return "spare_part"
+    if re.search(ACC,tx,re.I) and not re.search(r"graphics card|motherboard|geforce|radeon",tx,re.I): return "accessory"
     for k,v in CATS:
         if re.search(v,tx,re.I): return k
 def shop(r):
