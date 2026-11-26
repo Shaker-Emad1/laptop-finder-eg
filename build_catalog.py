@@ -85,6 +85,11 @@ def sub(items,table):
         else:z['k']='other'
 sub(accs,ACCK);sub(spares,SPK)
 out={'phone':group(phones,pk),'tablet':group(tabs,pk),'part':group(parts,tk),'spare':group(spares,tk),'acc':group(accs,tk)}
+import os,json as _j
+_ps=_j.load(open('data/phones/page_specs.json')) if os.path.exists('data/phones/page_specs.json') else {}
+for g in out['phone']:
+    for k,v in _ps.get(g['id'],{}).items():
+        g['a'].setdefault(k,v)
 upd=re.search(r'parts_(.*)\.csv',src).group(1)
 for k,v in out.items():
     if k in('acc','spare'):v=[g for g in v][:6000]

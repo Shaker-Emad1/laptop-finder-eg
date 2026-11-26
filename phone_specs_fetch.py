@@ -13,7 +13,11 @@ def ok(u):
     r=rp[b]
     return True if r is None else r.can_fetch(UA,u)
 n=0;skip=0;fail=0
+import os as _o
+DONE=json.load(open('data/phones/page_specs.json')) if _o.path.exists('data/phones/page_specs.json') else {}
+os.makedirs('cache/phonepages',exist_ok=True)
 for x in d:
+    if x['id'] in DONE:continue
     for o in x['of'][:1]:
         u=o['u'];f='cache/phonepages/'+hashlib.md5(u.encode()).hexdigest()+'.html'
         if os.path.exists(f):continue

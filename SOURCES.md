@@ -87,3 +87,6 @@ Live site switched to the shop-style design (light only) on approval. Rollback: 
 
 ## Store badges
 Store marks are third-party trademarks and no store offers a licensed logo pack, so the site shows our own generated monogram badges (first letter of the domain on a color derived from the domain). No store logos or favicons are copied.
+
+## Phone page specs
+chip/battery/camera/screen parsed from each store's own public product page (JSON-LD, meta description, spec table) by phone_specs_fetch.py / phone_specs_parse.py. robots.txt checked, 1.5s delay, own bot UA, one page per phone. Camera = highest MP figure mentioned (may be selfie). Apple battery not published by stores. Output: data/phones/page_specs.json.
