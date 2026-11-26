@@ -21,7 +21,7 @@
    "https://www.abcshop-eg.com/sitemap.xml"
   ],
   "method": "jsonld",
-  "n": 0
+  "n": 3
  },
  {
   "domain": "advancedcompu.com",
@@ -43,7 +43,7 @@
    "https://ahw.store/sitemap.xml"
   ],
   "method": "shopify_feed+jsonld",
-  "n": 42
+  "n": 43
  },
  {
   "domain": "albetarstore.com",
@@ -251,7 +251,7 @@
    "https://www.compumarts.com/sitemap.xml"
   ],
   "method": "shopify_feed",
-  "n": 443
+  "n": 444
  },
  {
   "domain": "computecheg.com",
@@ -844,16 +844,15 @@
   "domain": "nileshopper.com",
   "base": "https://nileshopper.com",
   "home": 200,
-  "plat": "shopify",
+  "plat": "woocommerce",
   "sm": [
    "https://nileshopper.com/sitemap.xml",
    "https://nileshopper.com/products/sitemap/1.xml",
    "https://nileshopper.com/products/sitemap/2.xml",
    "https://nileshopper.com/products/sitemap/3.xml",
-   "https://nileshopper.com/products/sitemap/4.xml",
-   "https://nileshopper.com/products/sitemap/5.xml"
+   "https://nileshopper.com/products/sitemap/4.xml"
   ],
-  "method": "shopify_feed+jsonld",
+  "method": "woo_feed+jsonld",
   "n": 0
  },
  {
@@ -913,7 +912,7 @@
    "https://priceteq.com/pt-sitemap.xml"
   ],
   "method": "jsonld",
-  "n": 9
+  "n": 0
  },
  {
   "domain": "prieq.com",
