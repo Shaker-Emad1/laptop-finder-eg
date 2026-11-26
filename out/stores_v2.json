@@ -1,9 +1,27 @@
 [
  {
+  "domain": "2c.com.eg",
+  "base": "https://2c.com.eg",
+  "home": 200,
+  "plat": "other",
+  "sm": [
+   "https://2c.com.eg/sitemap-ar.xml",
+   "https://2c.com.eg/sitemap-en.xml"
+  ],
+  "method": "jsonld",
+  "n": 0
+ },
+ {
   "domain": "abcshop-eg.com",
-  "base": "https://www.abcshop-eg.com",
-  "home": 0,
-  "plat": "unreachable"
+  "base": "https://abcshop-eg.com",
+  "home": 200,
+  "plat": "other",
+  "sm": [
+   "https://www.abcshop-eg.com/sitemap.xml",
+   "https://www.abcshop-eg.com/sitemap.xml"
+  ],
+  "method": "jsonld",
+  "n": 0
  },
  {
   "domain": "advancedcompu.com",
@@ -25,7 +43,7 @@
    "https://ahw.store/sitemap.xml"
   ],
   "method": "shopify_feed+jsonld",
-  "n": 24
+  "n": 43
  },
  {
   "domain": "albetarstore.com",
@@ -110,6 +128,17 @@
   "n": 0
  },
  {
+  "domain": "amlaptop.com",
+  "base": "https://amlaptop.com",
+  "home": 200,
+  "plat": "woocommerce",
+  "sm": [
+   "https://amlaptop.com/sitemap_index.xml"
+  ],
+  "method": "woo_feed+jsonld",
+  "n": 31
+ },
+ {
   "domain": "aplus.eg",
   "base": "https://aplus.eg",
   "home": 200,
@@ -159,7 +188,7 @@
    "https://btech.com/sitemap.xml"
   ],
   "method": "jsonld",
-  "n": 59
+  "n": 48
  },
  {
   "domain": "buy.com.eg",
@@ -208,8 +237,8 @@
   "home": 200,
   "plat": "woocommerce",
   "sm": [],
-  "method": "woo_feed+jsonld",
-  "n": 0
+  "method": "woo_feed",
+  "n": 2
  },
  {
   "domain": "compumarts.com",
@@ -369,6 +398,17 @@
   "n": 0
  },
  {
+  "domain": "elbadrgroupeg.store",
+  "base": "https://elbadrgroupeg.store",
+  "home": 200,
+  "plat": "other",
+  "sm": [
+   "https://elbadrgroupeg.store/sitemap.xml"
+  ],
+  "method": "jsonld",
+  "n": 25
+ },
+ {
   "domain": "elghazawy.com",
   "base": "https://elghazawy.com",
   "home": 200,
@@ -419,14 +459,8 @@
  {
   "domain": "esterad.com.eg",
   "base": "https://esterad.com.eg",
-  "home": 200,
-  "plat": "other",
-  "sm": [
-   "https://esterad.com.eg/sitemap.xml",
-   "https://esterad.com.eg/sitemap_index.xml"
-  ],
-  "method": "jsonld",
-  "n": 0
+  "home": 403,
+  "plat": "blocked"
  },
  {
   "domain": "etcegy.com",
@@ -495,6 +529,17 @@
   "base": "https://i-techegypt.com",
   "home": 403,
   "plat": "blocked"
+ },
+ {
+  "domain": "ictechdistribution.com",
+  "base": "https://ictechdistribution.com",
+  "home": 200,
+  "plat": "other",
+  "sm": [
+   "https://www.ictechdistribution.com/sitemap.xml"
+  ],
+  "method": "jsonld",
+  "n": 0
  },
  {
   "domain": "ik-tec.com",
@@ -613,13 +658,18 @@
    "https://kolasaar.com/sitemap.xml"
   ],
   "method": "jsonld",
-  "n": 4
+  "n": 0
  },
  {
   "domain": "laapak.com",
   "base": "https://laapak.com",
-  "home": 308,
-  "plat": "blocked"
+  "home": 200,
+  "plat": "other",
+  "sm": [
+   "https://laapak.com/sitemap.xml"
+  ],
+  "method": "jsonld",
+  "n": 3
  },
  {
   "domain": "lapstation.store",
@@ -755,7 +805,7 @@
    "https://mobilemasr.com/sitemap.xml"
   ],
   "method": "jsonld",
-  "n": 0
+  "n": 14
  },
  {
   "domain": "mobileshop.com.eg",
@@ -893,9 +943,15 @@
  },
  {
   "domain": "qualityeg.com",
-  "base": "https://www.qualityeg.com",
-  "home": 0,
-  "plat": "unreachable"
+  "base": "https://qualityeg.com",
+  "home": 200,
+  "plat": "other",
+  "sm": [
+   "https://www.qualityeg.com/sitemap.xml",
+   "https://www.qualityeg.com/sitemap.xml"
+  ],
+  "method": "jsonld",
+  "n": 0
  },
  {
   "domain": "ram-egypt.com",
@@ -909,8 +965,14 @@
  {
   "domain": "raneen.com",
   "base": "https://raneen.com",
-  "home": 405,
-  "plat": "blocked"
+  "home": 200,
+  "plat": "other",
+  "sm": [
+   "https://www.raneen.com/sitemap/sitemap_ar.xml",
+   "https://www.raneen.com/sitemap/sitemap_en.xml"
+  ],
+  "method": "jsonld",
+  "n": 0
  },
  {
   "domain": "rashadtech.com",
@@ -933,10 +995,27 @@
   "n": 0
  },
  {
+  "domain": "rayashop.com",
+  "base": "https://www.rayashop.com",
+  "home": 200,
+  "plat": "other",
+  "sm": [
+   "https://www.rayashop.com/ar-sitemap.xml",
+   "https://www.rayashop.com/en-sitemap.xml"
+  ],
+  "method": "jsonld",
+  "n": 0
+ },
+ {
   "domain": "shop.halan.com",
   "base": "https://shop.halan.com",
-  "home": 308,
-  "plat": "blocked"
+  "home": 200,
+  "plat": "other",
+  "sm": [
+   "https://shop.halan.com/sitemap/site-map"
+  ],
+  "method": "jsonld",
+  "n": 0
  },
  {
   "domain": "shop.itegy.com.eg",
@@ -1062,8 +1141,13 @@
  {
   "domain": "sysgot.com",
   "base": "https://sysgot.com",
-  "home": 308,
-  "plat": "blocked"
+  "home": 200,
+  "plat": "other",
+  "sm": [
+   "https://www.sysgot.com/sitemap.xml"
+  ],
+  "method": "jsonld",
+  "n": 0
  },
  {
   "domain": "tajer-eg.com",
