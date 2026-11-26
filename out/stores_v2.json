@@ -21,7 +21,7 @@
    "https://www.abcshop-eg.com/sitemap.xml"
   ],
   "method": "jsonld",
-  "n": 0
+  "n": 3
  },
  {
   "domain": "advancedcompu.com",
@@ -237,8 +237,8 @@
   "home": 200,
   "plat": "woocommerce",
   "sm": [],
-  "method": "woo_feed",
-  "n": 2
+  "method": "woo_feed+jsonld",
+  "n": 0
  },
  {
   "domain": "compumarts.com",
@@ -943,15 +943,9 @@
  },
  {
   "domain": "qualityeg.com",
-  "base": "https://qualityeg.com",
-  "home": 200,
-  "plat": "other",
-  "sm": [
-   "https://www.qualityeg.com/sitemap.xml",
-   "https://www.qualityeg.com/sitemap.xml"
-  ],
-  "method": "jsonld",
-  "n": 0
+  "base": "https://www.qualityeg.com",
+  "home": 0,
+  "plat": "unreachable"
  },
  {
   "domain": "ram-egypt.com",
@@ -996,7 +990,7 @@
  },
  {
   "domain": "rayashop.com",
-  "base": "https://www.rayashop.com",
+  "base": "https://rayashop.com",
   "home": 200,
   "plat": "other",
   "sm": [
@@ -1271,10 +1265,10 @@
   "domain": "wb.com.eg",
   "base": "https://wb.com.eg",
   "home": 200,
-  "plat": "woocommerce",
+  "plat": "other",
   "sm": [],
-  "method": "woo_feed",
-  "n": 9
+  "method": "jsonld",
+  "n": 0
  },
  {
   "domain": "yas-eg.com",
