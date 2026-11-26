@@ -9,3 +9,16 @@ Updated 2026-11-26. Rule: only public, legitimate sources. Nothing copied from c
 | Kaggle phone datasets | none yet | license must be CC0/CC-BY/ODbL on the dataset page, and not scraped from a restricted site | pending license check |
 | Jumia | none | robots.txt needs an identified bot with a project contact; contact not decided | excluded |
 | Noon, Jumia JForce, Amazon.eg | none | affiliate link programs, not data feeds | not data |
+
+## Chat datasets: license review (2026-11-26)
+Used:
+- PCGameBenchmarks game requirements + estimated FPS (https://github.com/emilioagustin83/pc-game-fps-dataset): CC BY 4.0, attribution required (shown in site footer). Used for game -> GPU need (1080p high FPS >= 60 on reference desktop GPUs; laptop GPUs are slower, so this is approximate). 16,623 games in site/games.json.
+- Wikidata smartphone items: CC0.
+Accepted, not integrated yet:
+- Omar-youssef/English-Egyptian-Arabic-Translation (Hugging Face): Apache-2.0, 9.11k rows. Candidate for style/phrase bank.
+Rejected:
+- fr3on/egyptian-dialogue: declares CC BY 4.0 but the text comes from TV-series subtitles (copyright of the underlying text unclear).
+- 4factors/arabic-egyptian-sample: CC BY-NC 4.0 (non-commercial).
+- UBC-NLP/alexandria: license not stated on the page we could read.
+- Kaggle laptop datasets (several): license text not retrievable (Kaggle page errors), so unverified, skipped. Our own store data is used instead.
+- GSMArena: terms forbid copying.

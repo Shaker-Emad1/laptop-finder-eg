@@ -39,6 +39,11 @@ law:[["عادي|word|pdf|مذاكره|بحث|zoom",1,8,0,"Word وPDF ومذاك�
 const FACQ={eng:"أنهي برامج هندسية هتحتاجها فعلًا؟ (AutoCAD، Revit، SolidWorks، MATLAB، ETABS، ANSYS...)",med:"كليات الطب غالبًا احتياجها خفيف 😊 هتحتاج إيه غير المحاضرات وPDF؟ (SPSS للأبحاث، تشريح 3D وصور أشعة، مونتاج).",agri:"هتحتاج برامج زي ArcGIS/QGIS للخرائط، أو SPSS وR للإحصاء، ولا مذاكرة وأبحاث عادية؟",sci:"في كلية العلوم بتحتاج إيه؟ (SPSS، MATLAB، Python/R، ChemDraw/Gaussian، LaTeX...)",comm:"في التجارة بتحتاج إيه؟ (Excel متقدم، ERP/SAP، Power BI، SPSS، برامج محاسبة...)",cs:"بتشتغل بإيه في الحاسبات؟ (ويب، Python وداتا، ذكاء اصطناعي، Android، Docker/VMs، Unity...)",arch:"في العمارة والفنون البرامج تقيلة 🏗️ هتستخدم إيه؟ (Revit، AutoCAD، Lumion، SketchUp، 3ds Max، Photoshop...)",law:"في كليتك غالبًا الاحتياج خفيف. هتحتاج إيه؟ (Word وPDF ومذاكرة، ولا تصميم ومونتاج؟)"};
 const FACCH={eng:["AutoCAD","Revit","SolidWorks","MATLAB","ETABS/SAP","ANSYS"],med:["PDF ومحاضرات","SPSS وأبحاث","تشريح 3D وأشعة"],agri:["ArcGIS/QGIS","SPSS/R","مذاكرة وأبحاث"],sci:["SPSS","MATLAB","Python/R","ChemDraw","LaTeX"],comm:["Excel متقدم","ERP/SAP","Power BI","SPSS","برامج محاسبة"],cs:["ويب","Python وداتا","ذكاء اصطناعي","Android","Docker/VMs"],arch:["Revit","AutoCAD","Lumion","SketchUp","3ds Max","Photoshop"],law:["Word وPDF ومذاكرة","تصميم ومونتاج"]};
 const FACKW=[["eng",/هندس/],["med",/طب|صيدل|اسنان|تمريض|علاج طبيعي|بيطر/],["agri",/زراع/],["sci",/علوم|فيزياء|كيميا|احياء|جيولوج/],["comm",/تجار|محاسب|اقتصاد|ادار/],["cs",/حاسب|معلومات|ذكاء|برمج/],["arch",/عمار|فنون|تصميم|ديكور|جميل/],["law",/حقوق|اداب|اعلام|لغات|تربي|خدم|سياس/]];
+
+// ---- games dataset: PCGameBenchmarks (CC BY 4.0, https://pcgamebenchmarks.com) estimated FPS at 1080p high on reference desktop GPUs ----
+let GM=null;async function getGames(env){if(GM)return GM;try{const r=await env.ASSETS.fetch(new Request(new URL("/games.json",globalThis.__url)));GM=(await r.json()).map(g=>({n:g[0],l:g[0].toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/ +/g," ").trim(),f:g[2]}))}catch(e){GM=[]}return GM}
+function needFromFps(f){const [iris,g1650,r3060,r4060,r4070]=f;const ok=v=>v!=null&&v>=60;if(ok(iris))return 0;if(ok(g1650))return 2;if(ok(r3060))return 3;if(ok(r4060))return 4;return 5}
+async function lookupGames(env,text){const GL=await getGames(env);const items=String(text).split(/[,،\n+\/]| و |&/).map(s=>s.toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/ +/g," ").trim()).filter(s=>s.length>=3);const out=[];for(const it of items){let hit=GL.find(g=>g.l===it);if(!hit){const c=GL.filter(g=>g.l.startsWith(it)||(" "+g.l+" ").includes(" "+it+" "));if(c.length)hit=c.sort((a,b)=>a.l.length-b.l.length)[0]}if(hit&&!out.some(o=>o.name===hit.n))out.push({name:hit.n,need:needFromFps(hit.f),src:"pcgb"})}return out}
 // ---------- steps ----------
 const O=(v,l)=>({v,l});
 const CH=(k,p)=>{const c=STEPS[k].chips;return typeof c==="function"?c(p):c};
@@ -81,7 +86,7 @@ async function absorb(env,key,p,text,value){
   const st={chips:CH(key,p)},t=String(text||"").trim();
   if(key==="name"){if(value==="skip"){p.name="";return true}const w=t.replace(/^(انا|أنا|اسمي|اسمى|معاك|انا اسمي)\s+/i,"").trim().split(/\s+/).slice(0,2).join(" ");if(!w||w.length>24)return false;p.name=w;return true}
   if(key==="use"){let v=value;if(!v){const n=norm(t);for(const [re,u] of USEKW)if(re.test(n)){v=u;break}}if(!v)v=await aiPick(env,"what will the laptop be used for",st.chips,t);if(!v)return false;p.use=v;return true}
-  if(key==="games"){let names=value&&value.startsWith("g:")?value.slice(2):t;let g=findGames(names);const known=g.length;if(!g.length&&names.length>1){g=await aiGameTier(env,names)}if(!g.length)return false;p.games=g;p.level=Math.max(...g.map(x=>x.tier));return true}
+  if(key==="games"){let names=value&&value.startsWith("g:")?value.slice(2):t;const toNeed=t=>t>=4?5:t===3?4:t===2?2:0;let g=findGames(names).map(x=>({...x,need:toNeed(x.tier)}));const ds=await lookupGames(env,names);for(const d of ds){const i=g.findIndex(x=>x.name.toLowerCase().includes(d.name.toLowerCase().slice(0,5)));if(i>=0)g.splice(i,1);g.push({...d,tier:d.need>=5?4:d.need>=4?3:d.need>=2?2:1})}if(!g.length&&names.length>1){g=(await aiGameTier(env,names)).map(x=>({...x,need:toNeed(x.tier)}))}if(!g.length)return false;p.games=g;p.level=Math.max(...g.map(x=>x.tier));p.gpuNeed=Math.max(...g.map(x=>x.need));return true}
   if(key==="fac"){let v=value;if(!v){const n=norm(t);for(const [f,re] of FACKW)if(re.test(n)){v=f;break}}if(!v)v=await aiPick(env,"university faculty",FACS.map(([a,b])=>O(a,b)),t);if(!v||!SWF[v])return false;p.fac=v;return true}
   if(key==="apps"){let nm=value&&value.startsWith("g:")?value.slice(2):t;if(nm==="عادي"){p.apps=[{name:"استخدام عادي",level:1,ram:8,gpu:0}]}else{let a=findApps(p.use,nm,p);if(!a.length)a=await aiApps(env,p.use==='student'?'university faculty '+p.fac:p.use,nm);if(!a.length)return false;p.apps=a}p.level=Math.max(...p.apps.map(x=>x.level));p.ramMin=Math.max(...p.apps.map(x=>x.ram));p.gpuNeed=Math.max(...p.apps.map(x=>x.gpu));return true}
   if(key==="budget"){const b=parseBudget(value||t);if(!b)return false;p.budget=b;return true}
@@ -93,7 +98,7 @@ const WS=/precision|zbook|thinkpad p\d|workstation|quadro|rtx ?a\d{3,4}|mobile w
 function cpuTier(c){c=(c||"").toLowerCase();if(/apple m[1-9]/.test(c))return /pro|max/.test(c)?5:4;if(/ultra 9|i9|ryzen 9/.test(c))return 5;if(/ultra 7|i7|ryzen 7/.test(c))return 4;if(/ultra 5|i5|ryzen 5|core 5/.test(c))return 3;if(/i3|ryzen 3/.test(c))return 2;return 1}
 function gpuTier(g){g=(g||"").toUpperCase();const m=g.match(/RTX(\d{4})/);if(m){const n=+m[1];return n>=5070||(n>=4070&&n<5000)?5:n>=4060?4:3}if(/GTX16|GTX 16|GTX/.test(g))return 2;if(/MX/.test(g))return 1;return 0}
 function rank(items,p,k=5){
-  const g=p.use==="gaming",lvl=p.level||1,need=g?(lvl>=4?5:lvl===3?4:lvl===2?2:0):0;
+  const g=p.use==="gaming",lvl=p.level||1,need=g?(p.gpuNeed!=null?p.gpuNeed:(lvl>=4?5:lvl===3?4:lvl===2?2:0)):0;
   const cand=items.filter(x=>x.p<=p.budget&&x.cpu&&x.r&&(x.g!==""||/apple/i.test(x.b))).filter(x=>{
     const gt=gpuTier(x.gpu);
     if(g){if(WS.test(x.t)||WS.test(x.gpu||""))return false;if(gt<need&&!(need===0))return false;if(lvl>=2&&gt===0&&!/apple/i.test(x.b))return false}
@@ -131,7 +136,7 @@ function ack(p,key){const n=p.name?" يا "+p.name:"";
 const SYS2=`You write short reasons for laptop picks, in casual friendly Egyptian Arabic, 1-2 sentences each, speaking to the person. Use ONLY the facts given (cpu, ram, gpu, condition, screen). Never state or guess prices or battery life, never invent specs. If condition is used or unconfirmed, say honestly to confirm with the store. Link each pick to what the person asked for (games, screen, weight, etc). Output ONLY a JSON array of strings, one per laptop in order.`;
 export default{
   async fetch(req,env){
-    const url=new URL(req.url);
+    const url=new URL(req.url);globalThis.__url=req.url;
     if(url.pathname!=="/api/chat")return env.ASSETS.fetch(req);
     if(req.method!=="POST")return new Response("POST only",{status:405});
     let b;try{b=await req.json()}catch(e){return Response.json({error:"bad json"},{status:400})}
@@ -147,7 +152,7 @@ export default{
     const nk=nextStep(p);
     if(nk){
       let extra="";
-      if(key==="games"){const nm=p.games.map(g=>g.name+(g.est?" (تقدير)":"")).join("، ");const L={1:"أي كارت بسيط يكفي",2:"محتاج كارت شاشة مخصص متوسط (زي GTX 1650 / RTX 3050)",3:"محتاج كارت قوي (زي RTX 4050 أو 4060)",4:"محتاج كارت قوي جدًا (RTX 4070 أو أعلى)"}[p.level];extra=`\nمن متطلبات ${nm}: ${L}.`}
+      if(key==="games"){const nm=p.games.map(g=>g.name+(g.est?" (تقدير)":g.src==="pcgb"?" ✓":"")).join("، ");const L={0:"أي كارت بسيط يكفي",2:"محتاج كارت شاشة مخصص متوسط (زي GTX 1650 / RTX 3050)",3:"محتاج كارت RTX 3050/3060 تقريبًا",4:"محتاج كارت قوي (زي RTX 4060)",5:"محتاج كارت قوي جدًا (RTX 4070 أو أعلى)"}[p.gpuNeed];extra=`\nمن متطلبات ${nm}: ${L}.`}
       if(key==="apps"){extra=`\nمن متطلبات ${p.apps.map(x=>x.name+(x.est?" (تقدير)":"")).join("، ")}: رام ${p.ramMin} جيجا على الأقل${p.gpuNeed>=4?"، وكارت شاشة قوي (RTX)":p.gpuNeed>=2?"، وكارت شاشة مخصص":""}.`}
       return Response.json({profile:p,reply:a+extra,next:mk(nk)});
     }
