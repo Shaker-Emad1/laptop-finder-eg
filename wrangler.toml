@@ -4,3 +4,7 @@ compatibility_date = "2026-11-01"
 
 [ai]
 binding = "AI"
+
+[[kv_namespaces]]
+binding = "LOGS"
+id = "a02ed90f8bfd4ac5b8b937b84f0dd84d"
