@@ -269,17 +269,6 @@ const q=$("#q"),sug=$("#sug");
 q.oninput=()=>{const w=q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);if(!w.length||!P.length){sug.style.display="none";return}const r=asc(P.filter(x=>w.every(t=>(x.t+" "+x.b).toLowerCase().includes(t))),x=>x.p).slice(0,6);sug.innerHTML=r.map(x=>`<a href="#/p/${encodeURIComponent(x.id)}"><img src="${esc(x.im)}" alt="" referrerpolicy="no-referrer"><span>${esc(x.t.slice(0,60))}</span><b>${fmt(x.p)}</b></a>`).join("");sug.style.display=r.length?"block":"none"};
 q.onblur=()=>setTimeout(()=>sug.style.display="none",200);
 $("#sf").onsubmit=e=>{e.preventDefault();F.q=q.value;sug.style.display="none";location.hash="#/l/all?q="+encodeURIComponent(q.value)};
-/* chat (uses the live /api/chat) */
-let CP={},CS=null,BUSY=false;
-function openChat(){$("#chat").classList.add("open");if(!CS)cstart()}$("#fab").onclick=openChat;$("#hchat").onclick=openChat;$("#cx").onclick=()=>$("#chat").classList.remove("open");
-function say(t,c){const d=document.createElement("div");d.className="m "+c;d.textContent=t;$("#log").appendChild(d);$("#log").scrollTop=1e6}
-function mini(pk){pk.forEach(p=>{const x=P.find(y=>y.id==="l"+(ALL.laptop.length&&0)||0)});}
-async function api(b){const r=await fetch("/api/chat",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)});return r.json()}
-function chips(n){$("#qc").innerHTML="";((n&&n.chips)||[]).forEach(c=>{const b=document.createElement("button");b.textContent=c.l;b.onclick=()=>ans(c.l,c.v);$("#qc").appendChild(b)})}
-function showPicks(pk){const raw=window._raw||{};pk.forEach(p=>{const x=raw[p.id];if(!x)return;const d=document.createElement("a");d.className="mini";d.href="#/p/l"+x.m;d.onclick=()=>$("#chat").classList.remove("open");d.innerHTML=`<img src="${esc(x.im)}" alt="" referrerpolicy="no-referrer"><span><b>${esc(x.t.slice(0,70))}</b><small>${esc(p.reason||"")}</small><b style="color:var(--ac)">${fmt(x.p)} جنيه</b></span>`;$("#log").appendChild(d)});$("#log").scrollTop=1e6}
-async function handle(j){CP=j.profile||CP;if(j.reply)say(j.reply,"a");if(j.picks&&j.picks.length)showPicks(j.picks);if(j.next){CS=j.next.key;if(j.next.q&&(j.side||!(j.picks&&j.picks.length)))say(j.next.q,"a");chips(j.next)}}
-async function cstart(){if(!window._raw){const d=await fetch("data.json").then(r=>r.json());window._raw=Object.fromEntries(d.items.map(x=>[x.id,x]))}CS="x";const j=await api({start:true});await handle(j)}
-async function ans(t,v){if(BUSY||!t)return;BUSY=true;say(t,"u");$("#qc").innerHTML="";if(v==="restart"){CP={};const j=await api({start:true});await handle(j);BUSY=false;return}try{const j=await api({profile:CP,step:CS,text:t,value:v});await handle(j)}catch(e){say("حصلت مشكلة في الاتصال، جرب تاني.","a")}BUSY=false}
-$("#cf").onsubmit=e=>{e.preventDefault();const v=$("#ci").value.trim();$("#ci").value="";ans(v)};
+/* chat widget lives in chat.js */
 load();
-</script></body></html>
+</script><script src="chat.js" defer></script></body></html>

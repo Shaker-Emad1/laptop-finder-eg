@@ -2,10 +2,10 @@
 // Rules: prices/specs come only from data.json; the AI never writes prices; ranking is code.
 const MODEL="@cf/meta/llama-3.1-8b-instruct-fast";
 let DATA=null,DATA_AT=0;
-async function getData(env,url){if(DATA&&Date.now()-DATA_AT<300000)return DATA;const r=await env.ASSETS.fetch(new Request(new URL("/data.json",url)));DATA=await r.json();DATA_AT=Date.now();return DATA}
+async function getData(env,url){if(DATA&&Date.now()-DATA_AT<300000)return DATA;const r=await env.ASSETS.fetch(new Request(new URL("/data.json",url)));DATA=await r.json();try{MEDS=medOf(DATA)}catch(e){}DATA_AT=Date.now();return DATA}
 async function llm(env,messages,max=200,t=0.4){const r=await env.AI.run(env.MODEL||MODEL,{messages,max_tokens:max,temperature:t});const o=r.response!=null?r.response:(r.choices&&r.choices[0]&&r.choices[0].message?r.choices[0].message.content:"");return typeof o==="string"?o:(o==null?"":JSON.stringify(o))}
 const AR="٠١٢٣٤٥٦٧٨٩";
-const FRANCO={"talib":"طالب","talb":"طالب","taleb":"طالب","kolleya":"كليه","kolleyet":"كليه","koleya":"كليه","koleyet":"كليه","kolia":"كليه","handasa":"هندسه","handasah":"هندسه","tegara":"تجاره","tigara":"تجاره","7asabat":"حاسبات","hasabat":"حاسبات","tb":"طب","moza2ra":"مذاكره","mozakra":"مذاكره","mozakera":"مذاكره","laptop":"لابتوب","labtop":"لابتوب","games":"العاب","gaming":"العاب","gamez":"العاب","gamer":"العاب","alf":"الف","alaf":"الف","3ayez":"عايز","3ayz":"عايز","3ayza":"عايزه","ayez":"عايز","3awez":"عايز","3ayez":"عايز","sho8l":"شغل","shoghl":"شغل","shughl":"شغل","sheghl":"شغل","barmaga":"برمجه","bargama":"برمجه","montage":"مونتاج","msh":"مش","mesh":"مش","a3raf":"اعرف","aaraf":"اعرف","gdn":"جدا","gedan":"جدا","geddan":"جدا","ah":"اه","aywa":"ايوه","ayowa":"ايوه","la":"لا","la2":"لا","lenovo":"lenovo","dell":"dell","hp":"hp","mac":"ماك","fe":"في","fi":"في","ana":"","el":"","w":"و","wala":"ولا","kebeer":"كبير","kbeer":"كبير","so3'ayar":"صغير","so8ayar":"صغير","sghir":"صغير","5afeef":"خفيف","khafif":"خفيف","gded":"جديد","gedid":"جديد","mosta3mal":"مستعمل","mosta3mel":"مستعمل","3adi":"عادي","3ady":"عادي","edara":"ادارة","fanon":"فنون","alsun":"السن","tarbeya":"تربيه","e3lam":"اعلام"};
+const FRANCO={"talib":"طالب","talb":"طالب","taleb":"طالب","kolleya":"كليه","kolleyet":"كليه","koleya":"كليه","koleyet":"كليه","kolia":"كليه","handasa":"هندسه","handasah":"هندسه","tegara":"تجاره","tigara":"تجاره","7asabat":"حاسبات","hasabat":"حاسبات","tb":"طب","moza2ra":"مذاكره","mozakra":"مذاكره","mozakera":"مذاكره","laptop":"لابتوب","labtop":"لابتوب","games":"العاب","gaming":"العاب","gamez":"العاب","gamer":"العاب","alf":"الف","alaf":"الف","3ayez":"عايز","3ayz":"عايز","3ayza":"عايزه","ayez":"عايز","3awez":"عايز","3ayez":"عايز","sho8l":"شغل","shoghl":"شغل","shughl":"شغل","sheghl":"شغل","barmaga":"برمجه","bargama":"برمجه","montage":"مونتاج","msh":"مش","mesh":"مش","a3raf":"اعرف","aaraf":"اعرف","gdn":"جدا","gedan":"جدا","geddan":"جدا","ah":"اه","aywa":"ايوه","ayowa":"ايوه","la":"لا","la2":"لا","lenovo":"lenovo","dell":"dell","hp":"hp","mac":"ماك","fe":"في","fi":"في","ana":"","el":"","w":"و","wala":"ولا","kebeer":"كبير","kbeer":"كبير","so3'ayar":"صغير","so8ayar":"صغير","sghir":"صغير","5afeef":"خفيف","khafif":"خفيف","gded":"جديد","gedid":"جديد","mosta3mal":"مستعمل","mosta3mel":"مستعمل","3adi":"عادي","3ady":"عادي","edara":"ادارة","fanon":"فنون","alsun":"السن","tarbeya":"تربيه","e3lam":"اعلام","ma3had":"معهد","ma3hed":"معهد","fany":"فني","fani":"فني","seha":"صحي","se7a":"صحي","m3rafsh":"مش عارف","ma3rfsh":"مش عارف","m3rftsh":"معرفتش","darsa":"دراسه","gam3a":"جامعه","gama3a":"جامعه","sana":"سنه","sanah":"سنه","floos":"فلوس","mablagh":"مبلغ","raye7":"رايح","3alaptop":"","laptop":"لابتوب"};
 const TENS={"عشره":10,"عشرين":20,"ثلاثين":30,"تلاتين":30,"اربعين":40,"خمسين":50,"ستين":60,"سبعين":70,"ثمانين":80,"تمانين":80,"تسعين":90,"مئه":100,"ميه":100,"مايه":100};
 const UNITS={"واحد":1,"اتنين":2,"ثلاثه":3,"تلاته":3,"اربعه":4,"خمسه":5,"خمس":5,"سته":6,"ست":6,"سبعه":7,"سبع":7,"ثمانيه":8,"تمانيه":8,"تسعه":9,"تسع":9,"عشره":10,"حداشر":11,"اتناشر":12,"تلتاشر":13,"اربعتاشر":14,"خمستاشر":15,"ستاشر":16,"سبعتاشر":17,"تمنتاشر":18,"تسعتاشر":19};
 const norm=s=>{let t=String(s||"").replace(/[\u064B-\u0652\u0640]/g,"").replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").toLowerCase();
@@ -114,7 +114,7 @@ const KW={
  battery:[["no",/^لا|^لأ|^لا |مش مهم|الفيشه|مش فارق|مش مشكله|شاحن جنب|مش لازم|ملهاش لازمه/],["yes",/ايوه|ايوا|اه|اكيد|مهم|جدا|ساعات|ايوة|نعم|yes/]],
  cond:[["new",/مش مستعمل|مش عايز مستعمل|جديد|زيرو|بكر|new/],["used",/مستعمل|استيراد|يوزد|used/],["any",/فارق|الاتنين|اي/]]
 };
-const DK=/مش عارف|معرفش|مش متاكد|مش فاهم|اي حاجه|اي واحد|اي حاجة|مش مهم|مش فارق|ولا اعرف|مفيش|ماليش/;
+const DK=/مش عارف|معرفش|مش متاكد|مش فاهم|اي حاجه|اي واحد|اي حاجة|مش مهم|مش فارق|ولا اعرف|مفيش|ماليش|م3arf|ma3rf|msh 3arf|mesh 3aref|msh 3aref|لا اعرف|لست متاكد/;
 const DKDEF={screen:"any",carry:"some",battery:"no",brand:"any",cond:"any"};
 function kwPick(key,t){const n=norm(t);if(DKDEF[key]&&DK.test(n)&&!/(ايوه|اه|اكيد)/.test(n))return DKDEF[key];for(const [v,re] of (KW[key]||[]))if(re.test(n))return v;return null}
 async function absorb(env,key,p,text,value){
@@ -165,6 +165,32 @@ function rank(items,p,k=5){
     s+=Math.min(s/(x.p/10000),6)*1.5;s-=Math.max(0,x.p-p.budget*0.95)/1000*0.5;
     return s};
   const seen=new Set(),res=[];cand.map(x=>({x,s:sc(x)})).sort((a,b)=>b.s-a.s).forEach(o=>{const kk=o.x.m+"|"+o.x.cpu+"|"+o.x.gpu+"|"+o.x.r;if(res.length<k&&!seen.has(o.x.m)&&!seen.has(kk)){seen.add(o.x.m);seen.add(kk);res.push(o)}});return res}
+// ---------- budget feasibility check (real data: cheapest device meeting hard needs) ----------
+async function budgetCheck(env,p,url){const d=await getData(env,url);const g=p.use==="gaming";
+ const items=d.items.filter(x=>x.cpu&&x.p>3000&&x.r&&(x.g!==""||/apple/i.test(x.b)));
+ const ok=items.filter(x=>{if(p.cond==="new"&&/used/.test(x.c))return false;
+  if(p.brand&&p.brand!=="any"&&!(x.b||"").toLowerCase().includes(p.brand))return false;
+  const gt=/apple m/i.test(x.cpu)?4:gpuTier(x.gpu);
+  if(g){if((p.gpuNeed||0)>0&&gt<p.gpuNeed)return false;if((p.level||1)>=2&&gt===0&&!/apple/i.test(x.b))return false}
+  else{if((p.ramMin||0)>=16&&(+x.r||0)<16)return false;if((p.gpuNeed||0)>0&&gt<p.gpuNeed)return false}
+  return true});
+ if(!ok.length)return null;return{min:Math.min(...ok.map(x=>x.p)),n:ok.length}}
+// ---------- per-model median price (suspicious-ad detection) ----------
+let MEDS=null;
+function medOf(d){const g={};for(const x of d.items){if(x.p>3000&&x.cpu)(g[x.m]=g[x.m]||[]).push(x.p)}const M={};for(const k in g){const arr=g[k].sort((x,y)=>x-y);M[k]=arr[arr.length>>1]}return M}
+function suspOf(x){return !!(MEDS&&MEDS[x.m]&&x.p<0.72*MEDS[x.m])}
+const withTimeout=(pr,ms)=>Promise.race([pr,new Promise(r=>setTimeout(()=>r(null),ms))]);
+// ---------- two-sentence reasons via AI (validated; template fallback) ----------
+async function aiReasons(env,p,top){try{
+ const facts=top.map((o,i)=>{const x=o.x;return`${i+1}) ${String(x.t).slice(0,70)} | معالج ${x.cpu} | رام ${x.r||"?"} جيجا | تخزين ${x.st||"?"} | كارت ${x.gpu||"مدمج"} | شاشة ${x.sc||"?"} بوصة | حالة ${x.c}`});
+ const use=p.use==="gaming"?("يلعب: "+(p.games||[]).map(g=>g.name).join("، ")):p.apps?("برامجه: "+p.apps.map(a=>a.name).join("، ")):(p.use||"استخدام عام");
+ const out=await llm(env,[{role:"system",content:SYS2},{role:"user",content:`الشخص: ${use}. تفضيلاته: شاشة ${p.screen||"مش فارق"}، شيل ${p.carry||"عادي"}، ماركة ${p.brand||"مش فارق"}. اكتب سبب الترشيح لكل جهاز بالترتيب:\n`+facts.join("\n")}],430,0.5);
+ const m=out.match(/\[[\s\S]*\]/);const arr=m&&JSON.parse(m[0]);
+ if(!Array.isArray(arr)||arr.length!==top.length)return null;
+ const clean=arr.map(t=>String(t).replace(/\s+/g," ").trim());
+ if(clean.some(t=>t.length<30||t.length>420||/\d[\d,\.]*\s*(جنيه|ج\.م|الف)/.test(t)||/لابتوب رقم|جهاز رقم/.test(t)))return null;
+ return clean}catch(e){return null}}
+
 // ---------- warm, specific reactions (templated: reliable Egyptian Arabic, no AI invention) ----------
 const BR={lenovo:"Lenovo",hp:"HP",dell:"Dell",asus:"Asus",apple:"Apple",msi:"MSI",acer:"Acer"};
 function ack(p,key){const n=p.name?" يا "+p.name:"";
@@ -178,9 +204,10 @@ function ack(p,key){const n=p.name?" يا "+p.name:"";
   brand:p.brand==="any"?"حلو، كده الاختيار أوسع.":`${BR[p.brand]||p.brand}؟ ماشي، هديله أولوية.`,
   cond:{new:"جديد بس، أمان أكتر ✔️",used:"المستعمل بحالة كويسة ممكن يوفر كتير، وهنبهك تتأكد من المحل.",any:"تمام، هنقارن الاتنين."}[p.cond]
  };
+ const bd=key==="budget"&&p.budget?`ميزانية ${Math.round(p.budget/1000)} ألف جنيه، سجلتها عندي `:null;
  const g=p.games&&key==="games"?`${p.games.map(x=>x.name).join(" و")}، اختيار حلو${n}! `:null;
  const a=key==="apps"&&p.apps?`${p.apps.map(x=>x.name).join(" و")}، كده فهمت شغلك${n} `:null;
- return g||a||T[key]||"تمام "}
+ return bd||g||a||T[key]||"تمام "}
 const SYS2=`You write short reasons for laptop picks, in casual friendly Egyptian Arabic, 1-2 sentences each, speaking to the person. Use ONLY the facts given (cpu, ram, gpu, condition, screen). Never state or guess prices or battery life, never invent specs. If condition is used or unconfirmed, say honestly to confirm with the store. Link each pick to what the person asked for (games, screen, weight, etc). Output ONLY a JSON array of strings, one per laptop in order.`;
 
 // ---------- small talk, safety, data lookup ("tools") ----------
@@ -206,7 +233,7 @@ function sideSearch(p,text,data){
   if(!L.length)return{reply:"دورت في الداتا ومالقيتش لابتوب بالشروط دي بالظبط"+(max?`. جرب تزود الميزانية فوق ${Math.round(max/1000)} ألف شوية`:"")+".",picks:[]};
   const sc=x=>(gam?gpuTier(x.gpu)*4:0)+cpuTier(x.cpu)*3+(+x.r||0)/8-x.p/(max?max/6:20000);
   L.sort((a,b)=>sc(b)-sc(a));const top=L.slice(0,3),fm=v=>Math.round(v).toLocaleString("en-US");
-  return{reply:`لقيت ${L.length.toLocaleString("en-US")} لابتوب مطابق${br?" من "+BR[br]:""}${max?" تحت "+fm(max)+" جنيه":""}. دي أحسن 3 من بينهم (الأسعار من المحلات النهاردة):`,picks:top.map(x=>({id:x.id,reason:[x.cpu,x.r?x.r+" جيجا رام":"",x.st,x.gpu].filter(Boolean).join("، ")+" بسعر "+fm(x.p)+" جنيه من "+x.s+"."}))}}
+  return{reply:`لقيت ${L.length.toLocaleString("en-US")} لابتوب مطابق${br?" من "+BR[br]:""}${max?" تحت "+fm(max)+" جنيه":""}. دي أحسن 3 من بينهم (الأسعار من المحلات النهاردة):`,picks:top.map(x=>({id:x.id,susp:suspOf(x)||undefined,reason:[x.cpu,x.r?x.r+" جيجا رام":"",x.st,x.gpu].filter(Boolean).join("، ")+" بسعر "+fm(x.p)+" جنيه من "+x.s+"."}))}}
 async function sideChat(env,p,text,key,url){
   const n=norm(text);if(n.length>140&&!SRCH.test(n))return null;
   for(const [i,[re,msg]] of SMX.entries()){if(re.test(n)&&(i<2||n.length<60)){return{reply:msg+((re===SMX[0][0]||re===SMX[1][0])?"":"\nخلينا نكمل: ")}}}
@@ -221,21 +248,29 @@ const INNER={
       const sid=String(b.sid||"").replace(/[^a-z0-9]/gi,"").slice(0,24);if(!sid)return Response.json({ok:false},{status:400});
       const clip=v=>JSON.stringify(v).slice(0,3500);
       if(url.pathname==="/api/save"){const prof={...(b.profile||{})};delete prof.name;await env.LOGS.put("c:"+new Date().toISOString().slice(0,10)+":"+sid,clip({profile:prof,turns:(b.turns||[]).slice(0,40).map(t=>String(t).slice(0,200)),picks:(b.picks||[]).slice(0,5)}),{expirationTtl:60*60*24*90})}
-      else{await env.LOGS.put("f:"+Date.now()+":"+sid,clip({v:b.v===-1?-1:1,note:String(b.note||"").slice(0,300),picks:(b.picks||[]).slice(0,5)}),{expirationTtl:60*60*24*180})}
+      else{await env.LOGS.put("f:"+Date.now()+":"+sid,clip({v:(b.v>=1&&b.v<=5)?Math.round(b.v):(b.v===-1?-1:1),note:String(b.note||"").slice(0,300),picks:(b.picks||[]).slice(0,5)}),{expirationTtl:60*60*24*180})}
       return Response.json({ok:true})}
+    if(url.pathname==="/api/logs"){if(url.searchParams.get("k")!=="ib6MEwByJHz840dtstdDT_Mip-huyDx8")return new Response("no",{status:404});if(!env.LOGS)return Response.json({keys:[]});const out={};for(const pfx of ["x:","c:","f:"]){let cur;out[pfx]=[];do{const l=await env.LOGS.list({prefix:pfx,cursor:cur,limit:1000});for(const kk of l.keys){const v=await env.LOGS.get(kk.name);out[pfx].push({k:kk.name,v:String(v).slice(0,3600)})}cur=l.list_complete?null:l.cursor}while(cur)}return Response.json(out)}
     if(url.pathname!=="/api/chat")return env.ASSETS.fetch(req);
     if(req.method!=="POST")return new Response("POST only",{status:405});
     let b;try{b=await req.json()}catch(e){return Response.json({error:"bad json"},{status:400})}
     if(!env.AI)return Response.json({error:"no AI binding"},{status:500});
     if(b.model&&/^@cf\/(google\/gemma-4-26b-a4b-it|qwen\/qwen3-30b-a3b-fp8|openai\/gpt-oss-20b|meta\/llama-3\.1-8b-instruct-fp8|meta\/llama-4-scout-17b-16e-instruct|mistralai\/mistral-small-3\.1-24b-instruct|google\/gemma-3-12b-it|aisingapore\/gemma-sea-lion-v4-27b-it)$/.test(b.model))env=Object.assign(Object.create(env),{MODEL:b.model});
     const p=(b.profile&&typeof b.profile==="object")?b.profile:{};p.name="";
+    if(b.step==="bwarn"){const v=String(b.value||"");
+      if(v==="bw:edit"){delete p.budget;delete p._bw;return Response.json({profile:p,reply:"تمام، اكتب ميزانيتك من الأول.",next:{key:"budget",q:STEPS.budget.q(p),chips:STEPS.budget.chips,done:progress(p),total:totalOf(p)}})}
+      if(v==="bw:up"){try{const bc=await budgetCheck(env,p,url);if(bc)p.budget=Math.ceil(bc.min/1000)*1000}catch(e){}}
+      else if(v!=="bw:keep"){const nb=parseBudget(String(b.text||v));if(nb)p.budget=nb}
+      b={profile:p,step:"budget",text:String(Math.round(p.budget||0)),value:String(Math.round(p.budget||0))}}
     const key=b.step&&STEPS[b.step]?b.step:nextStep(p);
     const mk=(k)=>({key:k,q:STEPS[k].q(p),chips:CH(k,p),done:progress(p),total:totalOf(p)});
-    if(b.start||!key&&!b.step)return Response.json({profile:{},reply:"أهلًا بيك! أنا مساعدك في اختيار اللابتوب المناسب، وهسألك كام سؤال بسيط عشان أرشحلك بالظبط اللي يناسبك.",next:mk("use")});
+    if(b.action==="goto"&&STEPS[b.target]){const t=b.target;delete p[t];if(t==="use"){["fac","year","apps","games","level","ramMin","gpuNeed"].forEach(k=>delete p[k])}if(t==="apps"||t==="games"){["level","ramMin","gpuNeed"].forEach(k=>delete p[k])}if(t==="budget")delete p._bw;const SL={use:"الاستخدام",fac:"الكلية",year:"السنة الدراسية",games:"الألعاب",apps:"البرامج",screen:"حجم الشاشة",carry:"الشيل",battery:"البطارية",brand:"الماركة",cond:"الحالة",budget:"الميزانية"};return Response.json({profile:p,reply:"ماشي، نرجع لسؤال "+(SL[t]||t)+".",next:mk(t)})}
+    if(b.start||!key&&!b.step)return Response.json({profile:{},reply:"أهلًا بيك ونورت!  أنا مساعدك هنا، شغلتي أظبطلك أنسب لابتوب على مزاجك وميزانيتك، بأسعار المحلات الحقيقية النهاردة. هسألك كام سؤال سريع على راحتنا، ولو عايز تدور على حاجة معينة على طول اكتبها براحتك.",next:mk("use")});
     const text=String(b.text||"").slice(0,300);
     {const sd=b.value?null:await sideChat(env,p,text,key,url);if(sd){const nx=mk(key);return Response.json({profile:p,reply:sd.reply,picks:sd.picks||[],side:true,next:nx})}}
     const okk=await absorb(env,key,p,text,b.value);
     if(!okk){if(env.LOGS&&text){try{await env.LOGS.put("x:"+Date.now()+":"+Math.random().toString(36).slice(2,6),JSON.stringify({step:key,text:text.slice(0,120)}),{expirationTtl:60*60*24*90})}catch(e){}}return Response.json({profile:p,reply:graceful(p,key,text),next:mk(key),unclear:true})}
+    if(key==="budget"&&!p._bw){try{const bc=await budgetCheck(env,p,url);if(bc&&bc.min>p.budget*1.06){p._bw=1;const sug=Math.ceil(bc.min/1000)*1000,f0=n=>Math.round(n).toLocaleString("en-US");return Response.json({profile:p,reply:`بصراحة معاك عشان متتفاجئش بعدين: أقل جهاز يحقق احتياجاتك فعلًا بيبدأ من حوالي ${f0(sug)} جنيه (لقيت ${bc.n} جهاز مناسب). ميزانيتك (${f0(p.budget)} جنيه) أقل بحوالي ${f0(sug-p.budget)} جنيه.`,next:{key:"bwarn",q:"تحب تزود للمبلغ ده، ولا أكمل بنفس الميزانية وأقربلك أقرب حاجة (بمواصفات أخف)؟",chips:[O("bw:up","زوّد لـ "+f0(sug)),O("bw:keep","كمل بنفس الميزانية"),O("bw:edit","غيّر الميزانية")],done:progress(p),total:totalOf(p)}})}}catch(e){}}
     if(key!=="name")harvest(p,text);
     const a=key==="name"?(p.name?`أهلًا يا ${p.name}!  اسم حلو، فرصة سعيدة.`:"ولا يهمك، نكمل! "):ack(p,key);
     const nk=nextStep(p);
@@ -259,9 +294,12 @@ const INNER={
       if(p.brand&&p.brand!=="any"&&(x.b||"").toLowerCase().includes(p.brand))pr.push(`من ماركة ${BR[p.brand]} اللي بتفضلها`);
       if(/used|likely_used/.test(x.c))pr.push("مستعمل أو غالبًا مستعمل، اتأكد من حالته مع المحل");else if(x.c==="new_or_unspecified")pr.push("الحالة مش مكتوبة بوضوح، اسأل المحل");
       const left=p.budget-x.p;if(left>=1000)pr.push(`أقل من ميزانيتك بحوالي ${fm(left/1000)} ألف`);
-      return{id:x.id,reason:(i===0?"الأنسب لإجاباتك: ":"")+pr.slice(0,4).join("، ")+".",ai:false}});
+      return{id:x.id,reason:(i===0?"الأنسب لإجاباتك: ":"")+pr.slice(0,4).join("، ")+".",ai:false,susp:suspOf(x)||undefined}});
+    {const rs=await withTimeout(aiReasons(env,p,top),9000);if(rs)rs.forEach((t,i)=>{if(picks[i]){picks[i].reason=t;picks[i].ai=true}})}
     const nm=p.name?`${p.name}، `:"";
-    return Response.json({profile:p,reply:`${a}\n${nm}خلصنا الأسئلة!  على أساس كل إجاباتك دي أفضل 5 اختيارات${relaxed?" (خففت شرط الماركة أو الشاشة عشان ألاقي نتايج)":""}. الأسعار والمواصفات من المحلات مباشرة، والذكاء الاصطناعي بيفهم كلامك بس، مش بيكتب أسعار.`,picks,next:{key:"done",q:"",chips:[O("restart"," ابدأ من جديد"),O(String(Math.round(p.budget*1.25/1000)*1000)," وريني بميزانية أعلى 25%")],done:TOTAL,total:totalOf(p)}});
+    const anyUsed=top.some(o=>/used/.test(o.x.c))||picks.some(q=>q.susp);
+    const scam=anyUsed?"\n نصيحة أمان مهمة: لو الجهاز مستعمل أو سعره أرخص من المعتاد بكتير، متدفعش عربون ولا تحول فلوس قبل ما تعاين الجهاز وتجربه بنفسك، وقابل البائع في مكان عام.":"";
+    return Response.json({profile:p,reply:`${a}\n${nm}خلصنا الأسئلة!  على أساس كل إجاباتك دي أفضل 5 اختيارات${relaxed?" (خففت شرط الماركة أو الشاشة عشان ألاقي نتايج)":""}. الأسعار والمواصفات من المحلات مباشرة، والذكاء الاصطناعي بيفهم كلامك بس، مش بيكتب أسعار.${scam}`,picks,next:{key:"done",q:"",chips:[O("restart"," ابدأ من جديد"),O(String(Math.round(p.budget*1.25/1000)*1000)," وريني بميزانية أعلى 25%")],done:TOTAL,total:totalOf(p)}});
   }
 };
 
