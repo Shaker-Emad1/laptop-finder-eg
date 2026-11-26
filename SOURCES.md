@@ -59,3 +59,9 @@ All from Wikimedia Commons, resized to WebP 720px. License checked on each file 
 
 ## Shop-style preview (branch deploy "preview", not the live site)
 Layout patterns studied (public UX conventions, nothing copied): sticky header with a wide search bar, category strip, trust strip, banner + promo tiles, horizontal deal rows, price-first cards with real discount badges (only when the store lists a higher original price, capped at 35% to avoid junk compare-at prices), filter sidebar / mobile bottom sheet, buy box with store offers, recently viewed, similar products. No ratings or invented numbers. Libraries used: @formkit/auto-animate (MIT, 4KB) on grids; own IntersectionObserver reveal. Rejected for weight: GSAP/ScrollTrigger (46KB), Lenis, Swiper, Lottie, three.js/particles.
+
+## Preview redesign pass 2 (picked from the shared sites)
+- coolors.co: palette https://coolors.co/palette/264653-2a9d8f-e9c46a-f4a261-e76f51 (colors are not copyrightable; page fetched). Used as brand #264653, accent #2a9d8f, sun #e9c46a, sand #f4a261, deal #e76f51.
+- fontpair.co: browsed its listing; took the idea "Space Grotesk" headline pair (Space Grotesk + a calm body). No Arabic in those pairs, so Space Grotesk 700 (OFL, @fontsource v5.3.0) is used only for Latin letters/digits/prices, over Alexandria (Arabic headings) and Readex (body).
+- fffuel style: own blob path (hand-written SVG, organic blob like fffuel's blob generator); no fffuel file used.
+- unDraw: not used. License forbids automated download and I did not manually fetch any file; the hero art is our own SVG drawing.
