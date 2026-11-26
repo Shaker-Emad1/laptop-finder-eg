@@ -21,7 +21,7 @@ function setChips(next){const q=$("#qc");if(!q)return;q.innerHTML="";const pt=$(
 async function api(body){const r=await fetch("/api/chat",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});return r.json()}
 async function cwHandle(j){CS.profile=j.profile||CS.profile;if(j.reply){CS.log.push({r:"a",t:j.reply});await addMsg("a",j.reply,true)}
  if(j.picks&&j.picks.length){CS.log.push({r:"p",picks:j.picks});addPicks(j.picks);post('/api/save',{profile:CS.profile,turns:CS.log.filter(m=>m.r==='u').map(m=>m.t),picks:j.picks.map(p=>p.id)})}
- if(j.next&&j.next.q&&!(j.picks&&j.picks.length)){CS.log.push({r:"a",t:j.next.q});await addMsg("a",j.next.q,true)}
+ if(j.next&&j.next.q&&(j.side||!(j.picks&&j.picks.length))){CS.log.push({r:"a",t:j.next.q});await addMsg("a",j.next.q,true)}
  if(j.next){CS.step=j.next.key==="done"?null:j.next.key;CS.next=j.next}setChips(j.next);SAVE()}
 async function cwAnswer(label,value){if(BUSY)return;if(value==="restart")return cwRestart();BUSY=true;$("#qc").innerHTML="";CS.log.push({r:"u",t:label});await addMsg("u",label);
  try{const j=await api({profile:CS.profile,step:CS.step||(CS.next&&CS.next.key==="done"?"budget":null),text:label,value});await cwHandle(j)}catch(err){await addMsg("a","النت أو الشات واقف شوية  جرب تاني.",false);setChips(CS.next)}BUSY=false}

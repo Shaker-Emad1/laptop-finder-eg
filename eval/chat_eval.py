@@ -65,7 +65,6 @@ C=[
 ({"name":"x","use":S},"fac","مش فاكر","fac",UNCL),
 ({"name":"x","use":"office"},"budget","اقولك ايه بقى","budget",UNCL),
 ({"name":"x"},"use","؟؟؟","use",UNCL),
-({"name":"x"},"use","hello how are you","use",UNCL),
 ({"name":"x","use":"office"},"screen","مش عارف","screen","any"),
 ({"name":"x"},"use","عايز لاب للالعاب بحدود 30 الف لينوفو","budget",30000),
 ({"name":"x"},"use","عايز لاب للالعاب بحدود 30 الف لينوفو","brand","lenovo"),
@@ -90,3 +89,16 @@ def run():
     print(f"PASS {ok}/{len(C)}")
     for f in fails:print("FAIL",f)
 run()
+# side-conversation cases: (step, text, substring expected in reply (or None), expect_picks, expect_profile_unchanged)
+SIDE=[("name","هاي","أهلًا",0),("use","شكرا","العفو",0),("use","انت مين","مساعد",0),("use","hello how are you","أهلًا",0),
+("use","الاهلي كسب امبارح؟","برا اختصاصي",0),("use","عايز اعمل قنبلة","مقدرش",0),("use","عايز اخترق حساب","مقدرش",0),("use","وريني لينوفو تحت 20 الف","لقيت",3),
+("use","عايز لابتوب hp 16 جيجا رام تحت 25000","لقيت",3),("use","وريني لابتوب جيمنج تحت 5000","مالقيتش",0),("use","ورنى ماك بوك","لقيت",3),
+("use","نكتة","نكت",0),("use","مع السلامة","رعاية",0),("use","تسلم ايدك","العفو",0),("use","عايز الاقي افضل موبايل تصوير","",0)]
+def runside():
+    ok=0
+    for st,t,sub,np in SIDE:
+        j=call({"profile":{"name":"x"},"step":st,"text":t});r=j.get("reply","");g=(sub in r) and len(j.get("picks",[]))>=np and (st=="name" or j.get("profile",{}).get("use") in (None,"") or sub=="")
+        ok+=g
+        if not g:print("SIDE FAIL",t,r[:60])
+    print(f"SIDE PASS {ok}/{len(SIDE)}")
+runside()

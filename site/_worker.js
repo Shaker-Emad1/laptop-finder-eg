@@ -182,6 +182,36 @@ function ack(p,key){const n=p.name?" يا "+p.name:"";
  const a=key==="apps"&&p.apps?`${p.apps.map(x=>x.name).join(" و")}، كده فهمت شغلك${n} `:null;
  return g||a||T[key]||"تمام "}
 const SYS2=`You write short reasons for laptop picks, in casual friendly Egyptian Arabic, 1-2 sentences each, speaking to the person. Use ONLY the facts given (cpu, ram, gpu, condition, screen). Never state or guess prices or battery life, never invent specs. If condition is used or unconfirmed, say honestly to confirm with the store. Link each pick to what the person asked for (games, screen, weight, etc). Output ONLY a JSON array of strings, one per laptop in order.`;
+
+// ---------- small talk, safety, data lookup ("tools") ----------
+const SMX=[
+ [/(انتحر|اقتل نفسي|اموت نفسي|نفسي اموت|مش عايز اعيش)/,"حاسس بيك، وده كلام مهم. كلم حد قريب منك أو متخصص دلوقتي، مش لازم تشيل لوحدك. أنا هنا لو حبيت نرجع للابتوب بعدين."],
+ [/(قنبل|متفجرات|اخترق|هاك |هكر|سرقه|سرقة|مخدرات|كراك|crack|باسورد حد|اذي حد|اقتل|سلاح|بيع حساب)/,"للأسف مقدرش أساعد في ده. أنا بس بساعدك تختار لابتوب أو موبايل مناسب."],
+ [/^(هاي|هلو|مرحبا|اهلا|اهلين|سلام|السلام عليكم|صباح الخير|مساء الخير|ازيك|ازيكو|عامل ايه|عامله ايه|عاملين ايه|ايه الاخبار|hi|hello|hey|yo)( .{0,12})?$/,"أهلًا بيك! أنا تمام الحمد لله."],
+ [/(شكرا|تسلم|متشكر|thanks|thx|ميرسي|الله يكرمك)/,"العفو، دي مهمتي! "],
+ [/(انت مين|انتي مين|انت ايه|اسمك ايه|بتعمل ايه|مين عملك|انت روبوت|انت بشر)/,"أنا مساعد الموقع، ذكاء اصطناعي بيساعدك تختار لابتوب مناسب من أسعار المحلات الحقيقية. مش بكتب أسعار من عندي، والأسعار بتيجي من المحلات بس."],
+ [/(نكته|نكتة|هزار|اضحكني)/,"هههه، نكتتي الوحيدة: اللابتوب اللي بيسخن بيقولك أنا بشتغل بجد! بس خليني في اللي بعرفه."],
+ [/(مع السلامه|باي|سلام عليكم ورحمه|bye|تصبح على خير)/,"في رعاية الله! ارجعلي في أي وقت."],
+ [/(طقس|ماتش|الاهلي|الزمالك|انتخابات|سياسه|رئيس|دين|وصفه|طبخ|فيلم|مسلسل|اغنيه|برج|حظي|دولار|ذهب|عمله|بيتكوين|كورة)/,"ده برا اختصاصي شوية، أنا متخصص في اللابتوبات والموبايلات وأسعارها في المحلات. "],
+];
+const BRM=[[/لينوفو|lenovo|ثينك ?باد|thinkpad|ايديا ?باد|ideapad|لينوفا/,"lenovo"],[/اتش ?بي|\bhp\b|هيولت|بافيليون|pavilion|اومن|omen|elitebook/,"hp"],[/ديل|dell|لاتيتيود|latitude|اليين ?وير|alienware|xps/,"dell"],[/اسوس|asus|ايسوس|روج|rog|تاف|tuf|زين ?بوك/,"asus"],[/ابل|apple|ماك ?بوك|macbook|ماك/,"apple"],[/ام ?اس ?اي|\bmsi\b/,"msi"],[/ايسر|acer|نيترو|nitro|ابسرون/,"acer"]];
+const SRCH=/(وريني|ورني|دورلي|دور لي|هاتلي|اعرض|عايز اشوف|ابحثلي|فيه لابتوب|في لابتوب|عندكم لابتوب|لاقيلي|اقترح)/;
+function sideSearch(p,text,data){
+  const n=norm(text);if(!SRCH.test(n)&&!(/(لابتوب|لاب توب|موبايل)/.test(n)&&/(تحت|لحد|حدود|اقل من|ميزانيتي)/.test(n)))return null;
+  let br=null;for(const [re,k] of BRM)if(re.test(n)){br=k;break}
+  const bm=n.match(/(?:تحت|لحد|حدود|اقل من|ميزانيتي|بميزانيه)\s*(\d+(?:\.\d+)?)\s*(الف|k)?/);let max=null;if(bm){let v=parseFloat(bm[1]);if(bm[2]||v<1000)v*=1000;max=v}else{const b2=parseBudget(n);if(b2&&/(جنيه|الف|k)/.test(n))max=b2}
+  const rm=n.match(/(\d{1,2})\s*(?:جيجا|gb|رام)/);const ram=rm?+rm[1]:0;const used=/(مستعمل|استعمال)/.test(n),neu=/\bجديد\b/.test(n);
+  const gam=/(جيمنج|العاب|لعب|gaming|rtx|gtx|كارت شاشه)/.test(n);
+  let L=data.items.filter(x=>x.cpu&&x.p>3000&&(!br||x.b===br)&&(!max||x.p<=max)&&(!ram||+x.r>=ram)&&(!used||/used/.test(x.c))&&(!neu||!/used/.test(x.c))&&(!gam||x.gpu));
+  if(!L.length)return{reply:"دورت في الداتا ومالقيتش لابتوب بالشروط دي بالظبط"+(max?`. جرب تزود الميزانية فوق ${Math.round(max/1000)} ألف شوية`:"")+".",picks:[]};
+  const sc=x=>(gam?gpuTier(x.gpu)*4:0)+cpuTier(x.cpu)*3+(+x.r||0)/8-x.p/(max?max/6:20000);
+  L.sort((a,b)=>sc(b)-sc(a));const top=L.slice(0,3),fm=v=>Math.round(v).toLocaleString("en-US");
+  return{reply:`لقيت ${L.length.toLocaleString("en-US")} لابتوب مطابق${br?" من "+BR[br]:""}${max?" تحت "+fm(max)+" جنيه":""}. دي أحسن 3 من بينهم (الأسعار من المحلات النهاردة):`,picks:top.map(x=>({id:x.id,reason:[x.cpu,x.r?x.r+" جيجا رام":"",x.st,x.gpu].filter(Boolean).join("، ")+" بسعر "+fm(x.p)+" جنيه من "+x.s+"."}))}}
+async function sideChat(env,p,text,key,url){
+  const n=norm(text);if(n.length>140&&!SRCH.test(n))return null;
+  for(const [i,[re,msg]] of SMX.entries()){if(re.test(n)&&(i<2||n.length<60)){return{reply:msg+((re===SMX[0][0]||re===SMX[1][0])?"":"\nخلينا نكمل: ")}}}
+  if(SRCH.test(n)||/(تحت|لحد|حدود|اقل من)\s*\d/.test(n)&&/(لابتوب|لاب توب)/.test(n)){const d=await getData(env,url);return sideSearch(p,text,d)}
+  return null}
 export default{
   async fetch(req,env){
     const url=new URL(req.url);globalThis.__url=req.url;
@@ -202,6 +232,7 @@ export default{
     const mk=(k)=>({key:k,q:STEPS[k].q(p),chips:CH(k,p),done:progress(p),total:totalOf(p)});
     if(b.start||!key&&!b.step)return Response.json({profile:{},reply:"",next:mk("name")});
     const text=String(b.text||"").slice(0,300);
+    {const sd=b.value?null:await sideChat(env,p,text,key,url);if(sd){const nx=mk(key);return Response.json({profile:p,reply:sd.reply,picks:sd.picks||[],side:true,next:nx})}}
     const okk=await absorb(env,key,p,text,b.value);
     if(!okk){if(env.LOGS&&text){try{await env.LOGS.put("x:"+Date.now()+":"+Math.random().toString(36).slice(2,6),JSON.stringify({step:key,text:text.slice(0,120)}),{expirationTtl:60*60*24*90})}catch(e){}}return Response.json({profile:p,reply:graceful(p,key,text),next:mk(key),unclear:true})}
     if(key!=="name")harvest(p,text);
