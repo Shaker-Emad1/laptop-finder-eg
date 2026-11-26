@@ -251,7 +251,6 @@ const INNER={
       if(url.pathname==="/api/save"){const prof={...(b.profile||{})};delete prof.name;await env.LOGS.put("c:"+new Date().toISOString().slice(0,10)+":"+sid,clip({profile:prof,turns:(b.turns||[]).slice(0,40).map(t=>String(t).slice(0,200)),picks:(b.picks||[]).slice(0,5)}),{expirationTtl:60*60*24*90})}
       else{await env.LOGS.put("f:"+Date.now()+":"+sid,clip({v:(b.v>=1&&b.v<=5)?Math.round(b.v):(b.v===-1?-1:1),note:String(b.note||"").slice(0,300),picks:(b.picks||[]).slice(0,5)}),{expirationTtl:60*60*24*180})}
       return Response.json({ok:true})}
-    if(url.pathname==="/api/logs"){if(url.searchParams.get("k")!=="ib6MEwByJHz840dtstdDT_Mip-huyDx8")return new Response("no",{status:404});if(!env.LOGS)return Response.json({keys:[]});const out={};for(const pfx of ["x:","c:","f:"]){let cur;out[pfx]=[];do{const l=await env.LOGS.list({prefix:pfx,cursor:cur,limit:1000});for(const kk of l.keys){const v=await env.LOGS.get(kk.name);out[pfx].push({k:kk.name,v:String(v).slice(0,3600)})}cur=l.list_complete?null:l.cursor}while(cur)}return Response.json(out)}
     if(url.pathname!=="/api/chat")return env.ASSETS.fetch(req);
     if(req.method!=="POST")return new Response("POST only",{status:405});
     let b;try{b=await req.json()}catch(e){return Response.json({error:"bad json"},{status:400})}
