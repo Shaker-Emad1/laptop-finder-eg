@@ -46,7 +46,7 @@ law:[["عادي|word|pdf|مذاكره|بحث|zoom",1,8,0,"Word وPDF ومذاك�
 };
 const FACQ={eng:"أنهي برامج هندسية هتحتاجها فعلًا؟ (AutoCAD، Revit، SolidWorks، MATLAB، ETABS، ANSYS...)",med:"كليات الطب غالبًا احتياجها خفيف  هتحتاج إيه غير المحاضرات وPDF؟ (SPSS للأبحاث، تشريح 3D وصور أشعة، مونتاج).",agri:"هتحتاج برامج زي ArcGIS/QGIS للخرائط، أو SPSS وR للإحصاء، ولا مذاكرة وأبحاث عادية؟",sci:"في كلية العلوم بتحتاج إيه؟ (SPSS، MATLAB، Python/R، ChemDraw/Gaussian، LaTeX...)",comm:"في التجارة بتحتاج إيه؟ (Excel متقدم، ERP/SAP، Power BI، SPSS، برامج محاسبة...)",cs:"بتشتغل بإيه في الحاسبات؟ (ويب، Python وداتا، ذكاء اصطناعي، Android، Docker/VMs، Unity...)",arch:"في العمارة والفنون البرامج تقيلة  هتستخدم إيه؟ (Revit، AutoCAD، Lumion، SketchUp، 3ds Max، Photoshop...)",law:"في كليتك غالبًا الاحتياج خفيف. هتحتاج إيه؟ (Word وPDF ومذاكرة، ولا تصميم ومونتاج؟)"};
 const FACCH={eng:["AutoCAD","Revit","SolidWorks","MATLAB","ETABS/SAP","ANSYS"],med:["PDF ومحاضرات","SPSS وأبحاث","تشريح 3D وأشعة"],agri:["ArcGIS/QGIS","SPSS/R","مذاكرة وأبحاث"],sci:["SPSS","MATLAB","Python/R","ChemDraw","LaTeX"],comm:["Excel متقدم","ERP/SAP","Power BI","SPSS","برامج محاسبة"],cs:["ويب","Python وداتا","ذكاء اصطناعي","Android","Docker/VMs"],arch:["Revit","AutoCAD","Lumion","SketchUp","3ds Max","Photoshop"],law:["Word وPDF ومذاكرة","تصميم ومونتاج"]};
-const FACKW=[["eng",/هندس/],["med",/طب|صيدل|اسنان|تمريض|علاج طبيعي|بيطر/],["agri",/زراع/],["sci",/علوم|فيزياء|كيميا|احياء|جيولوج/],["comm",/تجار|محاسب|اقتصاد|ادار/],["cs",/حاسب|معلومات|ذكاء|برمج/],["arch",/عمار|فنون|تصميم|ديكور|جميل/],["law",/حقوق|اداب|اعلام|لغات|تربي|خدم|سياس/]];
+const FACKW=[["eng",/هندس/],["med",/طب|صحي|صيدل|اسنان|تمريض|علاج طبيعي|بيطر/],["agri",/زراع/],["sci",/علوم|فيزياء|كيميا|احياء|جيولوج/],["comm",/تجار|محاسب|اقتصاد|ادار/],["cs",/حاسب|معلومات|ذكاء|برمج/],["arch",/عمار|فنون|تصميم|ديكور|جميل/],["law",/حقوق|اداب|اعلام|لغات|تربي|خدم|سياس/]];
 
 // ---- coverage expansion (approximate, from vendors' recommended specs / typical curricula; same format [regex, level, minRAM, gpuTier, name]) ----
 const X_SWF={
@@ -96,14 +96,14 @@ const STEPS={
 };
 const ORDER_PRE=["name","use"];
 function nextStep(p){
-  if(!("name" in p))return"name";if(!p.use)return"use";if(p.use==="student"&&!p.fac)return"fac";if(p.use==="student"&&!p.year)return"year";
+  if(!p.use)return"use";if(p.use==="student"&&!p.fac)return"fac";if(p.use==="student"&&!p.year)return"year";
   if(p.use==="gaming"&&!p.games)return"games";if(p.use!=="gaming"&&!p.apps)return"apps";
   for(const k of ["screen","carry","battery","brand","cond","budget"])if(!p[k]&&p[k]!==0)return k;return null;
 }
 const TOTAL=8;const totalOf=p=>p.use==="student"?10:8;function progress(p){const keys=["use",...(p.use==="student"?["fac","year"]:[]),p.use==="gaming"?"games":"apps","screen","carry","battery","brand","cond","budget"];return keys.filter(k=>p[k]||p[k]===0).length}
 // ---------- answer parsing ----------
 function parseBudget(t){const n=norm(t).replace(/,/g,"");const m=n.match(/(\d+(?:\.\d+)?)\s*(الف|k|ألف)?/);if(!m)return null;let v=parseFloat(m[1]);if(m[2]||(v<1000&&v>=5))v*=1000;if(/مليون/.test(n))v*=1000;return v>=3000&&v<=500000?Math.round(v):null}
-const USEKW=[[/لعب|العاب|جيمنج|جيمز|جيم|gaming|game|بلاي ?ستيشن|فيفا|ببجي|fifa|pubg|valorant|فالورانت|warzone|كود/,"gaming"],[/برمج|كود|developer|programming|ويب|software/,"code"],[/تصميم|مونتاج|فوتوشوب|جرافيك|فيديو|design|premiere|blender|3d/,"design"],[/مذاكر|طالب|كليه|دراس|مدرس|جامع|ثانويه|student/,"student"],[/هندس|اوتوكاد|autocad|معمار|ريفيت|solidworks/,"eng"],[/شغل|مكتب|اوفيس|office|اكسل|وورد|ايميل|عادي|بسيط|محاسب|شركه|تصفح|يوتيوب بس/,"office"]];
+const USEKW=[[/لعب|العاب|جيمنج|جيمز|جيم|gaming|game|بلاي ?ستيشن|فيفا|ببجي|fifa|pubg|valorant|فالورانت|warzone|كود/,"gaming"],[/برمج|كود|developer|programming|ويب|software/,"code"],[/تصميم|مونتاج|فوتوشوب|جرافيك|فيديو|design|premiere|blender|3d/,"design"],[/مذاكر|طالب|كليه|دراس|مدرس|جامع|ثانويه|معهد|student/,"student"],[/هندس|اوتوكاد|autocad|معمار|ريفيت|solidworks/,"eng"],[/شغل|مكتب|اوفيس|office|اكسل|وورد|ايميل|عادي|بسيط|محاسب|شركه|تصفح|يوتيوب بس/,"office"]];
 async function aiPick(env,question,options,text){try{const out=await llm(env,[{role:"system",content:`The user writes Egyptian Arabic or Franco-Arabic (Arabic in Latin letters, e.g. 3ayez, ana talib), with typos and slang. Map the answer to exactly one option value. Question: ${question}\nOptions: ${options.map(o=>o.v+" = "+o.l).join("; ")}\nOutput ONLY JSON like {"v":"<value or null>"}. Use null if the answer does not clearly match.`},{role:"user",content:text}],40,0);const m=out.match(/\{[\s\S]*\}/);const v=m&&JSON.parse(m[0]).v;return options.some(o=>o.v===v)?v:null}catch(e){return null}}
 async function aiGameTier(env,names){try{const out=await llm(env,[{role:"system",content:`For each PC game name, estimate the laptop GPU level needed for 1080p smooth play: 1=integrated graphics ok (esports/light), 2=GTX1650/RTX3050 class, 3=RTX4050-4060 class, 4=RTX4070 or better. Output ONLY JSON array like [{"name":"..","tier":2}]. If a name is not a game, use tier null.`},{role:"user",content:names}],150,0);const m=out.match(/\[[\s\S]*\]/);return JSON.parse(m[0]).filter(g=>g&&[1,2,3,4].includes(g.tier)).map(g=>({name:String(g.name).slice(0,30),tier:g.tier,est:true}))}catch(e){return[]}}
 
@@ -119,7 +119,7 @@ const DKDEF={screen:"any",carry:"some",battery:"no",brand:"any",cond:"any"};
 function kwPick(key,t){const n=norm(t);if(DKDEF[key]&&DK.test(n)&&!/(ايوه|اه|اكيد)/.test(n))return DKDEF[key];for(const [v,re] of (KW[key]||[]))if(re.test(n))return v;return null}
 async function absorb(env,key,p,text,value){
   const st={chips:CH(key,p)},t=String(text||"").trim();
-  if(key==="name"){if(value==="skip"){p.name="";return true}if(/عايز|محتاج|لابتوب|ميزانيه|الف|جيم|العاب|برمج|مذاكر|شغل|كليه|طالب|ابغ|ارشح|مش عارف|\d/.test(norm(t))||/^[a-z0-9 ]+$/i.test(t)&&t.split(" ").length>2){p.name="";harvest(p,t);return true}const w=t.replace(/^(انا|أنا|اسمي|اسمى|معاك|انا اسمي)\s+/i,"").trim().split(/\s+/).slice(0,2).join(" ");if(!w||w.length>24)return false;p.name=w;return true}
+  if(key==="name"){p.name="";harvest(p,t);return true}
   if(key==="use"){let v=value;if(!v){const n=norm(t);for(const [re,u] of USEKW)if(re.test(n)){v=u;break}}if(!v)v=await aiPick(env,"what will the laptop be used for",st.chips,t);if(!v)return false;p.use=v;return true}
   if(key==="games"){let names=value&&value.startsWith("g:")?value.slice(2):t;const toNeed=t=>t>=4?5:t===3?4:t===2?2:0;let g=findGames(names).map(x=>({...x,need:toNeed(x.tier)}));const ds=await lookupGames(env,names);for(const d of ds){const i=g.findIndex(x=>x.name.toLowerCase().includes(d.name.toLowerCase().slice(0,5)));if(i>=0)g.splice(i,1);g.push({...d,tier:d.need>=5?4:d.need>=4?3:d.need>=2?2:1})}if(!g.length&&names.length>1){g=(await aiGameTier(env,names)).map(x=>({...x,need:toNeed(x.tier)}))}if(!g.length)return false;p.games=g;p.level=Math.max(...g.map(x=>x.tier));p.gpuNeed=Math.max(...g.map(x=>x.need));return true}
   if(key==="fac"){let v=value;if(!v){const n=norm(t);for(const [f,re] of FACKW)if(re.test(n)){v=f;break}}if(!v)v=await aiPick(env,"university faculty",FACS.map(([a,b])=>O(a,b)),t);if(!v||!SWF[v])return false;p.fac=v;return true}
@@ -227,10 +227,10 @@ const INNER={
     if(req.method!=="POST")return new Response("POST only",{status:405});
     let b;try{b=await req.json()}catch(e){return Response.json({error:"bad json"},{status:400})}
     if(!env.AI)return Response.json({error:"no AI binding"},{status:500});
-    const p=(b.profile&&typeof b.profile==="object")?b.profile:{};
+    const p=(b.profile&&typeof b.profile==="object")?b.profile:{};p.name="";
     const key=b.step&&STEPS[b.step]?b.step:nextStep(p);
     const mk=(k)=>({key:k,q:STEPS[k].q(p),chips:CH(k,p),done:progress(p),total:totalOf(p)});
-    if(b.start||!key&&!b.step)return Response.json({profile:{},reply:"",next:mk("name")});
+    if(b.start||!key&&!b.step)return Response.json({profile:{},reply:"أهلًا بيك! أنا مساعدك في اختيار اللابتوب المناسب، وهسألك كام سؤال بسيط عشان أرشحلك بالظبط اللي يناسبك.",next:mk("use")});
     const text=String(b.text||"").slice(0,300);
     {const sd=b.value?null:await sideChat(env,p,text,key,url);if(sd){const nx=mk(key);return Response.json({profile:p,reply:sd.reply,picks:sd.picks||[],side:true,next:nx})}}
     const okk=await absorb(env,key,p,text,b.value);

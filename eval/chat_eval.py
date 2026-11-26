@@ -14,8 +14,16 @@ UNCL="__UNCLEAR__"   # expect: field NOT set, and reply restates + asks (gracefu
 def has(*ws):return lambda p,r:all(w in json.dumps(p,ensure_ascii=False)+r for w in ws)
 C=[
 # (profile, step, text, field, expected)
-({},"name","احمد","name","احمد"),
-({},"name","انا سارة","name","سارة"),
+({},"name","احمد","name",""),
+({},"name","انا سارة","name",""),
+({},"name","ازايك انا معهد فني صحي","use","student"),
+({},"name","ازيك","name",""),
+({},"name","اهلا","name",""),
+({},"name","ana ahmed","name",""),
+({},"name","انا طالب في معهد فني","use","student"),
+({"name":""},"use","ازايك انا معهد فني صحي","use","student"),
+({"name":""},"use","انا فى معهد فنى صحى","use","student"),
+({"name":""},"use","ana fe ma3had fany seha","use",UNCL),
 ({},"name","عايز لابتوب للجيمنج","use","gaming"),
 ({},"name","ana moza2ra gdn","use","student"),
 ({"name":"x"},"use","عايزه للجيمز","use","gaming"),
@@ -81,7 +89,7 @@ def run():
         j=call({"profile":dict(pr),"step":step,"text":text}); p=j.get("profile",{}); r=j.get("reply","")
         v=p.get(field)
         if exp==UNCL:
-            good=(not v) and any(w in r for w in ["لحد دلوقتي"]) and "؟" in r+(j.get("next") or {}).get("q","")
+            good=(not v) and any(w in r for w in ["لحد دلوقتي","لسه في أول الكلام"]) and "؟" in r+(j.get("next") or {}).get("q","")
         elif exp=="*": good=bool(v)
         else: good=(str(v)==str(exp))
         ok+=good
