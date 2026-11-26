@@ -189,6 +189,7 @@ async function aiReasons(env,p,top){try{
  if(!Array.isArray(arr)||arr.length!==top.length)return null;
  const clean=arr.map(t=>String(t).replace(/\s+/g," ").trim());
  if(clean.some(t=>t.length<30||t.length>420||/\d[\d,\.]*\s*(جنيه|ج\.م|الف)/.test(t)||/لابتوب رقم|جهاز رقم/.test(t)))return null;
+ if(new Set(clean.map(t=>t.slice(0,12))).size<Math.min(3,clean.length))return null;
  return clean}catch(e){return null}}
 
 // ---------- warm, specific reactions (templated: reliable Egyptian Arabic, no AI invention) ----------
@@ -208,7 +209,7 @@ function ack(p,key){const n=p.name?" يا "+p.name:"";
  const g=p.games&&key==="games"?`${p.games.map(x=>x.name).join(" و")}، اختيار حلو${n}! `:null;
  const a=key==="apps"&&p.apps?`${p.apps.map(x=>x.name).join(" و")}، كده فهمت شغلك${n} `:null;
  return bd||g||a||T[key]||"تمام "}
-const SYS2=`You write short reasons for laptop picks, in casual friendly Egyptian Arabic, 1-2 sentences each, speaking to the person. Use ONLY the facts given (cpu, ram, gpu, condition, screen). Never state or guess prices or battery life, never invent specs. If condition is used or unconfirmed, say honestly to confirm with the store. Link each pick to what the person asked for (games, screen, weight, etc). Output ONLY a JSON array of strings, one per laptop in order.`;
+const SYS2=`You write short reasons for laptop picks, in casual friendly EGYPTIAN Arabic dialect (masri, not fusha), speaking to the person as "إنت". For each laptop exactly 2 sentences: sentence 1 links it to what the person asked for (their games, apps, screen size, weight); sentence 2 states its two strongest points honestly (cpu, ram, gpu, screen, condition). Vary your openings; never start two reasons the same way. NEVER state or guess prices or battery life, never invent specs. If condition is used or unconfirmed, say honestly to confirm with the store. Example style: "ده هيجري معاك فيفا وفالورانت من غير ما يخنق، والكارت RTX 3050 مستحمل ألعاب أتقل كمان. والرام 16 جيجا مع SSD يعني سرعة وفتح برامج في ثواني." Output ONLY a JSON array of strings, one per laptop in order.`;
 
 // ---------- small talk, safety, data lookup ("tools") ----------
 const SMX=[

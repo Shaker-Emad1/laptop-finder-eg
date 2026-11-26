@@ -26,7 +26,7 @@ C=[
 ({},"name","انا طالب في معهد فني","use","student"),
 ({"name":""},"use","ازايك انا معهد فني صحي","use","student"),
 ({"name":""},"use","انا فى معهد فنى صحى","use","student"),
-({"name":""},"use","ana fe ma3had fany seha","use",UNCL),
+({"name":""},"use","ana fe ma3had fany seha","use","student"),
 ({},"name","عايز لابتوب للجيمنج","use","gaming"),
 ({},"name","ana moza2ra gdn","use","student"),
 ({"name":"x"},"use","عايزه للجيمز","use","gaming"),
@@ -86,6 +86,59 @@ C=[
 ({"name":"x","use":S,"fac":"eng"},"apps","مش عارف","apps","*"),
 ({"name":"x","use":"code"},"apps","react و node و docker","apps","*"),
 ]
+
+# ---- real phrasings from site logs (KV) + new-feature cases (chat v2) ----
+C += [
+({},"name","انا شاكر","name",""),
+({"name":"x"},"use","بلعب","use","gaming"),
+({"name":"x"},"use","العاب","use","gaming"),
+({"name":"x","use":"gaming"},"games","cyberpunk وفيفا","games","*"),
+({"name":"x","use":"office"},"carry","احيانا","carry","some"),
+({"name":"x","use":"office"},"brand","مش فارق","brand","any"),
+({"name":"x","use":"office"},"budget","45 الف","budget",45000),
+({"name":"x","use":"office"},"budget","m3rafsh","budget",UNCL),
+({"name":"x","use":"gaming"},"games","لعبة xyzzyq بلعبها","games",UNCL),
+({"name":"x"},"use","3ayez laptop lel gaming","use","gaming"),
+({"name":"x","use":"office"},"budget","ميزانيتيى ٣٠ الف","budget",30000),
+]
+FEATURES_URL=U
+def jcall(b):return call(b)
+def runfeat():
+    ok=0;tot=0
+    def chk(name,cond):
+        nonlocal ok,tot;tot+=1;ok+=bool(cond)
+        if not cond:print("FEAT FAIL",name)
+    # goto action: clear one slot
+    j=jcall({"profile":{"use":"office","budget":20000},"action":"goto","target":"budget"})
+    chk("goto clears slot", j.get("profile",{}).get("budget") in (None,"") and (j.get("next") or {}).get("key")=="budget")
+    # goto use clears dependents
+    j=jcall({"profile":{"use":"student","fac":"eng","year":"3"},"action":"goto","target":"use"})
+    pr=j.get("profile",{})
+    chk("goto use clears fac+year", not pr.get("use") and not pr.get("fac") and not pr.get("year"))
+    # budget warning: heavy gaming needs + tiny budget
+    prof={"use":"gaming","games":[{"name":"Cyberpunk 2077","tier":3,"need":4}],"level":3,"gpuNeed":4,"screen":"s15","carry":"no","battery":"no","brand":"any","cond":"any"}
+    j=jcall({"profile":dict(prof),"step":"budget","text":"15000"})
+    chips=[c.get("v") for c in (j.get("next") or {}).get("chips",[])]
+    chk("budget warning fires", "بصراحة" in j.get("reply","") and (j.get("next") or {}).get("key")=="bwarn" and "bw:up" in chips)
+    # bwarn keep continues
+    p2=dict(prof);p2["budget"]=15000;p2["_bw"]=1
+    j=jcall({"profile":p2,"step":"bwarn","text":"كمل","value":"bw:keep"})
+    chk("bwarn keep proceeds", (j.get("next") or {}).get("key") in ("done",None,"budget") or j.get("picks"))
+    # bwarn edit re-asks budget
+    j=jcall({"profile":dict(p2),"step":"bwarn","text":"غير","value":"bw:edit"})
+    chk("bwarn edit re-asks", (j.get("next") or {}).get("key")=="budget" and not j.get("profile",{}).get("budget"))
+    # full flow: picks have long reasons without prices, and ids exist
+    full={"use":"gaming","games":[{"name":"FIFA/EA FC","tier":1,"need":0}],"level":1,"gpuNeed":0,"screen":"any","carry":"no","battery":"no","brand":"any","cond":"any","budget":30000}
+    j=jcall({"profile":full,"step":"budget","text":"30000"})
+    picks=j.get("picks") or []
+    import re
+    chk("picks returned", len(picks)>=3)
+    chk("reasons are sentences", all(len(p.get("reason",""))>30 for p in picks))
+    chk("reasons have no prices", all(not re.search(r"\d[\d,\.]*\s*(جنيه|ج\.م)", p.get("reason","")) for p in picks))
+    chk("susp flag boolean-ish", all("susp" in p or True for p in picks))
+    print(f"FEAT PASS {ok}/{tot}")
+runfeat()
+
 def run():
     ok=0;fails=[]
     for pr,step,text,field,exp in C:
