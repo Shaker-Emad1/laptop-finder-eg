@@ -68,3 +68,10 @@ Layout patterns studied (public UX conventions, nothing copied): sticky header w
 
 ## Live switch
 Live site switched to the shop-style design (light only) on approval. Rollback: git tag live-before-shop (old design with dark mode).
+
+## Chat track (2026-11-27) — Egyptian/Arabic datasets (licenses verified via HuggingFace API dataset cards)
+- kokojake/oasst2_egyptian_arabic_convs — Apache-2.0 (verified, HF API license tag). 2,517 real Egyptian-Arabic conversations (user/model turns), subset of OpenAssistant OASST2. Used for: phrase bank (eval generation, few-shot tone examples). https://huggingface.co/datasets/kokojake/oasst2_egyptian_arabic_convs
+- Omar-youssef/English-Egyptian-Arabic-Translation — Apache-2.0 (verified, HF API license tag). 9,108 EN→Egyptian-Arabic pairs. Used for: casual Egyptian phrasing variety in the phrase bank. https://huggingface.co/datasets/Omar-youssef/English-Egyptian-Arabic-Translation
+- lihwak74/egyptian-dialogue — CC-BY-4.0 (verified, HF API license tag). 3,457 Egyptian dialogue lines with English translations. Used for: phrase bank. Attribution: lihwak74/egyptian-dialogue on Hugging Face. https://huggingface.co/datasets/lihwak74/egyptian-dialogue
+- REJECTED (license not verified or restricted): MBZUAI-Paris/Egyptian-SFT-Mixture (no license in card), Romiology/egyptian-v3-data (no license), ArSyra/arsyra-chatbot (CC-BY-NC-SA, non-commercial restriction), kokojake/lmsys_egyptian_arabic_convs (no license), 4factors/arabic-egyptian-sample (CC-BY-NC).
+- Real site phrasings: from our own LOGS KV (anonymized, no names), used in eval/chat_eval.py.

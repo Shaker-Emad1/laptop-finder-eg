@@ -1,0 +1,744 @@
+{
+ "note": "Egyptian-Arabic phrasing bank for eval generation and few-shot examples. Sources + licenses in SOURCES.md. Real site phrasings from LOGS KV (anonymized).",
+ "real_site": [
+  "انا شاكر",
+  "بلعب",
+  "cyberpunk وفيفا",
+  "احيانا",
+  "مش فارق",
+  "45 الف",
+  "العاب",
+  "وريني لينوفو تحت 20 الف",
+  "ana fe ma3had fany seha",
+  "ازايك انا معهد فني صحي",
+  "احمد",
+  "شكرا",
+  "كلهم"
+ ],
+ "oasst2": [
+  "إزاي تعمل تكرار الجزء دا من سيموليشن كلود بي اس اس؟",
+  "ممكن تشحن باطري لاب توب 11 فولت من مصدر طاقة 12 فولت؟",
+  "عايزك معايا",
+  "إنت مين؟",
+  "ليه الطريق عابر الدجاجة؟",
+  "إيه اللي أحسن كريستيانو رونالدو ولا ميسي؟",
+  "كيفية عمل كومبوننت في فيو 3 لعمل اختيار متعدد",
+  "كام بتسجل البيانات على اللوكل هوست بيكون سريع؟",
+  "خليك نلعب شطرنج، أنت بدأت، حركت الرخ ل a3.",
+  "إنتا عارف إيه عن SRE؟",
+  "ماتقرفش في بيتك.",
+  "إيه الحوادث العادية اللي بتحصل لما بتعمل على المعدات في بيئة مجاري المياه؟",
+  "مرحبا! كنت فاكر ايه اللي الناس بيفضلهم أكتر، التفاح ولا البرتقال كأكلة؟",
+  "ليه السماء زرقا؟",
+  "مينفعش أترجم كود بايثون عشان يبقى أسرع؟",
+  "انا جاهز، هقولك ايه؟",
+  "إيه الفرق بين موديل OSI وموديل TCP/IP في الشبكات؟",
+  "1. التفاحة\n2. البرتقال\n3. الموز\n4. العنب\n5. الفراولة\n6. البطيخ",
+  "السرير المائي بقي حقيقة مشوقة. هما غاليين و ايه فوايدها الرئيسية في الحصول على واحد؟",
+  "كام الناس بيتحبوا في السنة؟",
+  "إزاي هتحدد اتجاه مغناطيس نيوديميوم؟",
+  "من لما Twilight Sparkle ليه جناحين؟",
+  "73925 مقسوم على 22 بيكون 3355.68",
+  "مين احسن؟ بيرسي جاكسون ولا هاري بوتر؟",
+  "إزاي أتعلم ألقم؟",
+  "وحدات الفولت أمبير بتستخدم في قياس القدرة الكهربائية.",
+  "إزاي أدمج لوجاريتم إكس؟",
+  "أهلا! ممكن تساعدني في عمل خطة رحلة؟",
+  "February 08, 2023 00:00",
+  "في أي لعبة فيديو ظهرت أول معركة ضد الزعيم؟",
+  "بتتكلم ألماني؟",
+  "إيه هي المادة المظلمة والطاقة المظلمة وكيف بتحكموا في شكل الكون وتطوره؟",
+  "إزاي اسم خلفية ويندوز إكس بي؟\nفين اتخدت و مين اللي اتخدها؟",
+  "مين اللي هيخد في قتال عادل؛ تانوس (مارفل) ولا دارث فيدر (ستار وورز)؟",
+  "ساعدني أخلص وظيفة في الحكومة فيها سلطة كتير",
+  "كم إصبع في إيد إنسان؟",
+  "Aya kalamah mūsikiyah fardiyah tashbah bi mūsikiyat Bach?",
+  "بتبص على ان الموديلات اللغوية الكبيرة بتعتبر ماشين تورينج؟",
+  "أيهما أهداف ناسا الحالية، و أي مهمات ليها مخطط ليها في العشرة سنين الجاية؟",
+  "خلي بالك، خدو فرصة و استريح شوية، عشان كده هتقدرو تتفاعلوا معايا بطريقة احسن لما ترجعوا.",
+  "انا جوردس بنت السيف، حارس الجارل اليسيف الجميلة، في خدمتك.",
+  "مين اللي ربح بطولة الماسترز السنة اللي فاتت؟",
+  "إزاي تقدر تبدأ حياة جديدة في مجال التكنولوجيا؟",
+  "أيه هي أكبر المشاكل اللي بتعاني منها الرأسمالية؟",
+  "إيه الحاجة اللي هتخليك تتسعط برقة البرق؟",
+  "هل فيه استخدامات حديثة للتشفير الافيني؟",
+  "كام سنة بيحتاج البيض يغلي عشان يبقى مقلي تمام؟",
+  "المحرقة اليهودية",
+  "مين هيبقى موجود في أمريكا؟",
+  "لما مش هتعتبر الحزن عكس الحنين؟",
+  "عندى مشكلة أتخدرش. ممكن تقولى لي قصة قبل النوم؟",
+  "اكتب كود لليستة بتاعت الاقوام باستخدام المكدس",
+  "إزاي تقدر تقلع لحد ما تيجي الفجر",
+  "إثبوت المبرهنة الأساسية في الجبر",
+  "مُمكن تفقد اللكنة",
+  "فيش أي أثر لوجود مخلوقات برانية في الفضاء؟",
+  "استمر \"فارسة وعبدها غير المطيع\" من تأليف أليكسبانكس",
+  "ايه القوه اللي المفروض نضغط بيها البراغي بتاعة الكاب مين اللي في محرك الموبار الكبير؟",
+  "لما بعض المواد بتتحس ناعمة و التانية بتتحس خشنة؟",
+  "كام درجة هيبقى الجو الأسبوع الجاي؟",
+  "إزاي دكتور؟",
+  "الغزوة الالمانية لبولندا في 1939 هي اللي بدأت الحرب العالمية التانية.",
+  "في نباتات آكلة اللحوم تانية غير فخ البق؟ زي مثلاً نبات الشبكة و نبات الكوبا و نبات الشمع.",
+  "ليه السلق المسبق للتوابل بيخلي طعمها احسن؟",
+  "مين عمل برلين",
+  "إيه قطر و نصف قطر و كتلة الشمس بالظبط؟",
+  "أيه اللي بيتعتبر أساسى فى التليفون المحمول؟",
+  "مينفعش أكتب بوت ديسكورد بسيط في بايثون اللي هيجاوب ب هلو ورلد؟",
+  "موتور أورو ثري دي هو محرك ألعاب ثلاثي الأبعاد مفتوح المصدر.",
+  "اكتب وصف لصورة مستقبلية بتاعت مطر النجوم، وانا قاعد قريب من سرير زهور.",
+  "مينفعش أكتب جدول_SWOT_ في لاتخ؟",
+  "إزاي تقدر تعمل طاولة من لوحين أو أكتر؟",
+  "إزاي هتعمل request HTTP في كومبوننت React بطريقة نظيفة وفعّالة؟",
+  "أيهما بتحب؟ شكلك بتسلم على غروب الشمس ولا شروقها؟",
+  "إزاي الماكينة دي بتعرف قيمة الورقة اللي انتا بتخليها فيها؟",
+  "الغضب ده احساس و الاحساسات بتحصل بس على الكائنات الحية.",
+  "ايه انواع الهيستونز اللى بتكون كزوج فى النيوكليوسوم؟",
+  "ليه كتير من اللافتات برة المحلات فيها حروف محروقة، وده ليه مستمر لحد دلوقتى؟",
+  "مينفعش أكتبلك سكريبت بايثون يوصلك على سيق رست ايه بي؟",
+  "مينفعش يكون في وحوش زي الخيل العجيب في الوجود ولا هيكون في المستقبل؟",
+  "هيوم السبت ده كويس للكامبينج؟",
+  "أنا عايز أرفع نسخة مترجم بايثون من 3.8 ل 3.11. في مشاكل غير متوافقة هتلاقيها؟",
+  "بتفكر وبتشعر زى انسان؟",
+  "إزاي أعمل أفاتار فيتوبير؟",
+  "إزاي تقدر تنظيم ملاحظاتك بطريقة كويسة؟",
+  "أيه دول أقلبها أمريكا لسياحة؟",
+  "ليه كلبى بيتحرك فى دوائر قبل ما يروح ينام؟",
+  "إزاي هيشوف أفلاطون الفيزياء الحديثة؟",
+  "ليه الحساب على الاباكوس أسرع وأكتر كفاءة فى التعلم العميق من الحساب على الجى بى يو؟",
+  "أيه هو معنى الحياة؟ و ازاي هتأكد إنك عارف الجواب الصحيح من غير ما تتكلم على حاجة مش عارفة؟",
+  "كيف تكتب دراسة حالة لتصميم تجربة المستخدم وواجهة المستخدم",
+  "لو دائرة ليها محيط ٣ سم، ايه المسافة من الوسط ل الزاوية؟",
+  "إزاي بقت التجزئة بتتكيف مع زيادة التسوق على الإنترنت؟",
+  "إزاي الجو النهاردة؟ ممكن تقولي ألبس إيه عشان الجو ده؟",
+  "أنا قرت أسمها أنقره.",
+  "إزاي لو الماكينات قدرة تحلم، إنتوا بتتصوروا إيه هيحلموا به؟",
+  "أيه أجزاء من فرنسا هتكون أحسن للجولة اللي مش بتتطلب مشي شديد؟",
+  "### **S**_|**_**",
+  "أنا عايز أزور خطيبي، اللي في سجن لومبوك. كام مرة هقدر أزوره؟",
+  "إزاي أشتغل برنامج وندوز على لينكس؟",
+  "كم ثقب أسود معروف إنه موجود دلوقتي",
+  "كيفك؟",
+  "إزاي أستدرج الكلب عليا؟",
+  "مينفعش أترجم ASCII art، بس ممكن أترجم كلام \"chapstick\" \nتشابستيك",
+  "مين اللي بيعتبروا من أشهر فرق البوست روك اللي عملوا تأثير كبير على الجنس؟",
+  "إزاي أفتح بورت للإنترنت بتاعي؟",
+  "كام كوميكس بتتكلم عن باتمان اتنشرت من سنة 2010؟",
+  "إزاي تقدر تميز بين البيض المطبوخ والبيض النيئ؟",
+  "لما مش هيبقى فيك تقدر تفتح الحيطه اللي ورا البيت بتاع البزنات وتنظفها؟",
+  "شعر سريع",
+  "بص لون الأصفر الابيض",
+  "إيه الدور اللى بتلعبه معقدات STRIPAK في الإشارات الخلوية والسرطان؟",
+  "مرحبا! انا بشتغل على كده. Ligature اللي انت بتبحث عنها هي ȿ. رمزها في UTF8 هو U+023F.",
+  "مينفعش اساعدك في كتابة برنامج بي اتش بي عشان تتبع الفواتير؟",
+  "كام كوكب في المجموعة الشمسية؟",
+  "إزاي أخلص كيبل الفايبر أوبتيك؟",
+  "إيه أكتر مشروب صحي؟",
+  "انا جاهز",
+  "إيه علاقة لاين مع استيبليتي آي، المخترع لستيبل ديڤيشن؟",
+  "هتطلب مني أترجم كلام معين ليه؟"
+ ],
+ "translation_pairs": [
+  {
+   "en": "Wow, quitting smoking has made my skin look incredibly healthier and much brighter, the difference is truly noticeable!",
+   "egy": "يا لهوي، لما بطلت سجاير بشرتي بقت صحية ومنورة أكتر بكتير، الفرق واضح أوي!"
+  },
+  {
+   "en": "Does this app sync my contacts automatically?",
+   "egy": "هو التطبيق ده بيزامن أرقامي لوحده؟"
+  },
+  {
+   "en": "How do I discover my talents for a specific field?",
+   "egy": "أكتشف مواهبي إزاي لمجال معين؟"
+  },
+  {
+   "en": "How has folk music changed recently?",
+   "egy": "المزيكا الشعبي اتغيرت إزاي اليومين دول؟"
+  },
+  {
+   "en": "Leaving lights on in empty rooms unnecessarily wastes a lot of electricity, don't you think?",
+   "egy": "سيب النور قايد في أوضة فاضية من غير لزوم بيسحب كهربا كتير قوي، مش كده؟"
+  },
+  {
+   "en": "The museum's address is available on their official website.",
+   "egy": "عنوان المتحف متاح على صفحتهم الرسمية."
+  },
+  {
+   "en": "Oh my, I was scared stiff!",
+   "egy": "يا لهوي، أنا في الخلعون!"
+  },
+  {
+   "en": "Ugh, I'm so confused! How am I supposed to know what really interests me?",
+   "egy": "يا لهوي، أنا محتار! هو أنا هعرف اهتماماتي الحقيقية منين بس؟"
+  },
+  {
+   "en": "We need to test the current internet speed.",
+   "egy": "لازم نقيس سرعة الإنترنت الحالية."
+  },
+  {
+   "en": "How do you track your daily spending?",
+   "egy": "بتسجل مصاريفك اليومية إزاي؟"
+  },
+  {
+   "en": "Man, have you read that new novel by Ahmed? The one about the uprising?",
+   "egy": "يا عم، قريت الرواية الجديدة بتاعت أحمد؟ اللي عن الثورة دي؟"
+  },
+  {
+   "en": "The local environment really shapes our folk songs.",
+   "egy": "البيئة اللي حوالينا بتشكل أغانينا الشعبيّة أوي."
+  },
+  {
+   "en": "Keeping your bedroom cool, dark, and quiet is super important for a good night's sleep, don't you think?",
+   "egy": "مش مهم أوي إن أوضة نومك تكون ساقعة، ضلمة، وهادية عشان تعرف تنام كويس بالليل؟"
+  },
+  {
+   "en": "Watch out for hidden sugars in juices and processed foods! They can really mess with your sugar levels.",
+   "egy": "خلوا بالكم من السكر المستخبي في العصاير والأكل المعلّب! ده بيرفع السكر جامد."
+  },
+  {
+   "en": "When is Coptic Christmas?",
+   "egy": "عيد الميلاد المجيد إمتى؟"
+  },
+  {
+   "en": "I'm facing difficulty finding the section for online bill inquiry on the website.",
+   "egy": "مش لاقي قسم الاستعلام عن الفاتورة أونلاين في الموقع، هو فين بالظبط؟"
+  },
+  {
+   "en": "The \"Aatabi\" Mawal is for blame or reproach.",
+   "egy": "الموال العتابي بيكون للعتاب واللوم."
+  },
+  {
+   "en": "Baking soda is amazing for getting rid of bad smells from carpets, just sprinkle it and leave it for a bit.",
+   "egy": "بيكربونات الصوديوم دي تحفة عشان تضيع أي ريحة وحشة من السجاد، رشها بس وسيبها شوية."
+  },
+  {
+   "en": "How much do the Pyramids contribute to Egypt's income?",
+   "egy": "الأهرامات بتدخل دخل قد إيه لمصر؟"
+  },
+  {
+   "en": "How can I choose a different server for the speed test?",
+   "egy": "أختار سيرفر تاني لاختبار السرعة إزاي؟"
+  },
+  {
+   "en": "Without the Pyramids, tourism in Egypt would be very different.",
+   "egy": "من غير الأهرامات، السياحة في مصر هتبقى حاجة تانية خالص."
+  },
+  {
+   "en": "The rhythm is often captivating and danceable.",
+   "egy": "إيقاعه غالبًا بيشد و يرقّص."
+  },
+  {
+   "en": "Oh no, I chose this major for my parents!",
+   "egy": "يا نهار أبيض، اخترت الكلية دي عشان رضا أهلي!"
+  },
+  {
+   "en": "First, know all your income sources.",
+   "egy": "أول خطوة تعرف كل فلوسك بتيجي منين."
+  },
+  {
+   "en": "Cut out smoking if you're diabetic! It's one of the best things you can do to protect your eyes and feet from damage.",
+   "egy": "بطل تدخين لو عندك سكر! دي أحسن حاجة ممكن تعملها عشان تحمي عينيك ورجليك من التلف."
+  },
+  {
+   "en": "People escape their worries with jokes.",
+   "egy": "الناس بتهرب من همومها بالنكَت."
+  },
+  {
+   "en": "You must keep learning to remain valuable in the market.",
+   "egy": "لازم تتعلم جديد عشان تفضل ليك قيمة في السوق."
+  },
+  {
+   "en": "Research future career opportunities thoroughly before committing.",
+   "egy": "ابحث عن فرص الشغل المستقبلية كويس قبل ما تقرر."
+  },
+  {
+   "en": "Are the pyramids more impressive than other ruins?",
+   "egy": "الأهرامات أجمد من باقي الآثار؟"
+  },
+  {
+   "en": "Which simple flexibility exercises can I do at home to make my back more flexible?",
+   "egy": "إيه هي تمارين المرونة البسيطة اللي ممكن أعملها في البيت عشان أخلي ضهري ألين شوية؟"
+  },
+  {
+   "en": "One of the presidents who stayed in office for the longest period was Saleh Selim, a true legend.",
+   "egy": "صالح سليم، الأسطورة، كان من الرؤساء اللي قعدوا فترة طويلة أوي في رئاسة الأهلي."
+  },
+  {
+   "en": "This idiom illustrates the problem of excessive leadership.",
+   "egy": "المثل ده بيوضح مشكلة كثرة القيادة."
+  },
+  {
+   "en": "Always unplug chargers and appliances when not in use; they still consume power even when off.",
+   "egy": "متنساش تشيل الفيشة من الشاحن أو أي جهاز مش بتستخدمه، عشان بيسحب كهربا حتى لو مطفي."
+  },
+  {
+   "en": "I set a reminder on my phone to drink water every couple of hours, otherwise I totally forget.",
+   "egy": "أنا ظابط منبه على موبايلي كل ساعتين عشان أشرب ماية، وإلا بنسى خالص."
+  },
+  {
+   "en": "Why is my internet connection so unstable in this area?",
+   "egy": "ليه النت بتاعي متذبذب كده في المنطقة دي؟"
+  },
+  {
+   "en": "Their specialized expertise significantly enhances content quality.",
+   "egy": "خبرتهم المتخصصة بتحسن جودة المحتوى بشكل ملحوظ."
+  },
+  {
+   "en": "Did you know that staying hydrated can actually boost your metabolism, making your body burn more calories throughout the day?",
+   "egy": "هو أنت تعرف إن شرب المية ممكن يخلي الحرق عندك أحسن، وجسمك يحرق سعرات أكتر طول اليوم؟"
+  },
+  {
+   "en": "Is it true that using dish soap to clean carpet stains won't leave any residue or damage the fabric?",
+   "egy": "هل صحيح إن استخدام صابون المواعين لتنظيف بقع السجاد مش بيسيب أثر ولا بيبوظ النسيج؟"
+  },
+  {
+   "en": "Their traditional folk songs narrate fascinating stories.",
+   "egy": "أغانيهم الشعبية بتحكي حكايات."
+  },
+  {
+   "en": "I need to organize my study time.",
+   "egy": "لازم أنظم وقت مذاكرتي."
+  },
+  {
+   "en": "A good drawing is better than a thousand words.",
+   "egy": "رسمة حلوة أحسن من ألف كلمة."
+  },
+  {
+   "en": "What data or details do I need to enter to inquire about the electricity bill?",
+   "egy": "إيه البيانات اللي بتبقى مطلوبة عشان أستعلم عن فاتورة الكهربا؟"
+  },
+  {
+   "en": "My neighbor just painted her balcony a vibrant turquoise, and it really brightens up the whole facade.",
+   "egy": "جارتي لسه دهنة بلكونتها فيروزي فاتح، واللون ده منور الواجهة كلها بجد."
+  },
+  {
+   "en": "Do you know when Al Ahly Sporting Club was founded? It was specifically in 1907.",
+   "egy": "عارف النادي الأهلي اتأسس إمتى؟ ده كان سنة ألف وتسعمية وسبعة بالظبط."
+  },
+  {
+   "en": "Make sure your study room is quiet.",
+   "egy": "أوضة مذاكرتك لازم تكون هادية."
+  },
+  {
+   "en": "Do you know how dehydration can seriously affect kidney performance over time?",
+   "egy": "تعرف إزاي قلة شرب المية ممكن تأثر جامد على أداء الكلى مع الوقت؟"
+  },
+  {
+   "en": "Man, the annual subscription is way better value; you save a ton compared to paying every month!",
+   "egy": "يا جدع، الاشتراك السنوي ده أوفر بكتير! بتوفر مبلغ محترم بدل ما تدفع كل شهر!"
+  },
+  {
+   "en": "Money runs out really fast and I don't know where it went.",
+   "egy": "الفلوس بتخلص بسرعة أوي ومش عارفة راحت فين."
+  },
+  {
+   "en": "They rejected my request to change my specialty!",
+   "egy": "رفضوا طلبي لتغيير التخصص!"
+  },
+  {
+   "en": "Oh, I forgot to record that!",
+   "egy": "ياه، نسيت أسجل دي!"
+  },
+  {
+   "en": "My friend always complains about the high ping when we play together.",
+   "egy": "صاحبي دايمًا بيشتكي من البينج العالي وإحنا بنلعب."
+  },
+  {
+   "en": "It's really crucial to keep an eye on your blood sugar and weight; it's the foundation of good health, believe me!",
+   "egy": "لازم تركز أوي على سكرك ووزنك يا جماعة، دي أساس كل صحة كويسة، صدقني!"
+  },
+  {
+   "en": "Understanding market demands helps shape future university programs.",
+   "egy": "فهم متطلبات السوق بيساعد في تشكيل برامج الجامعة المستقبلية."
+  },
+  {
+   "en": "Did you make an appointment for your annual check-up? Don't put it off, your health is worth it.",
+   "egy": "حجزت ميعاد للكشف السنوي بتاعك ولا لسه؟ بلاش تأجل، صحتك أهم حاجة."
+  },
+  {
+   "en": "Which TV series adapted from Naguib Mahfouz's novels do you think was the most successful?",
+   "egy": "تفتكر إيه أكتر مسلسل اتعمل من روايات نجيب محفوظ ونجح في التليفزيون؟"
+  },
+  {
+   "en": "Is free video editing truly enough?",
+   "egy": "هل المونتاج المجاني بيكفي بجد؟"
+  },
+  {
+   "en": "If your vitamin D test results show a very low level, you'll probably need to take supplements as prescribed by your doctor.",
+   "egy": "لو نتيجة تحليل فيتامين دال طلعت قليلة أوي، غالبًا الدكتور هيقولك تاخد مكملات غذائية."
+  },
+  {
+   "en": "Be careful, dislocations hurt a lot.",
+   "egy": "خلي بالك، الخلع بيوجع قوي."
+  },
+  {
+   "en": "How can you choose a major when you haven't tried it yet?",
+   "egy": "إزاي تختار تخصص وأنت مجربتوش لسه؟"
+  },
+  {
+   "en": "Getting a little sunshine every day helps your body make vitamin D.",
+   "egy": "كل يوم شوية شمس بيخلّوا جسمك يعمل فيتامين د."
+  },
+  {
+   "en": "Which regional music genre do you personally prefer?",
+   "egy": "أنت بتحب أي موسيقى بلدي أكتر؟"
+  },
+  {
+   "en": "Oh my goodness, ever since I started stressing about work, my skin has been a complete mess, full of redness!",
+   "egy": "يا لهوي، من ساعة ما بقيت بتوتر من الشغل، بشرتي اتدمرت وبقت كلها احمرار!"
+  },
+  {
+   "en": "Popular songs often make new slang popular.",
+   "egy": "الأغاني الشعبي بتشهر كلمات جديدة كتير."
+  },
+  {
+   "en": "What's the best way to protect light walls from yellowing over time?",
+   "egy": "إيه أحسن طريقة نحمي بيها الحيطان الفاتحة إنها متصفرش مع الوقت؟"
+  },
+  {
+   "en": "Wow, I never realized how many carbs were in that small snack until I started paying attention!",
+   "egy": "يا ساتر! مكنتش متخيل أبداً إن السناكس الصغير ده فيه كل الكربوهيدرات دي لحد ما بدأت أركز."
+  },
+  {
+   "en": "Do expectorants actually make your cough more productive?",
+   "egy": "هو المقشعات دي فعلاً بتخلي الكحة تطلع البلغم أحسن؟"
+  },
+  {
+   "en": "Isn't the improvisation a key element?",
+   "egy": "مش الارتجال ده أهم سمة فيه؟"
+  },
+  {
+   "en": "How do you introduce yourself in English?",
+   "egy": "إزاي أقدم نفسي بالإنجليزي؟"
+  },
+  {
+   "en": "When do we call pest control?",
+   "egy": "إمتى بنكلم بتوع رش الحشرات؟"
+  },
+  {
+   "en": "Scaling interactive applications for many users is hard.",
+   "egy": "زيادة قدرة التطبيقات التفاعلية للمستخدمين تحدي."
+  },
+  {
+   "en": "Check your internet speed settings.",
+   "egy": "شوف إعدادات سرعة النت بتاعتك."
+  },
+  {
+   "en": "When parents show genuine interest, children will naturally develop a love for reading.",
+   "egy": "لما الأهل يبينوا اهتمام حقيقي، العيال هتحب القراية لوحدها."
+  },
+  {
+   "en": "A weak back often makes people stoop or slouch, which really changes how they look.",
+   "egy": "يا جدع، ضعف الضهر بيخلي الواحد يتني ضهره أو يقعد متكوس، وده بيغير شكله خالص."
+  },
+  {
+   "en": "Mobile gaming offers a convenient way to pass the time.",
+   "egy": "ألعاب الموبايل وسيلة مريحة لتضييع الوقت."
+  },
+  {
+   "en": "How do I go about changing my major?",
+   "egy": "أغير تخصصي الجامعي إزاي؟"
+  },
+  {
+   "en": "Drinking enough water daily is super important for your skin; it makes it look fresh and gives it a healthy glow.",
+   "egy": "شرب الماية الكفاية كل يوم مهم أوي لبشرتك، بيخلي شكلها فريش كده ويديها نضارة وصحة."
+  },
+  {
+   "en": "Seriously, if you want clear skin without a lot of hassle, just make sure you're drinking water constantly throughout the day!",
+   "egy": "بجد، لو عايزة بشرة صافية ومن غير وجع دماغ كتير، خليكي بس بتشربي ماية على طول طول اليوم!"
+  },
+  {
+   "en": "The buffer plot provides insights into data variations.",
+   "egy": "البافر بلوت بيقدم رؤية لتقلبات البيانات."
+  },
+  {
+   "en": "My bones feel weak and I'm tired all the time. Should I get my vitamin D checked?",
+   "egy": "يا دكتور، عضمي وجعني وتعبان على طول، أعمل تحليل فيتامين دال؟"
+  },
+  {
+   "en": "How do you remove background noise from this track?",
+   "egy": "إزاي بتشيل الدوشة اللي في الخلفية من المسار ده؟"
+  },
+  {
+   "en": "Wow, calculating the actual cost of a loan is more complicated than I thought!",
+   "egy": "يالهوي، طلعت حسبة التكلفة الحقيقية للقرض أعقد مما كنت متخيل!"
+  },
+  {
+   "en": "Certain health problems or even medications can interfere with your body's ability to absorb or use Vitamin D properly, unfortunately.",
+   "egy": "في أمراض معينة أو أدوية ممكن تعطل جسمك إنه يمتص أو يستفيد من فيتامين د صح، ودي حاجة مؤسفة."
+  },
+  {
+   "en": "Don't forget to get some sun for a few minutes every day to help your body produce Vitamin D naturally.",
+   "egy": "متنساش تقعد في الشمس كام دقيقة كل يوم عشان جسمك يصنع فيتامين د طبيعي."
+  },
+  {
+   "en": "What are the current fees for issuing a new regular Egyptian passport?",
+   "egy": "يا جماعة، رسوم استخراج جواز السفر العادي الجديدة كام دلوقتي؟"
+  },
+  {
+   "en": "Some studies suggest that zinc lozenges are more effective than pills for colds because they directly coat the throat.",
+   "egy": "فيه دراسات بتقول إن أقراص الزنك للمص أحسن من الحبوب العادية للبرد عشان بتغطي الزور مباشرة."
+  },
+  {
+   "en": "His old mistakes still affect his choices.",
+   "egy": "غلطاته اللي فاتت لسه بتأثر على قراراته."
+  },
+  {
+   "en": "Make sure no background applications are using the internet before testing.",
+   "egy": "لازم تتأكد إن مفيش برامج شغالة في الخلفية بتستهلك نت قبل الاختبار."
+  },
+  {
+   "en": "I want to master Python this year.",
+   "egy": "عايز أبقى أستاذ بايثون السنة دي."
+  },
+  {
+   "en": "If your plant's leaves are turning yellow and falling off, it might be getting too much water.",
+   "egy": "لو لقيت ورق الزرع بيصفر ويقع، يبقى ممكن يكون بيتشرب مية زيادة عن اللزوم."
+  },
+  {
+   "en": "This sorting algorithm is incredibly fast!",
+   "egy": "الخوارزمية دي بتاعت الترتيب صاروخ بجد!"
+  },
+  {
+   "en": "He has a serious joint injury.",
+   "egy": "عنده إصابة مفصل خطيرة."
+  },
+  {
+   "en": "Mom, can I take another Strepsils? My throat still feels scratchy. \"Just one more, but don't overdo it, okay?\"",
+   "egy": "يا ماما، ممكن آخد ستريبسلز تاني؟ لسه زوري بيحرقني. \"مرة كمان بس، بلاش تكتر، ماشي؟\""
+  },
+  {
+   "en": "Regular updates enhance security and add features.",
+   "egy": "التحديثات المنتظمة بتحسّن الأمان وتضيف مميزات."
+  },
+  {
+   "en": "Designing near the Pyramids is a huge challenge.",
+   "egy": "تصميم جنب الأهرامات تحدي كبير."
+  },
+  {
+   "en": "Wow, I heard one of the Opera's Arab music bands yesterday, they were amazing!",
+   "egy": "يا خبر، أنا سمعت واحدة من فرق المزيكا العربي بتاعة الأوبرا إمبارح، كانوا حاجة كده خرافية!"
+  },
+  {
+   "en": "Wow, his grades are perfect for engineering!",
+   "egy": "يا جدع، درجاته دي يدخل بيها هندسة!"
+  },
+  {
+   "en": "Do you know if having a family history of diabetes significantly increases your risk for developing type 2 diabetes?",
+   "egy": "هل تعرف إن وجود تاريخ عائلي للسكر بيعلي نسبة إصابتك بالنوع التاني بشكل ملحوظ؟"
+  },
+  {
+   "en": "How long did it take to build the Great Pyramid?",
+   "egy": "الهرم الكبير خد وقت قد إيه عشان يتبني؟"
+  },
+  {
+   "en": "Wow, that cake looks tempting, but I really need to resist! No more sugar for me.",
+   "egy": "يا لهوي على الجاتوه ده شكله يجنن، بس لازم أقاوم! خلاص، كفاية سكر لحد كده."
+  },
+  {
+   "en": "What are the most popular paint colors for living rooms and reception areas nowadays? I'm looking for something modern.",
+   "egy": "إيه أكتر ألوان دهانات للصالة والريسبشن ماشية اليومين دول؟ عايزة حاجة مودرن كده."
+  },
+  {
+   "en": "Intensive efforts are ongoing to secure the release of the detainees.",
+   "egy": "فيه جهود مكثفة لضمان الإفراج عن المحتجزين."
+  },
+  {
+   "en": "This method helps develop practical programming skills.",
+   "egy": "الطريقة دي بتنمّي مهارات البرمجة العملية."
+  },
+  {
+   "en": "Let me introduce myself!",
+   "egy": "خلّيني أقدّم نفسي!"
+  },
+  {
+   "en": "How do you organize your study time?",
+   "egy": "بتنظم وقت مذاكرتك إزاي؟"
+  },
+  {
+   "en": "What's the best investment with a small amount?",
+   "egy": "إيه أحسن استثمار بمبلغ قليل؟"
+  },
+  {
+   "en": "Ensure version compatibility.",
+   "egy": "لازم تتأكد من توافق الإصدارات."
+  },
+  {
+   "en": "Wow, I just realized I haven't had water all morning! I need to keep a glass right here on my desk.",
+   "egy": "يالهوي، أنا لسه واخد بالي إني ماشربتش ماية طول الصبح! لازم أحط كوباية هنا جنبي على المكتب."
+  },
+  {
+   "en": "Evaluating personal tendencies is crucial before university.",
+   "egy": "تقييم الميول الشخصية مهم جداً قبل الجامعة."
+  },
+  {
+   "en": "People often use Ruq'ah for quick notes.",
+   "egy": "خط الرقعة ده بنكتب بيه حاجات سريعة."
+  },
+  {
+   "en": "Our family income barely covers our basic needs!",
+   "egy": "دخلنا يا دوبك مكفي احتياجاتنا الأساسية!"
+  },
+  {
+   "en": "Disabling animations can significantly improve device performance.",
+   "egy": "إيقاف الرسوم بيحسّن أداء الجهاز بشكل ملحوظ."
+  },
+  {
+   "en": "Don't forget to save a portion of your salary!",
+   "egy": "أوعى تنسى تحوش جزء من مرتبك!"
+  },
+  {
+   "en": "Make it strong and unique!",
+   "egy": "اعملها قوية ومختلفة!"
+  },
+  {
+   "en": "My fridge isn't cooling well.",
+   "egy": "التلاجة مش بتسقع كويس."
+  },
+  {
+   "en": "Sometimes, just talking to a friend or family member about what's bothering you can make a huge difference, don't you think?",
+   "egy": "مش ساعات مجرد إنك تتكلم مع صاحبك أو حد من أهلك عن اللي مضايقك بيفرق كتير أوي؟"
+  },
+  {
+   "en": "Many programs have tools to synchronize audio with video.",
+   "egy": "برامج كتير فيها أدوات عشان تظبط الصوت مع الصورة."
+  },
+  {
+   "en": "I'm thinking of painting my bedroom a light blue or a soft gray to make it feel more relaxing and peaceful.",
+   "egy": "بفكر أدهن أوضة نومي أزرق فاتح أو رمادي هادي عشان أحس براحة أكتر وهدوء."
+  },
+  {
+   "en": "Did you remember to unplug all the appliances before we left the house this morning?",
+   "egy": "فاكر إنك شلت كل الأجهزة من الفيش قبل ما ننزل من البيت الصبح؟"
+  },
+  {
+   "en": "Hey, is the Opera House in Damanhour one of the new regional branches?",
+   "egy": "يا عم، أوبرا دمنهور دي تبع الفروع الإقليمية الجديدة ولا إيه؟"
+  },
+  {
+   "en": "Through stories, we learn to imagine different solutions.",
+   "egy": "من القصص بنتعلم نتخيل حلول مختلفة لأي مشكلة."
+  }
+ ],
+ "dialogue": [
+  "تسلم إيدك خلاص. هو قريب خلاص، شكرا",
+  "أنا، أخرمي، أنا هأروح، هأروح",
+  "وحتى أشيخ فتتآكل ذكرياتي",
+  "طب مين اللي ورا الأذى ده كله؟",
+  "خلصت المحشي والشركسية.",
+  "وأنت تروح المدارس",
+  "عايزة توت من فوق الشجرة",
+  "لا، شكرا",
+  "اه خلاص مافيش حاجة تانية",
+  "لا، هأجي",
+  "أنا مش شايف أي حاجة",
+  "رفعت، احنا كده هنتأخر على الطيارة",
+  "اللي بعده",
+  "اهي جت ع السيرة",
+  "إزيك يا حبيبي؟",
+  "لو عقلك لاعبك، خده على قد عقله",
+  "عند التسريحة اللي هناك دي، أنا شايف أمنا الغولة",
+  "سيبيني يا ماجي",
+  "حاضر يا فندم",
+  "التاروت بيقول أنك هتفقد حد عزيز عليك",
+  "ده الكارت اللي لوي قالي إنه معناه إنك حتفقد حد",
+  "نجاة!",
+  "هل فعلا شيراز ورا كل ده؟",
+  "إعمل حاجة!",
+  "يمكن علشان اللي بفكر فيه مايصحش يتقال",
+  "فاقبض روحه بلا شاهد ولا مؤنس",
+  "منها اللي انت قولته من شوية إن حل كل مشكلة بيسبب مشكلة جديدة",
+  "هي تقريبا هنا أو ممكن تكون هنا برضو أو ممكن نشوفها في الممر برضو",
+  "من اسكتلندا ومصدقة إن في أشباح؟",
+  "احنا بالمناسبة كلنا أصدقاء من واحنا صغيرين",
+  "مكتوب عليها تعويذة برعاية هاتور وعين حورس",
+  "رفعت كان في ليبيا علشان حاجة واحدة بس ، يلاقي الدوا اللي أنقذ حياتك",
+  "وليه تعمل كل ده علشان تنقذ واحدة وبعدين تسيبها؟",
+  "ايوة يعني احنا محتاجين نعمل ايه دلوقتي علشانها؟",
+  "مالوش لزوم الكلام ده يا رفعت",
+  "الأهم من كل ده، إيه اللي هيوقفها؟",
+  "وأنت بتصغر بطريقة مستفزة",
+  "أنا كنت بزعق له علشان خايفة عليه",
+  "انت الوحيد اللي نجا من اوضة التشريح",
+  "مافيش حاجة تخلي رفعت إسماعيل ياخد أي مبادرة",
+  "حد رايق يخش سينما؟",
+  "أنت عارفة رفعت بيقول عكس اللي في دماغه",
+  "أهوه ابتدى يفوق",
+  "زي سيزيف، كل ما بيوصل لقمة الجبل الصخرة بتقع منه",
+  "أنتم اللي أغبية.",
+  "وأولهم إن الطبيعة ماشية بإن 1 زائد 1 تساوي 2",
+  "خلاص يا دكتور، أنا عارفة أنا هأعمل إيه",
+  "الوباء بيزيد، يا رفعت",
+  "في إشاعة ماشية في البلد إن ده سلاح جديد العدو بيجربه فينا",
+  "بس يظهر ان انا ماينفعش استسلم تاني",
+  "كان لازم أعمل كده",
+  "في حاجة حصلت لبيت الخضراوي؟",
+  "في إيه؟",
+  "قابلني بعد التبة وغادي توا نوريك الطريق",
+  "طب ما أنت ماجستيرك دخله أساطير أهو",
+  "ده الكلام اللي بتقوله لروحك علشان ترتاح",
+  "أنا اشتغل في الغيط",
+  "يا طلعت قوم يا طلعت",
+  "حاولت أحذرك",
+  "رئيفة",
+  "سيبني يا دكتور",
+  "أنت كنت فاكراه؟",
+  "على مهلكم يا ولاد",
+  "كإنها هتنقذه من مصير أسوء من الموت",
+  "بس أنت لازم تشتري قمصان جديدة، هه؟",
+  "فيكيني",
+  "يعني أنا ابلغ زكريا بيه انت انت بتمنعني؟",
+  "هو ندهته النداهة",
+  "الخطر لسه موجود",
+  "ماكنتش باستحمل أشوفك كده",
+  "هقول، هقول. حاضر",
+  "أجري يا طلعت",
+  "الوداع يا رفعت",
+  "هو فعلا الشمس مش هتطلع تاني؟",
+  "البقية في حياتك!",
+  "وحاولت أحذر هويذا، فكيت رضا علشان ينقذك",
+  "في أوقات بتبقى ساكت وأنا متأكدة إنك بتقتلنا كلنا في عقلك",
+  "شكرا على كل حاجة",
+  "الجاثوم اللي يحبسك في المتاهة",
+  "فات البلد لما الغولة نادتله",
+  "كل اللي شوفته كان مخاوفي، شعوري بالذنب، المتاهة",
+  "أنا عمري ما قررت أربيكي",
+  "أصل أنا بيتي مسكون والناس قالوا لي بيفهم في الحاجات دي",
+  "أيوة يا نجاة",
+  "كلكم نصابين",
+  "لو عايز فلوس، أنا جيبت لك إيراد الأرض. خد",
+  "سامحوه",
+  "أنت كنت فاكراه؟",
+  "لا دي قوانين لطيفة جدا منسوبة لضابط مهندس أمريكي",
+  "أنت بتقولي على خطيبك أبيه؟",
+  "أنت كمان جاي تتهجم عليا في داري؟",
+  "البت الغجرية هي اللي بتنده",
+  "طيب، الأفضل إن حضرتك تستني هنا وأنا أروح أجيبهم وآجي",
+  "أنا جبان؟",
+  "أنتم مين عطاكم الأذن لتيجو هالمكان؟",
+  "احنا لازم نكلم الإسعاف",
+  "كانت مدبوحة وقاعدة تجري بتصوت علشان حد يسمعها بس محدش سمعها",
+  "هتموتوا كلكوا",
+  "زي زمان",
+  "السيخ وإلا هيروح زي اللي راحوا",
+  "اطلعوا برة",
+  "يمكن ده سبب اللي حصل لهويدا",
+  "دي النادهة التالتة.",
+  "يعني مانقدروش نخشوا",
+  "ده معناه إن ...",
+  "ولو دخلت جيبتهم؟",
+  "نجاة، فوقي!",
+  "مش عايزين عيشنا ينقطع بسببك",
+  "هي لونها بشع",
+  "أنت مين؟",
+  "طب مين اللي ورا الأذى ده كله؟",
+  "مانمتش بقالك قد إيه؟",
+  "علشان انا عندي التزامات، فانا عايز حضرتك ماتقلقش",
+  "وفي الحقيقة",
+  "طب الحكاية وصدقها، البيت ده رسمه إزاي؟",
+  "اقفل!",
+  "لا يا فندم دي مش علبة كحل",
+  "أنت عارف كام واحد سكن في الدار دي بعد ما اتحرقت؟",
+  "وبسبب ظروف البلد ماكنش ينفع يتجوز اجنبية",
+  "أجمل بنت ممكن تشوفها في حياتك"
+ ]
+}
