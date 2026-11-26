@@ -42,3 +42,9 @@ All from Wikimedia Commons, resized to WebP 720px. License checked on each file 
 - img-tablet: "Hybrid tablet (Unsplash)", Marius Masalar, CC0 - https://commons.wikimedia.org/wiki/File:Hybrid_tablet_(Unsplash).jpg
 - img-ram: "Samsung-1GB-DDR2-Laptop-RAM", Evan-Amos, public domain - https://commons.wikimedia.org/wiki/File:Samsung-1GB-DDR2-Laptop-RAM.jpg
 - img-acc: "Headphones and smartphone (Unsplash)", wu yi, CC0 - https://commons.wikimedia.org/wiki/File:Headphones_and_smartphone_(Unsplash).jpg
+
+## Design resources reviewed (shared by the user, from misaraadel.github.io/free/sites)
+- unDraw (undraw.co/license): free for commercial use, no attribution, but forbids scraping/automated download and redistribution as packs. Not used (the hero art is our own SVG; manual download only if the user chooses an illustration).
+- fffuel.co: free for personal/commercial use without attribution unless noted, per third-party summaries (its own license page was not reachable by our fetcher). We drew our own wave SVG instead, nothing copied.
+- Uiverse (github.com/uiverse-io/galaxy): MIT. Not copied; the button shine effect is our own CSS.
+- Coolors / Fontpair: generators/pairing guides, no assets used. Fonts stay Readex Pro (OFL), self-hosted.
