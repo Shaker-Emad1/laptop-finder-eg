@@ -94,6 +94,15 @@ REAL = [
  ("name","انا شاكر",""),("use","بلعب","gaming"),("use","العاب","gaming"),
  ("games","cyberpunk وفيفا","Cyberpunk"),("carry","احيانا","some"),("brand","مش فارق","any"),
  ("budget","45 الف",45000),
+ # round 2: new phrasings from the Nov-27 logs pull
+ ("year","لسه داخل","1"),("year","دلوقتى في لسه داخل","1"),
+ ("brand","بحب ثينك باد","lenovo"),
+ ("battery","مرفش","no"),("battery","مش قوي","no"),
+ ("use","عايز هاتف",None),
+ ("apps","بشتغل باور بي يا و اوفيس","Power BI"),
+ ("apps","بشتغل اليستريتور و ماتلااب","Illustrator"),
+ ("games","بلعب Baldur's Gate 3 كتير","Baldur's Gate 3"),
+ ("budget","m3rafsh",None),("games","لعبة xyzzyq بلعبها",None),
 ]
 for s, x, g in REAL:
     add("real", "site-logs", s, x, g, split="eval")
