@@ -84,3 +84,6 @@ Live site switched to the shop-style design (light only) on approval. Rollback: 
   - split: 26,978 train / 3,022 eval (eval split drives eval/corpus_eval.py)
 - site/retrieval_bank.json: 1,417 deduped [step, text, gold] triples from the corpus; the worker retrieves top-K similar real phrasings as few-shot examples in the option-mapping prompt.
 - eval/corpus_eval.py: held-out accuracy over the eval split. Live before: 81.0%; after retrieval few-shot + fixes: 85.1% (same 168-row sample).
+
+## Store badges
+Store marks are third-party trademarks and no store offers a licensed logo pack, so the site shows our own generated monogram badges (first letter of the domain on a color derived from the domain). No store logos or favicons are copied.
