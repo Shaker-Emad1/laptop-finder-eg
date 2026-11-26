@@ -34,3 +34,11 @@ Rejected:
 - Lucide icons (lucide-static 1.81): ISC. Only ~45 icons inlined as an SVG sprite (about 10KB).
 - Readex Pro (Fontsource): SIL OFL 1.1. 4 woff2 subsets, ~50KB, font-display swap.
 - Not used: lottie / dotLottie (WASM runtime is heavy for cheap phones; SVG + CSS used instead).
+
+## Photos (home category tiles)
+All from Wikimedia Commons, resized to WebP 720px. License checked on each file page.
+- img-laptop: "Laptop on a neat desk (Unsplash)", Norbert Levajsics, CC0 - https://commons.wikimedia.org/wiki/File:Laptop_on_a_neat_desk_(Unsplash).jpg
+- img-phone: "Smartphone display screen", Skitterphoto, CC0 - https://commons.wikimedia.org/wiki/File:Smartphone_display_screen.jpg
+- img-tablet: "Hybrid tablet (Unsplash)", Marius Masalar, CC0 - https://commons.wikimedia.org/wiki/File:Hybrid_tablet_(Unsplash).jpg
+- img-ram: "Samsung-1GB-DDR2-Laptop-RAM", Evan-Amos, public domain - https://commons.wikimedia.org/wiki/File:Samsung-1GB-DDR2-Laptop-RAM.jpg
+- img-acc: "Headphones and smartphone (Unsplash)", wu yi, CC0 - https://commons.wikimedia.org/wiki/File:Headphones_and_smartphone_(Unsplash).jpg
