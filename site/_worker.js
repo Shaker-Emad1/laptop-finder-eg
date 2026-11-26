@@ -3,7 +3,7 @@
 const MODEL="@cf/meta/llama-3.1-8b-instruct-fast";
 let DATA=null,DATA_AT=0;
 async function getData(env,url){if(DATA&&Date.now()-DATA_AT<300000)return DATA;const r=await env.ASSETS.fetch(new Request(new URL("/data.json",url)));DATA=await r.json();DATA_AT=Date.now();return DATA}
-async function llm(env,messages,max=200,t=0.4){const r=await env.AI.run(MODEL,{messages,max_tokens:max,temperature:t});const o=r.response;return typeof o==="string"?o:(o==null?"":JSON.stringify(o))}
+async function llm(env,messages,max=200,t=0.4){const r=await env.AI.run(env.MODEL||MODEL,{messages,max_tokens:max,temperature:t});const o=r.response!=null?r.response:(r.choices&&r.choices[0]&&r.choices[0].message?r.choices[0].message.content:"");return typeof o==="string"?o:(o==null?"":JSON.stringify(o))}
 const AR="٠١٢٣٤٥٦٧٨٩";
 const FRANCO={"talib":"طالب","talb":"طالب","taleb":"طالب","kolleya":"كليه","kolleyet":"كليه","koleya":"كليه","koleyet":"كليه","kolia":"كليه","handasa":"هندسه","handasah":"هندسه","tegara":"تجاره","tigara":"تجاره","7asabat":"حاسبات","hasabat":"حاسبات","tb":"طب","moza2ra":"مذاكره","mozakra":"مذاكره","mozakera":"مذاكره","laptop":"لابتوب","labtop":"لابتوب","games":"العاب","gaming":"العاب","gamez":"العاب","gamer":"العاب","alf":"الف","alaf":"الف","3ayez":"عايز","3ayz":"عايز","3ayza":"عايزه","ayez":"عايز","3awez":"عايز","3ayez":"عايز","sho8l":"شغل","shoghl":"شغل","shughl":"شغل","sheghl":"شغل","barmaga":"برمجه","bargama":"برمجه","montage":"مونتاج","msh":"مش","mesh":"مش","a3raf":"اعرف","aaraf":"اعرف","gdn":"جدا","gedan":"جدا","geddan":"جدا","ah":"اه","aywa":"ايوه","ayowa":"ايوه","la":"لا","la2":"لا","lenovo":"lenovo","dell":"dell","hp":"hp","mac":"ماك","fe":"في","fi":"في","ana":"","el":"","w":"و","wala":"ولا","kebeer":"كبير","kbeer":"كبير","so3'ayar":"صغير","so8ayar":"صغير","sghir":"صغير","5afeef":"خفيف","khafif":"خفيف","gded":"جديد","gedid":"جديد","mosta3mal":"مستعمل","mosta3mel":"مستعمل","3adi":"عادي","3ady":"عادي","edara":"ادارة","fanon":"فنون","alsun":"السن","tarbeya":"تربيه","e3lam":"اعلام"};
 const TENS={"عشره":10,"عشرين":20,"ثلاثين":30,"تلاتين":30,"اربعين":40,"خمسين":50,"ستين":60,"سبعين":70,"ثمانين":80,"تمانين":80,"تسعين":90,"مئه":100,"ميه":100,"مايه":100};
@@ -227,6 +227,7 @@ const INNER={
     if(req.method!=="POST")return new Response("POST only",{status:405});
     let b;try{b=await req.json()}catch(e){return Response.json({error:"bad json"},{status:400})}
     if(!env.AI)return Response.json({error:"no AI binding"},{status:500});
+    if(b.model&&/^@cf\/(google\/gemma-4-26b-a4b-it|qwen\/qwen3-30b-a3b-fp8|openai\/gpt-oss-20b|meta\/llama-3\.1-8b-instruct-fp8|meta\/llama-4-scout-17b-16e-instruct|mistralai\/mistral-small-3\.1-24b-instruct|google\/gemma-3-12b-it|aisingapore\/gemma-sea-lion-v4-27b-it)$/.test(b.model))env=Object.assign(Object.create(env),{MODEL:b.model});
     const p=(b.profile&&typeof b.profile==="object")?b.profile:{};p.name="";
     const key=b.step&&STEPS[b.step]?b.step:nextStep(p);
     const mk=(k)=>({key:k,q:STEPS[k].q(p),chips:CH(k,p),done:progress(p),total:totalOf(p)});

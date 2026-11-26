@@ -65,3 +65,6 @@ Layout patterns studied (public UX conventions, nothing copied): sticky header w
 - fontpair.co: browsed its listing; took the idea "Space Grotesk" headline pair (Space Grotesk + a calm body). No Arabic in those pairs, so Space Grotesk 700 (OFL, @fontsource v5.3.0) is used only for Latin letters/digits/prices, over Alexandria (Arabic headings) and Readex (body).
 - fffuel style: own blob path (hand-written SVG, organic blob like fffuel's blob generator); no fffuel file used.
 - unDraw: not used. License forbids automated download and I did not manually fetch any file; the hero art is our own SVG drawing.
+
+## Live switch
+Live site switched to the shop-style design (light only) on approval. Rollback: git tag live-before-shop (old design with dark mode).

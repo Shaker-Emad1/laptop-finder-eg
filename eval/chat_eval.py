@@ -3,7 +3,10 @@ Each case: (profile-so-far, step, user text, check on resulting profile/reply). 
 Usage: python3 eval/chat_eval.py [base_url]"""
 import json,sys,urllib.request,time
 U=(sys.argv[1] if len(sys.argv)>1 else "https://laptop-finder-eg.pages.dev")+"/api/chat"
+import os
+MODELX=os.environ.get("MODELX")
 def call(b):
+    if MODELX: b=dict(b,model=MODELX)
     r=urllib.request.Request(U,json.dumps(b).encode(),{"content-type":"application/json","user-agent":"Mozilla/5.0 eval"})
     for i in range(3):
         try:return json.load(urllib.request.urlopen(r,timeout=90))
