@@ -22,3 +22,7 @@ Rejected:
 - UBC-NLP/alexandria: license not stated on the page we could read.
 - Kaggle laptop datasets (several): license text not retrievable (Kaggle page errors), so unverified, skipped. Our own store data is used instead.
 - GSMArena: terms forbid copying.
+
+## Coverage expansion (2026-11-26)
+- Software/faculty tables: hand-written from typical curricula and vendors' recommended specs (no third-party dataset copied). Approximate; marked as such in the UI.
+- Screen size inference: rule-based from public model-naming conventions (Dell/HP/Lenovo/Apple); flagged `sci=1` and shown with "≈".
