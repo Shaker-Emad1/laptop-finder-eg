@@ -31,12 +31,12 @@ function pick(items,n,k=5){
 function parseJSON(t){try{const m=String(t).match(/\{[\s\S]*\}/);return m?JSON.parse(m[0]):null}catch(e){return null}}
 async function llm(env,messages,max=400){
   const r=await env.AI.run(MODEL,{messages,max_tokens:max,temperature:0.2});
-  return r.response||"";
+  const o=r.response;return typeof o==="string"?o:(o==null?"":JSON.stringify(o));
 }
 const SYS1=`You are the understanding step of an Egyptian laptop recommendation chat. Read the conversation (Egyptian Arabic or English) and output ONLY a JSON object:
 {"need":{"use":"student|office|code|design|eng|gaming|null","budget":number or null (EGP, convert "25 ألف" to 25000),"cond":"new|used|any","brand":[],"light":true|false,"notes":""},"ready":true|false,"ask":""}
-ready=true only when use AND budget are known. If not ready, "ask" is ONE short friendly question in casual Egyptian Arabic about what is missing (usage first, then budget). Never mention prices of products. Output JSON only.`;
-const SYS2=`You write short reasons for laptop picks, in casual Egyptian Arabic, 1-2 sentences each. Use ONLY the facts given for each laptop (cpu, ram, gpu, condition, screen). Never state or guess prices, never invent specs. Mention how it fits the person's need and one honest caveat if the condition is used or unconfirmed. Output ONLY a JSON array of strings, one per laptop in the same order.`;
+ready=true only when use AND budget are known. If not ready, "ask" is ONE short friendly question in casual Egyptian Arabic about what is missing (usage first, then budget). Never mention prices of products. "light" must be false unless the person explicitly asked for a light/portable/thin laptop (خفيف، بشيله معايا، سفر). Output JSON only.`;
+const SYS2=`You write short reasons for laptop picks, in casual Egyptian Arabic, 1-2 sentences each. Use ONLY the facts given for each laptop (cpu, ram, gpu, condition, screen). Never state or guess prices, never invent specs. Write in Egyptian colloquial Arabic (مصري عامية) like: 'ده مناسب ليك عشان معالجه قوي ورامه 16 جيجا، بس خد بالك إنه مستعمل'. Do not write formal Arabic. Mention how it fits the person's need and one honest caveat if the condition is used or unconfirmed. Output ONLY a JSON array of strings, one per laptop in the same order.`;
 export default{
   async fetch(req,env){
     const url=new URL(req.url);
@@ -46,8 +46,9 @@ export default{
     const msgs=(body.messages||[]).slice(-10).map(m=>({role:m.role==="assistant"?"assistant":"user",content:String(m.content||"").slice(0,600)}));
     if(!msgs.length||!env.AI)return Response.json({error:"no input or AI binding"},{status:400});
     const data=await getData(env,url);
-    let st=null;
-    try{st=parseJSON(await llm(env,[{role:"system",content:SYS1},...msgs],250))}catch(e){return Response.json({reply:"النظام مشغول دلوقتي، جرب كمان شوية.",picks:[],error:"ai_unavailable"})}
+    let st=null,raw="";
+    try{raw=await llm(env,[{role:"system",content:SYS1},...msgs],250);st=parseJSON(raw)}catch(e){return Response.json({reply:"النظام مشغول دلوقتي، جرب كمان شوية.",picks:[],error:"ai_unavailable",detail:body.debug?String(e).slice(0,300):undefined})}
+    if(body.debug&&!st)return Response.json({raw:String(raw).slice(0,400)});
     if(!st||!st.need)return Response.json({reply:"ممكن تقولي هتستخدم اللابتوب في إيه وميزانيتك كام؟",picks:[]});
     const n=st.need;if(n.use==="null")n.use=null;
     if(!st.ready||!n.use||!n.budget)return Response.json({reply:st.ask||"هتستخدم اللابتوب في إيه، وميزانيتك تقريبًا كام؟",picks:[],need:n});
