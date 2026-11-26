@@ -21,7 +21,7 @@
    "https://www.abcshop-eg.com/sitemap.xml"
   ],
   "method": "jsonld",
-  "n": 3
+  "n": 0
  },
  {
   "domain": "advancedcompu.com",
@@ -43,7 +43,7 @@
    "https://ahw.store/sitemap.xml"
   ],
   "method": "shopify_feed+jsonld",
-  "n": 43
+  "n": 42
  },
  {
   "domain": "albetarstore.com",
@@ -236,9 +236,11 @@
   "base": "https://codex-grp.com",
   "home": 200,
   "plat": "woocommerce",
-  "sm": [],
-  "method": "woo_feed+jsonld",
-  "n": 0
+  "sm": [
+   "https://codex-grp.com/sitemap_index.xml"
+  ],
+  "method": "woo_feed",
+  "n": 2
  },
  {
   "domain": "compumarts.com",
@@ -943,9 +945,15 @@
  },
  {
   "domain": "qualityeg.com",
-  "base": "https://www.qualityeg.com",
-  "home": 0,
-  "plat": "unreachable"
+  "base": "https://qualityeg.com",
+  "home": 200,
+  "plat": "other",
+  "sm": [
+   "https://www.qualityeg.com/sitemap.xml",
+   "https://www.qualityeg.com/sitemap.xml"
+  ],
+  "method": "jsonld",
+  "n": 0
  },
  {
   "domain": "ram-egypt.com",
