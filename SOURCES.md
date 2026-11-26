@@ -49,3 +49,10 @@ All from Wikimedia Commons, resized to WebP 720px. License checked on each file 
 - Uiverse (github.com/uiverse-io/galaxy): MIT. Not copied; the button shine effect is our own CSS.
 - Coolors / Fontpair: generators/pairing guides, no assets used. Fonts stay Readex Pro (OFL), self-hosted.
 - Applied from the shared list: Uiverse "Toggle-switches/Galahhad_tame-moth-5" (MIT, Uiverse.io by Galahhad), recolored, as the dark/light switch (repo LICENSE checked: MIT). Alexandria font (OFL 1.1, Google Fonts, github.com/Gue3bara/Alexandria) self-hosted as woff subset (Arabic+Latin) for headings, picked from the Fontpair/Google Fonts idea of heading+body pairs (Readex Pro stays for body). Hero wave: our own SVG.
+
+### What we learned from the design references (applied as patterns, own code)
+- Coolors: a palette is 5 tokens with fixed roles (deep, base, mist, warm neutral, accent). We keep roles constant across themes (--c1..--c5) and remap values for dark, instead of inverting colors.
+- Fontpair: one display face for headings plus one text face, contrast in weight not in style. Alexandria 600/800 headings, Readex Pro body.
+- fffuel: waves are 1-2 layered paths at different opacity, anchored to the bottom of a container and tinted by the accent. We use CSS masks so one path follows the theme color.
+- Uiverse: buttons feel good through a short hover sweep, a press scale and a focus ring. We implemented those once as shared rules (.btn/.chip/.fchip) and kept reduced-motion off.
+- unDraw: spot illustration recolored to the primary color. We use own inline SVGs (currentColor) instead because their terms forbid automated download.
