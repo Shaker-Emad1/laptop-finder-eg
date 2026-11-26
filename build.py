@@ -1,5 +1,5 @@
 import json,glob,re,html,sqlite3,hashlib,datetime,sys,os
-DB="laptops.db";today=sys.argv[1] if len(sys.argv)>1 else datetime.date.today().isoformat()
+DB="laptops.db";_a=[a for a in sys.argv[1:] if not a.startswith("--")];today=_a[0] if _a else datetime.date.today().isoformat()
 rows=[]
 for f in glob.glob("cache/*.json"):
     j=json.load(open(f))
