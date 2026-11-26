@@ -12,6 +12,7 @@ const idle=window.requestIdleCallback||(f=>setTimeout(f,400));
 // light tier (all non-reduced devices): CSS-only micro-interactions
 document.documentElement.classList.add("mo-lite");
 if(lowEnd)return;
+idle(()=>{import("./vendor/auto-animate.min.js").then(x=>{window.AA=x.default;window.aaApply&&aaApply()}).catch(()=>{})});
 idle(async()=>{
  try{await load("vendor/gsap.min.js");await load("vendor/ScrollTrigger.min.js")}catch(e){return}
  gsap.registerPlugin(ScrollTrigger);window.MOTION.on=true;document.documentElement.classList.add("mo-full");
