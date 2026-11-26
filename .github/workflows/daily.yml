@@ -20,6 +20,10 @@ jobs:
         run: |
           rm -rf cache
           python pipeline.py
+      - name: Collect parts, spare parts, accessories, phones
+        env:
+          DEADLINE: "600"
+        run: python collect_parts.py
       - name: Build DB and export daily prices
         run: |
           python build.py --fresh
