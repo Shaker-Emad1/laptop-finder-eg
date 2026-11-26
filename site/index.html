@@ -188,6 +188,23 @@ h1,h2,.hero h1,.big,.logo span,.pr{font-family:"Alexandria","Readex","Segoe UI",
 .hero h1{font-weight:800!important;letter-spacing:-.01em}h2{font-weight:600}
 /* palette tokens (coolors-style set) */
 :root{--c1:#145a56;--c2:#1d7a74;--c3:#e2f1ee;--c4:#f6e9dc;--c5:#e08a5e}:root[data-t=dark]{--c1:#7fd0c6;--c2:#4fb3a9;--c3:#1b2e2c;--c4:#2a2420;--c5:#e39a74}
+/* wave dividers + generalized tokens */
+:root{--wv1:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201440%20160%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2070C180%2020%20340%20120%20560%2080s420-70%20600-20%20220%2040%20280%2010V160H0Z%22/%3E%3C/svg%3E");--wv2:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201440%20160%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%20100C220%2060%20380%20140%20640%20110s400-60%20560-20%20180%2030%20240%2010V160H0Z%22/%3E%3C/svg%3E");--wul:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2060%208%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%204Q7.5%200%2015%204T30%204T45%204T60%204%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E")}
+.mhero,.panel,.cmpc,.cmp-empty,.pk,.box,.fp,.rk,.catbar,footer#ft,.phs{position:relative}
+.mhero:after,.panel:after,.cmp-empty:after,footer#ft:after,.cmpc:after,.box:after{content:"";position:absolute;inset-inline:0;bottom:0;height:46%;max-height:110px;background:var(--ac);opacity:.07;-webkit-mask:var(--wv1) bottom/100% 100% no-repeat;mask:var(--wv1) bottom/100% 100% no-repeat;pointer-events:none;border-radius:inherit}
+footer#ft:before{content:"";position:absolute;inset-inline:0;bottom:0;height:60%;background:var(--warm);opacity:.06;-webkit-mask:var(--wv2) bottom/100% 100% no-repeat;mask:var(--wv2) bottom/100% 100% no-repeat;pointer-events:none}
+main h2:not(.hero h2){position:relative;padding-bottom:10px;margin-bottom:14px}
+main h2:not(.hero h2):after{content:"";position:absolute;inset-inline-start:0;bottom:0;width:54px;height:8px;background:var(--warm);-webkit-mask:var(--wul) center/100% 100% no-repeat;mask:var(--wul) center/100% 100% no-repeat}
+h3:not(.card h3):not(.pk h3):not(.pb2 h3){font-family:"Alexandria","Readex",sans-serif;font-weight:600}
+.sec-wave{height:44px;margin:26px 0 6px;background:var(--ac);opacity:.08;-webkit-mask:var(--wv2) center/100% 100% no-repeat;mask:var(--wv2) center/100% 100% no-repeat}
+/* shared button language (shine + press) */
+.btn,.chip,.fchip,.ib,nav a.on,button.primary,.qc button,.comp button,.phg a{position:relative;overflow:hidden;isolation:isolate}
+.btn:before,.chip:before,.fchip:before,nav a.on:before,.comp button:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);transform:translateX(-130%);transition:transform .65s}
+.btn:hover:before,.chip:hover:before,.fchip:hover:before,nav a.on:hover:before,.comp button:hover:before{transform:translateX(130%)}
+.btn,.chip,.fchip,.comp button{transition:transform .2s,box-shadow .25s,background-color .25s,color .25s}
+.btn:active,.chip:active,.fchip:active,.ib:active,.comp button:active{transform:scale(.96)}
+.btn:focus-visible,.chip:focus-visible,.fchip:focus-visible,.ib:focus-visible,nav a:focus-visible,.switch input:focus-visible+.slider{outline:3px solid color-mix(in srgb,var(--ac) 45%,transparent);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.btn:before,.chip:before,.fchip:before{display:none}}
 .hart{inset-inline-start:auto!important;inset-inline-end:26px}
 :root[data-t=dark] body{background:radial-gradient(1100px 520px at 85% -8%,rgba(79,179,169,.10) 0,transparent 60%),radial-gradient(900px 480px at 5% 8%,rgba(227,154,116,.07) 0,transparent 55%),var(--bg)}
 :root[data-t=dark] .hero{background:var(--herobg)!important;border-color:rgba(255,255,255,.06)}
@@ -307,7 +324,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   <path d="m22 17-8.5-8.5-5 5L2 7" /></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.1-17.1 1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></symbol></svg>
 <header><div class="hd"><div class="logo" onclick="go('home')"><i><svg class=i aria-hidden=true><use href=#i-laptop></use></svg></i><span>لاب توب مصر</span></div><nav><a data-v="home">الرئيسية</a><a data-v="browse">لابتوبات</a><a data-v="cat" data-k="phone">موبايلات</a><a data-v="cat" data-k="part">قطع</a><a data-v="cat" data-k="spare">غيار</a><a data-v="cat" data-k="acc">إكسسوارات</a><a data-v="compare">قارن</a><a data-v="rank">إزاي بنرتب</a></nav><label class="switch" aria-label="الوضع الليلي"><input type="checkbox" id="tgc"><span class="slider"><span class="circle"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 32 32" class="sun"><circle cx="16" cy="16" r="8.3" fill="currentColor"/><path d="M16 1v4M16 27v4M1 16h4M27 16h4M5.4 5.4l2.8 2.8M23.8 23.8l2.8 2.8M5.4 26.6l2.8-2.8M23.8 8.2l2.8-2.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" class="moon"><path fill="currentColor" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span></span></label></div></header>
 <main id="m"><div class="panel">جاري التحميل...</div></main>
-<footer id="ft"></footer><footer style="padding-top:0;background:none;font-size:12px">بيانات متطلبات الألعاب: <a href="https://pcgamebenchmarks.com" target="_blank" rel="noopener">PCGameBenchmarks</a> (CC BY 4.0) · مواصفات الموبايلات: Wikidata (CC0)</footer>
+<div class="sec-wave" aria-hidden="true"></div><footer id="ft"></footer><footer style="padding-top:0;background:none;font-size:12px">بيانات متطلبات الألعاب: <a href="https://pcgamebenchmarks.com" target="_blank" rel="noopener">PCGameBenchmarks</a> (CC BY 4.0) · مواصفات الموبايلات: Wikidata (CC0)</footer>
 <script src="chat.js"></script><script src="catalog.js"></script>
 <script>
 let D=[],V="home",CMP=JSON.parse(localStorage.cmp||"[]"),FAV=JSON.parse(localStorage.fav||"[]"),UPD="";
