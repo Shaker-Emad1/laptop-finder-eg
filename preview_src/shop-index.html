@@ -1,17 +1,14 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>لاب توب مصر | شوف أرخص سعر في كل المحلات</title>
-<script>(function(){try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.dataset.t=t}catch(e){}})()</script>
-<meta name="theme-color" content="#145a56">
+<meta name="theme-color" content="#264653">
 <style>
 @font-face{font-family:"Readex";font-weight:400;font-display:swap;src:url(fonts/readex-pro-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE80-FEFC}
 @font-face{font-family:"Readex";font-weight:600;font-display:swap;src:url(fonts/readex-pro-arabic-600-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE80-FEFC}
 @font-face{font-family:"Readex";font-weight:400;font-display:swap;src:url(fonts/readex-pro-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
 @font-face{font-family:"Readex";font-weight:600;font-display:swap;src:url(fonts/readex-pro-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
 @font-face{font-family:"SG";font-weight:700;font-display:swap;src:url(fonts/sg-700.woff2) format("woff2");unicode-range:U+0000-00FF}
-@font-face{font-family:"SG","Alexandria";font-weight:600;font-display:swap;src:url(fonts/al-600.woff) format("woff")}
-@font-face{font-family:"SG","Alexandria";font-weight:800;font-display:swap;src:url(fonts/al-800.woff) format("woff")}
+@font-face{font-family:"Alexandria";font-weight:600;font-display:swap;src:url(fonts/al-600.woff) format("woff")}
+@font-face{font-family:"Alexandria";font-weight:800;font-display:swap;src:url(fonts/al-800.woff) format("woff")}
 :root{--bg:#f3f6f5;--card:#fff;--ink:#17262a;--mut:#62767a;--line:#e1e9e7;--brand:#264653;--ac:#2a9d8f;--mist:#e3f1ef;--deal:#e76f51;--dealbg:#fdece6;--sun:#e9c46a;--sand:#f4a261;--ok:#1f8a4c;--glass:rgba(255,255,255,.92);--sh:0 1px 2px rgba(20,60,55,.06),0 8px 24px -12px rgba(20,60,55,.18);--r:16px;color-scheme:light}
-:root[data-t=dark]{--bg:#0f1918;--card:#16221f;--ink:#e6efed;--mut:#93a7a3;--line:#26373, ;--brand:#5cc2b5;--ac:#2a9d8f;--sun:#e9c46a;--sand:#f4a261;--mist:#1a2d2a;--deal:#ff8a6b;--dealbg:#3a2420;--ok:#5fd08a;--glass:rgba(15,25,24,.92);--sh:0 1px 2px rgba(0,0,0,.3),0 8px 24px -12px rgba(0,0,0,.5);color-scheme:dark}
-:root[data-t=dark]{--line:#263735}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Readex","Segoe UI","Noto Sans Arabic",Tahoma,sans-serif;line-height:1.6;overflow-x:clip}
 a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
@@ -20,11 +17,9 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .wrap{max-width:1240px;margin:auto;padding:0 14px}
 /* header */
 header{position:sticky;top:0;z-index:30;background:var(--brand);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18)}
-:root[data-t=dark] header{background:#0c1514;border-bottom:1px solid var(--line)}
 .top{display:flex;align-items:center;gap:12px;padding:10px 0}
 .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;white-space:nowrap}.logo i{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#fff;color:var(--brand)}
 .search{flex:1;position:relative;min-width:0}.search input{width:100%;border:0;border-radius:12px;padding:12px 44px 12px 14px;font:inherit;font-size:15px;background:#fff;color:#17262a;outline:0}
-:root[data-t=dark] .search input{background:#16221f;color:var(--ink);border:1px solid var(--line)}
 .search .go{position:absolute;inset-inline-start:6px;top:5px;bottom:5px;width:40px;border:0;border-radius:9px;background:var(--deal);color:#fff;display:grid;place-items:center}
 .sug{position:absolute;inset-inline:0;top:calc(100% + 6px);background:var(--card);color:var(--ink);border-radius:14px;box-shadow:var(--sh);overflow:hidden;display:none;border:1px solid var(--line)}
 .sug a{display:flex;gap:10px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);font-size:14px}.sug a:last-child{border:0}.sug a:hover{background:var(--mist)}.sug img{width:38px;height:38px;object-fit:contain;background:#fff;border-radius:8px}.sug b{margin-inline-start:auto;color:var(--ac);white-space:nowrap}
@@ -36,7 +31,6 @@ header{position:sticky;top:0;z-index:30;background:var(--brand);color:#fff;box-s
 .switch .circle svg{position:absolute;width:100%;transition:.3s}.switch .moon{transform:scale(0)}
 .switch input:checked+.slider:before{opacity:1}.switch input:checked+.slider .circle{left:calc(100% - var(--cd) - var(--off))}.switch input:checked+.slider .sun{transform:scale(0) rotate(360deg)}.switch input:checked+.slider .moon{transform:scale(1) rotate(360deg)}
 .cats{background:var(--card);border-bottom:1px solid var(--line)}.cats .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 14px}.cats a{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:99px;white-space:nowrap;font-size:14px;color:var(--ink);border:1px solid var(--line);transition:.2s}.cats a:hover,.cats a.on{background:var(--brand);color:#fff;border-color:var(--brand)}
-:root[data-t=dark] .cats a:hover,:root[data-t=dark] .cats a.on{color:#0c1514}
 /* trust strip */
 .trust{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}.trust div{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13px}.trust svg{color:var(--ac);width:24px;height:24px}.trust b{display:block;font-size:13.5px}
 /* hero */
@@ -109,7 +103,7 @@ footer{margin-top:40px;background:var(--card);border-top:1px solid var(--line);p
 <a class="logo" href="#/"><i><svg class="i"><use href="#i-lap"/></svg></i><b><span>لاب توب مصر</span></b></a>
 <form class="search" id="sf" autocomplete="off"><input id="q" placeholder="دور على لابتوب أو موبايل... مثلا lenovo 16gb" aria-label="بحث"><button class="go" aria-label="بحث"><svg class="i"><use href="#i-se"/></svg></button><div class="sug" id="sug"></div></form>
 <button class="hbtn" id="hchat"><svg class="i"><use href="#i-bot"/></svg><span>المساعد</span></button>
-<label class="switch" aria-label="الوضع الليلي"><input type="checkbox" id="tgc"><span class="slider"><span class="circle"><svg class="sun" viewBox="0 0 32 32"><circle cx="16" cy="16" r="8" fill="currentColor"/><path d="M16 1v4M16 27v4M1 16h4M27 16h4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><svg class="moon" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span></span></label>
+
 </div><nav class="cats"><div class="wrap" id="cats"></div></nav></header>
 <main class="wrap" id="app"><div class="skel" style="margin-top:14px;height:260px"></div></main>
 <footer><div class="wv" style="margin:-24px 0 18px"></div><div class="wrap">الأسعار والمواصفات من صفحات المحلات العامة وبتتحدث يوميا. بنوصلك للمحل، مش بنبيع. الذكاء الاصطناعي بيفهم كلامك بس، والأسعار من المحلات فقط. صور الأقسام: Wikimedia Commons (CC0). <span id="upd"></span></div></footer>
@@ -181,8 +175,6 @@ const q=$("#q"),sug=$("#sug");
 q.oninput=()=>{const w=q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);if(!w.length||!P.length){sug.style.display="none";return}const r=asc(P.filter(x=>w.every(t=>(x.t+" "+x.b).toLowerCase().includes(t))),x=>x.p).slice(0,6);sug.innerHTML=r.map(x=>`<a href="#/p/${encodeURIComponent(x.id)}"><img src="${esc(x.im)}" alt="" referrerpolicy="no-referrer"><span>${esc(x.t.slice(0,60))}</span><b>${fmt(x.p)}</b></a>`).join("");sug.style.display=r.length?"block":"none"};
 q.onblur=()=>setTimeout(()=>sug.style.display="none",200);
 $("#sf").onsubmit=e=>{e.preventDefault();F.q=q.value;sug.style.display="none";location.hash="#/l/all?q="+encodeURIComponent(q.value)};
-/* theme */
-const tg=$("#tgc");tg.checked=document.documentElement.dataset.t==="dark";tg.onchange=()=>{const t=tg.checked?"dark":"light";document.documentElement.dataset.t=t;localStorage.setItem("theme",t)};
 /* chat (uses the live /api/chat) */
 let CP={},CS=null,BUSY=false;
 function openChat(){$("#chat").classList.add("open");if(!CS)cstart()}$("#fab").onclick=openChat;$("#hchat").onclick=openChat;$("#cx").onclick=()=>$("#chat").classList.remove("open");
