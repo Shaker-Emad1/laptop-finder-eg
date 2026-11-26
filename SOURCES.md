@@ -75,3 +75,12 @@ Live site switched to the shop-style design (light only) on approval. Rollback: 
 - lihwak74/egyptian-dialogue — CC-BY-4.0 (verified, HF API license tag). 3,457 Egyptian dialogue lines with English translations. Used for: phrase bank. Attribution: lihwak74/egyptian-dialogue on Hugging Face. https://huggingface.co/datasets/lihwak74/egyptian-dialogue
 - REJECTED (license not verified or restricted): MBZUAI-Paris/Egyptian-SFT-Mixture (no license in card), Romiology/egyptian-v3-data (no license), ArSyra/arsyra-chatbot (CC-BY-NC-SA, non-commercial restriction), kokojake/lmsys_egyptian_arabic_convs (no license), 4factors/arabic-egyptian-sample (CC-BY-NC).
 - Real site phrasings: from our own LOGS KV (anonymized, no names), used in eval/chat_eval.py.
+
+## Chat training corpus (2026-11-27)
+- chat/train_qa_30k.jsonl: 30,000 user-style rows, each tagged by source. Built by chat/build_corpus.py (deterministic, seeded).
+  - licensed: 11,587 rows (omar 9,108 + oasst2_egy 2,479, both Apache-2.0)
+  - synthetic: 18,390 rows generated from our own flow tables (templates x values, Franco-Arabic, typo injection); gold labels known by construction
+  - real: 23 rows hand-labeled from our own LOGS KV phrasings
+  - split: 26,978 train / 3,022 eval (eval split drives eval/corpus_eval.py)
+- site/retrieval_bank.json: 1,417 deduped [step, text, gold] triples from the corpus; the worker retrieves top-K similar real phrasings as few-shot examples in the option-mapping prompt.
+- eval/corpus_eval.py: held-out accuracy over the eval split. Live before: 81.0%; after retrieval few-shot + fixes: 85.1% (same 168-row sample).

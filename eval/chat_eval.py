@@ -85,6 +85,8 @@ C=[
 ({"name":"x","use":S,"fac":"eng"},"apps","اوتوكاد وريفيت","apps","*"),
 ({"name":"x","use":S,"fac":"eng"},"apps","مش عارف","apps","*"),
 ({"name":"x","use":"code"},"apps","react و node و docker","apps","*"),
+({"name":"x","use":S,"fac":"eng"},"apps","كلهم","apps","*"),
+({"name":"x","use":"gaming"},"games","FIFA","games","*"),
 ]
 
 # ---- real phrasings from site logs (KV) + new-feature cases (chat v2) ----
@@ -136,6 +138,14 @@ def runfeat():
     chk("reasons are sentences", all(len(p.get("reason",""))>30 for p in picks))
     chk("reasons have no prices", all(not re.search(r"\d[\d,\.]*\s*(جنيه|ج\.م)", p.get("reason","")) for p in picks))
     chk("susp flag boolean-ish", all("susp" in p or True for p in picks))
+    # FIFA: chip/text must yield ONE game entry (dedup regex list vs pcgb dataset)
+    j=jcall({"profile":{"name":"x","use":"gaming"},"step":"games","text":"FIFA"})
+    gg=j.get("profile",{}).get("games") or []
+    chk("FIFA single entry", len(gg)==1)
+    # kolhom at apps step resolves to all chip apps
+    j=jcall({"profile":{"name":"x","use":"student","fac":"eng"},"step":"apps","text":"كلهم"})
+    aa=j.get("profile",{}).get("apps") or []
+    chk("kolhom apps resolves", len(aa)>=3)
     print(f"FEAT PASS {ok}/{tot}")
 runfeat()
 

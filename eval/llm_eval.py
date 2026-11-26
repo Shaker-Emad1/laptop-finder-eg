@@ -1,7 +1,8 @@
 """LLM-dependent eval: unknown game / software names the rules don't cover. Gold tiers are my own estimates from vendors' recommended specs (labeled, not official).
 games: tier 1=integrated ok .. 5=high-end RTX; apps: level 1-3. Pass = within +-1 of gold."""
 import json,sys,os,urllib.request,time
-U="https://laptop-finder-eg.pages.dev/api/chat"
+import os
+U=os.environ.get("BASE","https://laptop-finder-eg.pages.dev")+"/api/chat"
 M=sys.argv[1] if len(sys.argv)>1 else None
 def call(b):
     if M:b=dict(b,model=M)
