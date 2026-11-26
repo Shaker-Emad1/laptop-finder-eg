@@ -212,7 +212,7 @@ async function sideChat(env,p,text,key,url){
   for(const [i,[re,msg]] of SMX.entries()){if(re.test(n)&&(i<2||n.length<60)){return{reply:msg+((re===SMX[0][0]||re===SMX[1][0])?"":"\nخلينا نكمل: ")}}}
   if(SRCH.test(n)||/(تحت|لحد|حدود|اقل من)\s*\d/.test(n)&&/(لابتوب|لاب توب)/.test(n)){const d=await getData(env,url);return sideSearch(p,text,d)}
   return null}
-export default{
+const INNER={
   async fetch(req,env){
     const url=new URL(req.url);globalThis.__url=req.url;
     if(url.pathname==="/api/save"||url.pathname==="/api/fb"){
@@ -263,3 +263,8 @@ export default{
     return Response.json({profile:p,reply:`${a}\n${nm}خلصنا الأسئلة!  على أساس كل إجاباتك دي أفضل 5 اختيارات${relaxed?" (خففت شرط الماركة أو الشاشة عشان ألاقي نتايج)":""}. الأسعار والمواصفات من المحلات مباشرة، والذكاء الاصطناعي بيفهم كلامك بس، مش بيكتب أسعار.`,picks,next:{key:"done",q:"",chips:[O("restart"," ابدأ من جديد"),O(String(Math.round(p.budget*1.25/1000)*1000)," وريني بميزانية أعلى 25%")],done:TOTAL,total:totalOf(p)}});
   }
 };
+
+const CORS_OK=o=>/^https:\/\/([a-z0-9-]+\.)?laptop-finder-eg\.pages\.dev$/.test(o||"");
+export default{async fetch(req,env){const o=req.headers.get("origin");const api=new URL(req.url).pathname.startsWith("/api/");
+ if(api&&req.method==="OPTIONS"&&CORS_OK(o))return new Response(null,{status:204,headers:{"access-control-allow-origin":o,"access-control-allow-methods":"POST,OPTIONS","access-control-allow-headers":"content-type","access-control-max-age":"86400",vary:"Origin"}});
+ const r=await INNER.fetch(req,env);if(api&&CORS_OK(o)){const h=new Headers(r.headers);h.set("access-control-allow-origin",o);h.set("vary","Origin");return new Response(r.body,{status:r.status,headers:h})}return r}};
