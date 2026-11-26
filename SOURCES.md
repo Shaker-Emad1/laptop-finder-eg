@@ -48,3 +48,4 @@ All from Wikimedia Commons, resized to WebP 720px. License checked on each file 
 - fffuel.co: free for personal/commercial use without attribution unless noted, per third-party summaries (its own license page was not reachable by our fetcher). We drew our own wave SVG instead, nothing copied.
 - Uiverse (github.com/uiverse-io/galaxy): MIT. Not copied; the button shine effect is our own CSS.
 - Coolors / Fontpair: generators/pairing guides, no assets used. Fonts stay Readex Pro (OFL), self-hosted.
+- Applied from the shared list: Uiverse "Toggle-switches/Galahhad_tame-moth-5" (MIT, Uiverse.io by Galahhad), recolored, as the dark/light switch (repo LICENSE checked: MIT). Alexandria font (OFL 1.1, Google Fonts, github.com/Gue3bara/Alexandria) self-hosted as woff subset (Arabic+Latin) for headings, picked from the Fontpair/Google Fonts idea of heading+body pairs (Readex Pro stays for body). Hero wave: our own SVG.
