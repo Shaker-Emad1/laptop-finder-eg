@@ -36,6 +36,10 @@ jobs:
           python phone_specs_fetch.py || true
           python phone_specs_parse.py || true
           python build_catalog.py
+      - name: Check product images (failure-tolerant)
+        continue-on-error: true
+        run: |
+          for i in 1 2 3; do BUDGET=120 timeout 200 python check_images.py || true; done
       - name: Commit
         run: |
           git config user.name "price-bot"
