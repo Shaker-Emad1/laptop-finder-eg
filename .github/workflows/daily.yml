@@ -33,6 +33,8 @@ jobs:
           python build_site.py
           python build_catalog.py
           python make_prices.py
+          python snapshot_cat.py || true
+          python make_history.py || true
           python phone_specs_fetch.py || true
           python phone_specs_parse.py || true
           python build_catalog.py
