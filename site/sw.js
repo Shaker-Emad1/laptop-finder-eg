@@ -1,4 +1,4 @@
-const C="lf-v42";
+const C="lf-v43";
 self.addEventListener("install",e=>{self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==C)await caches.delete(k);await self.clients.claim();const cs=await self.clients.matchAll({type:"window"});cs.forEach(c=>{try{c.navigate(c.url)}catch(e){}})})())});
 // network-first for everything same-origin (fresh design/data), cache only as offline fallback
