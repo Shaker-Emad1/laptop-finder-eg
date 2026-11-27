@@ -82,3 +82,12 @@ Unreachable stores are retried automatically each day and join the data when the
 
 ## 2B Egypt (2b.com.eg) - checked 2026-11-27
 robots.txt and sitemap.xml return a Cloudflare "Attention Required" challenge (HTTP 403) to a plain, identified client. No public feed. We do not bypass it. Only a "search in 2B" link (no data pulled) is shown on product pages.
+
+## Zero-product stores re-checked for phone sources (2026-11-27)
+53 reachable stores probed (robots.txt, sitemap, schema.org JSON-LD on product pages), identified bot UA, 1 request/second/store, robots respected, no bypass.
+- Allowed and usable (public sitemap + JSON-LD with prices): desktop-electronics.com, plutoeg.com, laptecheg.com, iklinikstores.com, buy.com.eg, zonetecheg.com and a few more. Now collected daily by collect_jsonld_phones.py (capped per store).
+- robots.txt disallows crawling: expresslaptop.com, rashadtech.com (skipped).
+- No robots.txt / no sitemap / error: applebuyegypt.com, etcegy.com, laptop-pro.com, mobileshop.com.eg, ram-egypt.com, sysgot.com, raneen.com (skipped).
+- Aggregators, not stores (skipped): kolasaar.com, nileshopper.com, eg.labeb.com, eg.opensooq.com, shop.halan.com.
+- Most of the others expose product sitemaps but their product URLs do not look like phones or carry no usable price in JSON-LD, so they give 0 phones.
+Real yield today: +1 new priced phone offer (the rest were laptops/accessories filtered out, or phones without storage in the title, which we do not group). Honest ceiling: phone count barely moves from these stores.

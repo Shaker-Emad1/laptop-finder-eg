@@ -3,6 +3,10 @@ Prices come only from store pages. Grouping across stores is approximate (title-
 import csv,gzip,re,json,glob,hashlib,collections,sys
 src=sorted(glob.glob('data/parts/parts_*.csv.gz'))[-1]
 rows=list(csv.DictReader(gzip.open(src,'rt',encoding='utf-8')))
+_ex=sorted(glob.glob('data/parts/extra_*.csv.gz'))
+if _ex:
+    _seen={(r['store'],r['url']) for r in rows}
+    rows+=[r for r in csv.DictReader(gzip.open(_ex[-1],'rt',encoding='utf-8')) if (r['store'],r['url']) not in _seen]
 ACC=re.compile(r'case|cover|protector|glass|charger|cable|adapter|holder|stand|strap|band|skin|lens|film|power ?bank|earbud|headphone|airpods|watch|pencil|keyboard|mount|grip|wallet|sleeve|magsafe|magclick|dock|hub|pouch|bag|ring|tripod|speaker|mouse|stylus|uniq|nillkin|defender|spigen|laut|ringke|otterbox|حافظة|جراب|كفر|شاحن',re.I)
 PHX=re.compile(r'\bfor\b|compatible|kick|dbramante|elevation|bundle accessories|replacement|housing|motherboard|refurb',re.I)
 PHB=[('apple',r'iphone|apple'),('samsung',r'samsung|galaxy'),('xiaomi',r'xiaomi|redmi|poco|mi \d'),('oppo',r'oppo'),('realme',r'realme'),('honor',r'honor'),('vivo',r'vivo'),('infinix',r'infinix'),('tecno',r'tecno'),('huawei',r'huawei'),('nokia',r'nokia'),('motorola',r'motorola|moto '),('oneplus',r'oneplus'),('google',r'pixel'),('itel',r'itel'),('nothing',r'nothing phone')]
