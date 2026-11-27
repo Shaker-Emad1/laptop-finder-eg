@@ -224,7 +224,33 @@ function phoneReason(x,p,i){const b=[],f0=n=>Math.round(n).toLocaleString("en-US
  const left=p.mbudget-x.p;if(left>=500)b.push("أقل من ميزانيتك بحوالي "+f0(left/1000)+" ألف");
  if(p.mprio==="camera")b.push(x.mp?"كاميرا "+x.mp+" ميجابكسل (من صفحة المحل)":"كاميرا الفئة السعرية دي عادة كويسة");
  return b.join("، ")+"."}
+async function quizStep(env,url,val,p){
+ const nx=(chips,done)=>({key:"quiz",q:"",chips,done,total:3});
+ if(val==="start"||val==="quiz:start")return Response.json({profile:p,reply:"تمام، 3 أسئلة سريعين ونرشحلك الأنسب على ميزانيتك. أول حاجة: لابتوب ولا موبايل؟",next:nx([O("quiz:dev:laptop"," لابتوب"),O("quiz:dev:phone"," موبايل")],0)});
+ if(val.startsWith("quiz:dev:")){p.qdev=val.slice(9);
+  const buds=p.qdev==="phone"?[[8000,"حوالي 8 آلاف"],[12000,"حوالي 12 ألف"],[16000,"حوالي 16 ألف"],[25000,"حوالي 25 ألف"],[40000,"فوق 40 ألف"]]:[[15000,"حوالي 15 ألف"],[25000,"حوالي 25 ألف"],[40000,"حوالي 40 ألف"],[60000,"فوق 60 ألف"]];
+  return Response.json({profile:p,reply:"جميل. ميزانيتك كام تقريبًا؟",next:nx(buds.map(([v,l])=>O("quiz:bud:"+v," "+l)),1)})}
+ if(val.startsWith("quiz:bud:")){p.qbudget=parseInt(val.slice(9),10)||0;
+  const uses=p.qdev==="phone"?[["camera"," كاميرا"],["gaming"," ألعاب"],["battery"," بطارية"],["bal"," استخدام عادي"]]:[["student"," مذاكرة وكلية"],["dev"," برمجة"],["gaming"," تصميم وألعاب"],["office"," شغل أوفيس عادي"]];
+  return Response.json({profile:p,reply:"آخر سؤال: أهم استخدام ليك إيه؟",next:nx(uses.map(([v,l])=>O("quiz:use:"+v,l)),2)})}
+ if(val.startsWith("quiz:use:")){const use=val.slice(9);const bud=p.qbudget||0;
+  if(p.qdev==="phone"){
+   const PH2=await getPhones(env);const pr={mbudget:bud||1e7,mbrand:"any",mstorage:"any",mnet:"any",mprio:["camera","gaming","battery","bal"].includes(use)?use:"bal"};
+   const L=rankPhones(PH2,pr).slice(0,5);if(!L.length)return null;
+   const approx=use==="battery"?"\nملحوظة صريحة: مفيش بيانات بطارية من المحلات، فترتيب البطارية تقريبي بالفئة السعرية.":"";
+   const picks=L.map((x,i)=>({id:x.id,reason:phoneReason(x,pr,i),ai:false}));
+   picks.forEach(q=>{q.why=q.reason.split("،").slice(0,2).join("،")});
+   return Response.json({profile:p,reply:`خلصنا! دي أنسب 5 موبايلات ليك بأسعار المحلات الحقيقية النهاردة، والسعر على كل كارت من أرخص محل عندنا.${approx}`,picks,next:{key:"done",q:"",chips:[O("restart"," شات جديد")],done:3,total:3}})}
+  const d=await getData(env,url);
+  const apps=use==="dev"?[{name:"برمجة",level:2,ram:16,gpu:0}]:use==="gaming"?[{name:"تصميم",level:3,ram:16,gpu:2}]:[{name:"عادي",level:1,ram:8,gpu:0}];
+  const pr={use:use==="student"?"student":"work",fac:"comm",apps,level:apps[0].level,ramMin:apps[0].ram,gpuNeed:apps[0].gpu,screen:"any",carry:"some",battery:"some",brand:"any",cond:"any",budget:bud||1e7};
+  const top=rank(d.items,pr,5);if(!top.length)return null;
+  const picks=top.map((o,i)=>{const x=o.x;return{id:x.id,reason:(i===0?"الأنسب ليك: ":"")+[`رام ${x.r} جيجا ومعالج ${x.cpu}`,x.sc?`شاشة ${x.sc} بوصة`:"",bud&&(bud-x.p)>=1000?`أقل من ميزانيتك بحوالي ${Math.round((bud-x.p)/1000)} ألف`:""].filter(Boolean).join("، ")+".",ai:false}});
+  picks.forEach(q=>{q.why=q.reason.split(/[.!؟]/)[0].slice(0,150)});
+  return Response.json({profile:p,reply:"خلصنا! دي أنسب 5 لابتوبات ليك بأسعار المحلات الحقيقية النهاردة، والسعر على كل كارت من أرخص محل عندنا.",picks,next:{key:"done",q:"",chips:[O("restart"," شات جديد")],done:3,total:3}})}
+ return null}
 async function quickAnswer(env,url,kind,p){
+ if(kind==="quiz")return quizStep(env,url,"start",p);
  const f0=n=>Math.round(n).toLocaleString("en-US");
  const nx=()=>({key:"device",q:"تحب أظبطلك اختيار على مقاسك بكام سؤال سريعين؟",chips:CH("device",p),done:0,total:totalOf(p)});
  const fin=(picks,reply)=>{picks.forEach(q=>{if(!q.why)q.why=String(q.reason).split(/[.!؟]/)[0].slice(0,150)});return Response.json({profile:p,reply,picks,next:nx()})};
@@ -327,6 +353,7 @@ const INNER={
       else if(v!=="bw:keep"){const nb=parseBudget(String(b.text||v));if(nb)p.budget=nb}
       b={profile:p,step:"budget",text:String(Math.round(p.budget||0)),value:String(Math.round(p.budget||0))}}
     const mk=(k)=>({key:k,q:STEPS[k].q(p),chips:CH(k,p),done:progress(p),total:totalOf(p)});
+    if(b.step==="quiz"&&b.value){const qr=await quizStep(env,url,String(b.value),p);if(qr)return qr}
     if(b.step==="quick"){const qk=String(b.quick||((b.value||"").startsWith("qk:")?b.value.slice(3):""));const qr=qk?await quickAnswer(env,url,qk,p):null;if(qr)return qr}
     if(b.step==="done"){
       const text=String(b.text||"").slice(0,300),n2=norm(text),f0=n=>Math.round(n).toLocaleString("en-US");
@@ -350,7 +377,7 @@ const INNER={
     }
     const key=b.step&&STEPS[b.step]?b.step:nextStep(p);
     if(b.action==="goto"&&STEPS[b.target]){const t=b.target;delete p[t];if(t==="use"){["fac","year","apps","games","level","ramMin","gpuNeed"].forEach(k=>delete p[k])}if(t==="apps"||t==="games"){["level","ramMin","gpuNeed"].forEach(k=>delete p[k])}if(t==="budget")delete p._bw;const SL={device:"نوع الجهاز",mbrand:"الماركة",mstorage:"التخزين",mnet:"الشبكة",mprio:"الأولوية",mbudget:"الميزانية",use:"الاستخدام",fac:"الكلية",year:"السنة الدراسية",games:"الألعاب",apps:"البرامج",screen:"حجم الشاشة",carry:"الشيل",battery:"البطارية",brand:"الماركة",cond:"الحالة",budget:"الميزانية"};return Response.json({profile:p,reply:"ماشي، نرجع لسؤال "+(SL[t]||t)+".",next:mk(t)})}
-    if(b.start||!key&&!b.step)return Response.json({profile:{},reply:"أهلًا بيك ونورت!  أنا مساعدك هنا، شغلتي أظبطلك أنسب لابتوب على مزاجك وميزانيتك، بأسعار المحلات الحقيقية النهاردة. هسألك كام سؤال سريع على راحتنا، ولو عايز تدور على حاجة معينة على طول اكتبها براحتك.",next:mk("device")});
+    if(b.start||!key&&!b.step)return Response.json({profile:{},reply:"أهلًا بيك ونورت!  أنا مساعدك هنا، شغلتي أظبطلك أنسب لابتوب أو موبايل على مزاجك وميزانيتك، بأسعار المحلات الحقيقية النهاردة. هسألك كام سؤال سريع على راحتنا، ولو عايز تدور على حاجة معينة على طول اكتبها براحتك.",next:mk("device")});
     const text=String(b.text||"").slice(0,300);
     {const sd=b.value?null:await sideChat(env,p,text,key,url);if(sd){const nx=mk(key);return Response.json({profile:p,reply:sd.reply,picks:sd.picks||[],side:true,next:nx})}}
     const okk=await absorb(env,key,p,text,b.value);

@@ -147,6 +147,14 @@ def runfeat():
     for qk in ["ph10","ph1216","phstrong","lapstudy"]:
         j=jcall({"profile":{},"step":"quick","text":"سؤال سريع","value":"qk:"+qk})
         chk("quick "+qk+" picks", len(j.get("picks") or [])>=3)
+    p={}
+    for val in ["quiz:start","quiz:dev:phone","quiz:bud:16000","quiz:use:camera"]:
+        j=jcall({"profile":p,"step":"quiz","text":"اختبار","value":val}); p=j.get("profile") or p
+    chk("quiz phone picks", len(j.get("picks") or [])>=3)
+    p={}
+    for val in ["quiz:start","quiz:dev:laptop","quiz:bud:25000","quiz:use:student"]:
+        j=jcall({"profile":p,"step":"quiz","text":"اختبار","value":val}); p=j.get("profile") or p
+    chk("quiz laptop picks", len(j.get("picks") or [])>=3)
     # FIFA: chip/text must yield ONE game entry (dedup regex list vs pcgb dataset)
     j=jcall({"profile":{"name":"x","use":"gaming"},"step":"games","text":"FIFA"})
     gg=j.get("profile",{}).get("games") or []

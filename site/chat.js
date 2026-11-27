@@ -1,4 +1,4 @@
-/* مساعد اللابتوب - chat widget v2. Prices/specs always rendered from data.json, never from the AI. */
+/* مساعد اللابتوب والموبايل - chat widget v2. Prices/specs always rendered from data.json, never from the AI. */
 (()=>{
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),fmt=n=>Math.round(n).toLocaleString("en-US");
 let CS=null,BUSY=false,RAW=null;
@@ -99,7 +99,7 @@ const CSS=`
 `;
 function shell(){const w=$("#chat");if(!w)return false;
  if(!$("#chatcss")){const st=document.createElement("style");st.id="chatcss";st.textContent=CSS;document.head.appendChild(st)}
- w.innerHTML=`<header><div class="av"><svg class="i" aria-hidden="true"><use href="#i-bot"/></svg></div><div class="ct"><b>مساعد اللابتوب</b><small>بسألك شوية أسئلة وبرشحلك الأنسب بأسعار النهاردة</small></div><button class="hb" id="cback" title="رجوع خطوة" style="display:none">↩</button><button class="hb" id="crs" title="ابدأ من جديد">↻</button><button class="hb" id="cx" aria-label="إغلاق">✕</button></header><div class="pbar"><i id="pb"></i></div><div class="pt" id="pt"></div><div class="eds" id="eds"></div><div id="log" class="log"></div><div class="cmps" id="cmps"></div><div class="qc" id="qc"></div><form class="cin" id="cf"><input id="ci" placeholder="اكتب ردك هنا..." autocomplete="off"><button class="btn">ابعت</button></form><div class="sub">الأسعار والمواصفات من المحلات بس، والذكاء الاصطناعي بيفهم كلامك مش بيكتب أسعار. بنحفظ إجاباتك بدون اسمك (90 يوم) عشان نحسّن الشات.</div>`;
+ w.innerHTML=`<header><div class="av"><svg class="i" aria-hidden="true"><use href="#i-bot"/></svg></div><div class="ct"><b>مساعد اللابتوب والموبايل</b><small>بسألك شوية أسئلة وبرشحلك الأنسب بأسعار النهاردة</small></div><button class="hb" id="cback" title="رجوع خطوة" style="display:none">↩</button><button class="hb" id="crs" title="ابدأ من جديد">↻</button><button class="hb" id="cx" aria-label="إغلاق">✕</button></header><div class="pbar"><i id="pb"></i></div><div class="pt" id="pt"></div><div class="eds" id="eds"></div><div id="log" class="log"></div><div class="cmps" id="cmps"></div><div class="qc" id="qc"></div><form class="cin" id="cf"><input id="ci" placeholder="اكتب ردك هنا..." autocomplete="off"><button class="btn">ابعت</button></form><div class="sub">الأسعار والمواصفات من المحلات بس، والذكاء الاصطناعي بيفهم كلامك مش بيكتب أسعار. بنحفظ إجاباتك بدون اسمك (90 يوم) عشان نحسّن الشات.</div>`;
  $("#cx").onclick=()=>w.classList.remove("open");
  $("#crs").onclick=()=>cRestart(true);
  $("#cback").onclick=()=>goBack();
@@ -153,7 +153,7 @@ async function handle(j){const before=CS.step;CS.profile=j.profile||CS.profile;
  setChips(j.next);renderEds();
  const bb=$("#cback");if(bb)bb.style.display=(CS.hist.length?"grid":"none");
  SAVE()}
-const QUICK=[["ph10","أحسن موبايل تحت 10,000"],["ph1216","موبايلات من 12 لـ 16 ألف"],["phstrong","أقوى موبايل عندنا"],["lapstudy","أحسن لابتوب للمذاكرة"]];
+const QUICK=[["quiz"," ترشيح سريع في 3 أسئلة"],["ph10","أحسن موبايل تحت 10,000"],["ph1216","موبايلات من 12 لـ 16 ألف"],["phstrong","أقوى موبايل عندنا"],["lapstudy","أحسن لابتوب للمذاكرة"]];
 async function ans(t,v){if(BUSY||!t&&!v)return;BUSY=true;$("#qc").innerHTML="";
  if(v==="restart"){BUSY=false;return cRestart(true)}
  CS.log.push({r:"u",t});await addMsg("u",t);
