@@ -93,6 +93,26 @@ _ps=_j.load(open('data/phones/page_specs.json')) if os.path.exists('data/phones/
 for g in out['phone']:
     for k,v in _ps.get(g['id'],{}).items():
         g['a'].setdefault(k,v)
+
+# spec sanity: drop store-derived chips that contradict the phone (a wrong spec is worse than none)
+APPLE_CHIP={'11':'A13','12':'A14','13':'A15','14':'A15','15':'A16','16':'A18'}
+APPLE_PRO={'14':'A16','15':'A17','16':'A18'}
+def _chipfix(g):
+    a=g['a'];c=a.get('chip')
+    if not c:return
+    t=g['t'].lower();cl=c.lower();br=(g.get('b') or '').lower()
+    isap='iphone' in t
+    if re.search(r'\ba\d{2}\b|bionic',cl) and not isap:del a['chip'];return
+    if isap:
+        m=re.search(r'iphone\s*(1[1-6])\b',t)
+        if m:
+            n=m.group(1);pro=bool(re.search(r'\b(pro|max)\b',t[m.end():m.end()+12]))
+            exp=(APPLE_PRO.get(n) if pro and n in APPLE_PRO else APPLE_CHIP.get(n))
+            if n in('11','12','13'):exp=APPLE_CHIP[n]
+            if exp and exp.lower() not in cl.replace(' ',''):del a['chip'];return
+    if 'exynos' in cl and 'samsung' not in br and 'samsung' not in t:del a['chip'];return
+    if 'kirin' in cl and not re.search(r'huawei|honor',br+t):del a['chip']
+for g in out['phone']:_chipfix(g)
 upd=re.search(r'parts_(.*)\.csv',src).group(1)
 for k,v in out.items():
     if k in('acc','spare'):v=[g for g in v][:6000]
