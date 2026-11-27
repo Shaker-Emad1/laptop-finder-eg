@@ -21,7 +21,7 @@
    "https://www.abcshop-eg.com/sitemap.xml"
   ],
   "method": "jsonld",
-  "n": 1
+  "n": 3
  },
  {
   "domain": "advancedcompu.com",
@@ -43,7 +43,7 @@
    "https://ahw.store/sitemap.xml"
   ],
   "method": "shopify_feed+jsonld",
-  "n": 43
+  "n": 42
  },
  {
   "domain": "albetarstore.com",
@@ -68,13 +68,8 @@
  {
   "domain": "alfrensia.com",
   "base": "https://alfrensia.com",
-  "home": 200,
-  "plat": "woocommerce",
-  "sm": [
-   "https://alfrensia.com/sitemap_index.xml"
-  ],
-  "method": "woo_feed",
-  "n": 246
+  "home": 403,
+  "plat": "blocked"
  },
  {
   "domain": "alsaadeg.com",
@@ -842,7 +837,7 @@
   "domain": "nileshopper.com",
   "base": "https://nileshopper.com",
   "home": 200,
-  "plat": "shopify",
+  "plat": "woocommerce",
   "sm": [
    "https://nileshopper.com/sitemap.xml",
    "https://nileshopper.com/products/sitemap/1.xml",
@@ -850,7 +845,7 @@
    "https://nileshopper.com/products/sitemap/3.xml",
    "https://nileshopper.com/products/sitemap/4.xml"
   ],
-  "method": "shopify_feed+jsonld",
+  "method": "woo_feed+jsonld",
   "n": 0
  },
  {
@@ -910,7 +905,7 @@
    "https://priceteq.com/pt-sitemap.xml"
   ],
   "method": "jsonld",
-  "n": 9
+  "n": 0
  },
  {
   "domain": "prieq.com",
@@ -1252,8 +1247,8 @@
   "sm": [
    "https://uptodate.store/wp-sitemap.xml"
   ],
-  "method": "woo_feed+jsonld",
-  "n": 0
+  "method": "woo_feed",
+  "n": 30
  },
  {
   "domain": "vista-store.com",
