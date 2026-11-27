@@ -27,7 +27,7 @@ export async function handleAlerts(req,env,url){
   if(req.method!=="POST")return J({ok:false},405);
   let b;try{b=await req.json()}catch(e){return J({ok:false},400)}
   let code=b.code;const d=cleanData(b.data);
-  if(code){if(!CODE.test(code))return J({ok:false},400);const old=await env.LOGS.get("s:"+code,"json");if(!old)return J({ok:false,error:"unknown"},404);await env.LOGS.put("s:"+code,JSON.stringify({...old,...d,t:Date.now()}),{expirationTtl:31536000});return J({ok:true,code})}
+  if(code){if(!CODE.test(code))return J({ok:false},400);const old=await env.LOGS.get("s:"+code,"json");if(!old)return J({ok:false,error:"unknown"},404);{const nw={...old,...d};const strip=o=>JSON.stringify({fv:o.fv,fp:o.fp,al:o.al});if(strip(nw)===strip(old))return J({ok:true,code,same:true});await env.LOGS.put("s:"+code,JSON.stringify({...nw,t:Date.now()}),{expirationTtl:31536000})}return J({ok:true,code})}
   code=newCode();await env.LOGS.put("s:"+code,JSON.stringify({...d,subs:[],n:{},t:Date.now()}),{expirationTtl:31536000});return J({ok:true,code,created:true})}
  if(path==="/api/push/key")return J({key:env.VAPID_PUBLIC||""});
  if(path==="/api/push/sub"&&req.method==="POST"){

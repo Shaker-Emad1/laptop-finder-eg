@@ -181,7 +181,7 @@ function ct(t){t=String(t||"").replace(/\s+/g," ").trim();if((t.match(/-/g)||[])
 let FV=[];try{FV=JSON.parse(localStorage.fv||"[]")}catch(e){}
 const isF=id=>FV.includes(id);
 let FP={},AL={};try{FP=JSON.parse(localStorage.fp||"{}");AL=JSON.parse(localStorage.al||"{}")}catch(e){}
-const sv=()=>{try{localStorage.fv=JSON.stringify(FV);localStorage.fp=JSON.stringify(FP);localStorage.al=JSON.stringify(AL)}catch(_){}clearTimeout(_st);_st=setTimeout(()=>sync(),1200)};
+const sv=()=>{try{localStorage.fv=JSON.stringify(FV);localStorage.fp=JSON.stringify(FP);localStorage.al=JSON.stringify(AL)}catch(_){}clearTimeout(_st);_st=setTimeout(()=>sync(),6000)};
 function alerts(){const out=[];FV.forEach(id=>{const x=P.find(y=>y.id===id);if(x&&FP[id]&&x.p<FP[id])out.push({x,why:"نزل من "+fmt(FP[id])+" لـ "+fmt(x.p)})});Object.entries(AL).forEach(([id,t])=>{const x=P.find(y=>y.id===id);if(x&&x.p<=t&&!out.some(o=>o.x.id===id))out.push({x,why:"وصل لسعرك ("+fmt(t)+")، دلوقتي "+fmt(x.p)})});return out}
 function alertBar(){const a=alerts();return a.length?`<div class="abar"><b>${ic("bell")} تنبيهات الأسعار (${a.length})</b>${a.map(o=>`<a href="#/p/${encodeURIComponent(o.x.id)}">${esc(ct(o.x.t))} <em>${o.why}</em></a>`).join("")}</div>`:""}
 function setAl(id){const v=+($("#alv")&&$("#alv").value);if(!v)return;AL[id]=v;sv();detail(id)}function delAl(id){delete AL[id];sv();detail(id)}
@@ -287,9 +287,9 @@ function rl(keep){const open=$("#filt")&&$("#filt").classList.contains("open");c
 /* ===== anonymous sync code + web push ===== */
 let SC=localStorage.sc||"",_st;
 const SD=()=>({fv:FV,fp:FP,al:AL});
-async function sync(){if(!SC)return;try{await fetch("/api/sync",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code:SC,data:SD()})})}catch(e){}}
+async function sync(){if(!SC)return;const body=JSON.stringify({code:SC,data:SD()});if(sessionStorage.lastSync===body)return;try{await fetch("/api/sync",{method:"POST",headers:{"content-type":"application/json"},body});sessionStorage.lastSync=body}catch(e){}}
 function mergeIn(r){FV=[...new Set([...FV,...(r.fv||[])])];FP=Object.assign({},r.fp||{},FP);AL=Object.assign({},r.al||{},AL)}
-async function pullSync(){if(!SC)return;try{const r=await(await fetch("/api/sync?code="+SC)).json();if(r.ok){mergeIn(r);sv0()}}catch(e){}}
+async function pullSync(){if(!SC)return;if(Date.now()-(+sessionStorage.lastPull||0)<6e5)return;sessionStorage.lastPull=Date.now();try{const r=await(await fetch("/api/sync?code="+SC)).json();if(r.ok){mergeIn(r);sv0()}}catch(e){}}
 function sv0(){try{localStorage.fv=JSON.stringify(FV);localStorage.fp=JSON.stringify(FP);localStorage.al=JSON.stringify(AL)}catch(_){}}
 async function mkCode(){const r=await(await fetch("/api/sync",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({data:SD()})})).json();if(r.ok){SC=r.code;localStorage.sc=SC;favs()}}
 async function useCode(){const c=($("#scin").value||"").trim().toLowerCase();if(!/^[a-z0-9]{12}$/.test(c)){$("#scmsg").textContent="الكود لازم يكون 12 حرف ورقم";return}
