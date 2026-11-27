@@ -79,3 +79,6 @@ Policy: no anti-bot bypass, no CAPTCHA solving, no residential proxies. Jumia an
 3. Owner manually exports a price list the store shares.
 4. Leave excluded and say so on the site. This is the current state.
 Unreachable stores are retried automatically each day and join the data when they respond.
+
+## 2B Egypt (2b.com.eg) - checked 2026-11-27
+robots.txt and sitemap.xml return a Cloudflare "Attention Required" challenge (HTTP 403) to a plain, identified client. No public feed. We do not bypass it. Only a "search in 2B" link (no data pulled) is shown on product pages.
