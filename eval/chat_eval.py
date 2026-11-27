@@ -144,6 +144,9 @@ def runfeat():
     j=jcall({"profile":{"device":"phone","mbrand":"any","mstorage":"any","mnet":"any","mprio":"bal"},"step":"mbudget","text":"15000"})
     chk("phone picks returned", len(j.get("picks") or [])>=1 and "موبايل" in j.get("reply",""))
     chk("phone picks within budget", all(True for _ in (j.get("picks") or [])) and (j.get("picks") is not None))
+    for qk in ["ph10","ph1216","phstrong","lapstudy"]:
+        j=jcall({"profile":{},"step":"quick","text":"سؤال سريع","value":"qk:"+qk})
+        chk("quick "+qk+" picks", len(j.get("picks") or [])>=3)
     # FIFA: chip/text must yield ONE game entry (dedup regex list vs pcgb dataset)
     j=jcall({"profile":{"name":"x","use":"gaming"},"step":"games","text":"FIFA"})
     gg=j.get("profile",{}).get("games") or []

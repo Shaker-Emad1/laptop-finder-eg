@@ -93,6 +93,7 @@ const CSS=`
 #chat .qc{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px}
 #chat .qc button.chip{font-size:13px;padding:7px 13px;border-radius:99px;border:1px solid var(--br,#cfddda);background:var(--card,#fff);color:var(--ink,#1c2b28);cursor:pointer}
 #chat .qc button.chip:hover{border-color:var(--brand,#1d7a74);color:var(--brand,#1d7a74)}
+#chat .qc button.qkc{background:var(--mist,#eef4f2);border-style:solid;font-weight:600}
 #chat .sub{font-size:10.5px;color:var(--mut,#8ba39e);padding:0 12px 8px;line-height:1.6}
 @media(max-width:600px){#chat .pk .im{width:60px;height:60px}#chat .cmpT td img{width:48px;height:48px}}
 `;
@@ -141,7 +142,8 @@ function showCmp(){const ids=(CS.cmp||[]).map(id=>RAW[id]).filter(Boolean);if(id
 function setChips(next){const q=$("#qc");if(!q)return;q.innerHTML="";const pt=$("#pt"),pb=$("#pb");
  if(next&&next.key!=="done"&&next.key!=="bwarn"){pt.textContent=`سؤال ${Math.min(next.done+1,next.total)} من ${next.total}`;pb.style.width=(next.done/next.total*100)+"%"}
  else if(next&&next.key==="done"){pt.textContent="خلصت الترشيحات ✔";pb.style.width="100%"}else{pt.textContent="";pb.style.width=(next?60:4)+"%"}
- (next&&next.chips||[]).forEach((c,i)=>{const b=document.createElement("button");b.className="chip";b.textContent=c.l;b.onclick=()=>ans(c.l,c.v);q.appendChild(b)})}
+ (next&&next.chips||[]).forEach((c,i)=>{const b=document.createElement("button");b.className="chip";b.textContent=c.l;b.onclick=()=>ans(c.l,c.v);q.appendChild(b)});
+ if(next&&next.key==="device"&&!CS.log.some(m=>m.r==="u")){QUICK.forEach(([k,l])=>{const b=document.createElement("button");b.className="chip qkc";b.textContent=l;b.onclick=()=>ans(l,"qk:"+k);q.appendChild(b)})}}
 async function handle(j){const before=CS.step;CS.profile=j.profile||CS.profile;
  if(j.reply){CS.log.push({r:"a",t:j.reply});await addMsg("a",j.reply,true)}
  if(j.picks&&j.picks.length){await raw();CS.log.push({r:"p",picks:j.picks});renderPicks(j.picks,!!(j.next&&j.next.key==="done"));post('/api/save',{profile:{...CS.profile,name:undefined},turns:CS.log.filter(m=>m.r==="u").map(m=>m.t).slice(-40),picks:j.picks.map(p=>p.id)})}
@@ -151,10 +153,11 @@ async function handle(j){const before=CS.step;CS.profile=j.profile||CS.profile;
  setChips(j.next);renderEds();
  const bb=$("#cback");if(bb)bb.style.display=(CS.hist.length?"grid":"none");
  SAVE()}
+const QUICK=[["ph10","أحسن موبايل تحت 10,000"],["ph1216","موبايلات من 12 لـ 16 ألف"],["phstrong","أقوى موبايل عندنا"],["lapstudy","أحسن لابتوب للمذاكرة"]];
 async function ans(t,v){if(BUSY||!t&&!v)return;BUSY=true;$("#qc").innerHTML="";
  if(v==="restart"){BUSY=false;return cRestart(true)}
  CS.log.push({r:"u",t});await addMsg("u",t);
- try{const j=await api({profile:CS.profile,step:CS.step||(CS.next&&CS.next.key==="done"?"budget":null),text:t,value:v});await handle(j)}
+ try{const j=await api(v&&v.startsWith("qk:")?{profile:CS.profile||{},step:"quick",text:t,value:v}:{profile:CS.profile,step:CS.step||(CS.next&&CS.next.key==="done"?"budget":null),text:t,value:v});await handle(j)}
  catch(e){await addMsg("a","النت أو الشات واقف شوية  جرب تاني.");setChips(CS.next)}
  BUSY=false}
 async function editSlot(k){if(BUSY)return;BUSY=true;

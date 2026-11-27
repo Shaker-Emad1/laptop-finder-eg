@@ -224,6 +224,23 @@ function phoneReason(x,p,i){const b=[],f0=n=>Math.round(n).toLocaleString("en-US
  const left=p.mbudget-x.p;if(left>=500)b.push("أقل من ميزانيتك بحوالي "+f0(left/1000)+" ألف");
  if(p.mprio==="camera")b.push(x.mp?"كاميرا "+x.mp+" ميجابكسل (من صفحة المحل)":"كاميرا الفئة السعرية دي عادة كويسة");
  return b.join("، ")+"."}
+async function quickAnswer(env,url,kind,p){
+ const f0=n=>Math.round(n).toLocaleString("en-US");
+ const nx=()=>({key:"device",q:"تحب أظبطلك اختيار على مقاسك بكام سؤال سريعين؟",chips:CH("device",p),done:0,total:totalOf(p)});
+ const fin=(picks,reply)=>{picks.forEach(q=>{if(!q.why)q.why=String(q.reason).split(/[.!؟]/)[0].slice(0,150)});return Response.json({profile:p,reply,picks,next:nx()})};
+ if(kind==="ph10"||kind==="ph1216"||kind==="phstrong"){
+  const PH2=await getPhones(env);
+  if(kind==="phstrong"){const L=rankPhones(PH2,{mbudget:1e7,mbrand:"any",mstorage:"any",mnet:"any",mprio:"gaming"}).slice(0,5);
+   if(L.length)return fin(L.map((x,i)=>({id:x.id,reason:(i===0?"الأقوى عندنا دلوقتي: ":"")+["رام "+(x.ram||"?")+" جيجا",x.net||"",x.mp?"كاميرا "+x.mp+" ميجابكسل":"",x.st?"تخزين "+x.st+" جيجا":""].filter(Boolean).join("، ")+".",ai:false})),"أقوى الموبايلات المتاحة عندنا حاليًا (بالرام والفئة والكاميرا)، بأسعار المحلات النهاردة:");return null}
+  const pr={mbudget:kind==="ph10"?10000:16000,mbrand:"any",mstorage:"any",mnet:"any",mprio:"bal"};
+  let L=rankPhones(PH2,pr);if(kind==="ph1216")L=L.filter(x=>x.p>=11000);L=L.slice(0,5);
+  if(!L.length)return null;
+  const reply=kind==="ph10"?"دي أحسن موبايلات تحت 10,000 جنيه عندنا النهاردة بأسعار المحلات الحقيقية:":"أحسن موبايلات في فئة 12 لـ 16 ألف جنيه، بأسعار المحلات النهاردة:";
+  return fin(L.map((x,i)=>({id:x.id,reason:phoneReason(x,pr,i),ai:false})),reply)}
+ if(kind==="lapstudy"){const d=await getData(env,url);const pr={use:"student",fac:"comm",apps:[{name:"استخدام عادي",level:1,ram:8,gpu:0}],level:1,ramMin:8,gpuNeed:0,screen:"any",carry:"some",battery:"yes",brand:"any",cond:"any",budget:25000};
+  const top=rank(d.items,pr,5);if(!top.length)return null;
+  return fin(top.map((o,i)=>{const x=o.x;return{id:x.id,reason:(i===0?"الأنسب للمذاكرة: ":"")+[`رام ${x.r} جيجا ومعالج ${x.cpu} كافيين للمذاكرة والمحاضرات أونلاين`,x.sc?`شاشة ${x.sc} بوصة`:"",(25000-x.p)>=1000?`أقل من 25 ألف بحوالي ${f0((25000-x.p)/1000)} ألف`:""].filter(Boolean).join("، ")+".",ai:false}}),"أحسن لابتوبات للمذاكرة والمحاضرات عندنا (على ميزانية 25 ألف كمثال - قولّي ميزانيتك وأظبطهالك):")}
+ return null}
 const withTimeout=(pr,ms)=>Promise.race([pr,new Promise(r=>setTimeout(()=>r(null),ms))]);
 // ---------- two-sentence reasons via AI (validated; template fallback) ----------
 async function aiReasons(env,p,top){try{
@@ -310,6 +327,7 @@ const INNER={
       else if(v!=="bw:keep"){const nb=parseBudget(String(b.text||v));if(nb)p.budget=nb}
       b={profile:p,step:"budget",text:String(Math.round(p.budget||0)),value:String(Math.round(p.budget||0))}}
     const mk=(k)=>({key:k,q:STEPS[k].q(p),chips:CH(k,p),done:progress(p),total:totalOf(p)});
+    if(b.step==="quick"){const qk=String(b.quick||((b.value||"").startsWith("qk:")?b.value.slice(3):""));const qr=qk?await quickAnswer(env,url,qk,p):null;if(qr)return qr}
     if(b.step==="done"){
       const text=String(b.text||"").slice(0,300),n2=norm(text),f0=n=>Math.round(n).toLocaleString("en-US");
       const donext=()=>({key:"done",q:"",chips:[O("restart"," شات جديد"),O("bw:more"," وريني بميزانية أعلى 25%")],done:totalOf(p),total:totalOf(p)});
