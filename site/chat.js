@@ -46,7 +46,7 @@ const CSS=`
 #chat .eds button{font-size:11px;padding:3px 9px;border-radius:99px;border:1px dashed var(--br,#cfddda);background:transparent;color:var(--mut,#5a6b68);cursor:pointer;flex:none;white-space:nowrap}
 #chat .eds button:hover{border-color:var(--brand,#1d7a74);color:var(--brand,#1d7a74)}
 #chat .eds button b{color:var(--ink,#1c2b28);font-weight:600}
-#chat .log{gap:10px}
+#chat .log{gap:10px;scroll-padding-bottom:12px;padding-bottom:6px}
 #chat .m{padding:0;border-radius:0;background:none;white-space:normal;max-width:100%;align-self:stretch}
 #chat .m .mini{padding:0;border:none;align-self:auto;gap:0}
 #chat .m{display:flex;gap:7px;align-items:flex-end;max-width:100%}
@@ -106,7 +106,8 @@ function shell(){const w=$("#chat");if(!w)return false;
  $("#cf").onsubmit=e=>{e.preventDefault();const v=$("#ci").value.trim();$("#ci").value="";ans(v)};
  return true}
 /* ---------- render ---------- */
-function scrollLog(){$("#log").scrollTop=1e6}
+let _stick=true;
+function scrollLog(){const l=$("#log");if(!l)return;_stick=true;const go=()=>{l.scrollTop=l.scrollHeight};go();requestAnimationFrame(go)}
 function addMsg(r,t,anim){const l=$("#log");if(!l)return Promise.resolve();const d=document.createElement("div");d.className="m "+r;
  d.innerHTML=(r==="a"?`<span class="mini"><svg class="i" aria-hidden="true"><use href="#i-bot"/></svg></span>`:"")+`<span class="tx"></span>`;
  l.appendChild(d);const tx=d.querySelector(".tx");
@@ -143,7 +144,8 @@ function setChips(next){const q=$("#qc");if(!q)return;q.innerHTML="";const pt=$(
  if(next&&next.key!=="done"&&next.key!=="bwarn"){pt.textContent=`سؤال ${Math.min(next.done+1,next.total)} من ${next.total}`;pb.style.width=(next.done/next.total*100)+"%"}
  else if(next&&next.key==="done"){pt.textContent="خلصت الترشيحات ✔";pb.style.width="100%"}else{pt.textContent="";pb.style.width=(next?60:4)+"%"}
  (next&&next.chips||[]).forEach((c,i)=>{const b=document.createElement("button");b.className="chip";b.textContent=c.l;b.onclick=()=>ans(c.l,c.v);q.appendChild(b)});
- if(next&&next.key==="device"&&!CS.log.some(m=>m.r==="u")){QUICK.forEach(([k,l])=>{const b=document.createElement("button");b.className="chip qkc";b.textContent=l;b.onclick=()=>ans(l,"qk:"+k);q.appendChild(b)})}}
+ if(next&&next.key==="device"&&!CS.log.some(m=>m.r==="u")){QUICK.forEach(([k,l])=>{const b=document.createElement("button");b.className="chip qkc";b.textContent=l;b.onclick=()=>ans(l,"qk:"+k);q.appendChild(b)})}
+ scrollLog()}
 async function handle(j){const before=CS.step;CS.profile=j.profile||CS.profile;
  if(j.reply){CS.log.push({r:"a",t:j.reply});await addMsg("a",j.reply,true)}
  if(j.picks&&j.picks.length){await raw();CS.log.push({r:"p",picks:j.picks});renderPicks(j.picks,!!(j.next&&j.next.key==="done"));post('/api/save',{profile:{...CS.profile,name:undefined},turns:CS.log.filter(m=>m.r==="u").map(m=>m.t).slice(-40),picks:j.picks.map(p=>p.id)})}
@@ -168,7 +170,9 @@ async function cRestart(force){if(BUSY)return;CS={profile:{},step:null,next:null
  BUSY=true;try{const j=await api({start:true});await handle(j)}catch(e){await addMsg("a","الشات مش متاح دلوقتي، جرب بعد شوية.")}BUSY=false}
 function shell2(){$("#log").innerHTML="";$("#eds").innerHTML="";renderTray();const bb=$("#cback");if(bb)bb.style.display="none";setChips(null)}
 window.openChat=function(){const w=$("#chat");if(!w)return;w.classList.add("open");if(!CS)init()};
+let _sbound=false;
 function init(){if(!shell())return;
+ if(!_sbound){_sbound=true;const ci=$("#ci");if(ci)ci.addEventListener("focus",()=>setTimeout(scrollLog,350));if(window.visualViewport)window.visualViewport.addEventListener("resize",scrollLog);window.addEventListener("resize",scrollLog);const lg=$("#log");if(lg){lg.addEventListener("scroll",()=>{_stick=lg.scrollTop+lg.clientHeight>=lg.scrollHeight-40});new ResizeObserver(()=>{if(_stick)lg.scrollTop=lg.scrollHeight}).observe(lg);new MutationObserver(()=>{if(_stick)lg.scrollTop=lg.scrollHeight}).observe(lg,{childList:true,subtree:true,characterData:true})}}
  let s=null;try{s=JSON.parse(sessionStorage.cs||"null")}catch(_){}
  if(!s||!s.log||!s.log.length){cRestart();return}
  CS={cmp:[],hist:[],...s};renderTray();
