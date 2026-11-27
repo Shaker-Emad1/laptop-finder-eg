@@ -338,8 +338,10 @@ const INNER={
       let b;try{b=await req.json()}catch(e){return Response.json({ok:false},{status:400})}
       const sid=String(b.sid||"").replace(/[^a-z0-9]/gi,"").slice(0,24);if(!sid)return Response.json({ok:false},{status:400});
       const clip=v=>JSON.stringify(v).slice(0,3500);
-      if(url.pathname==="/api/save"){const prof={...(b.profile||{})};delete prof.name;await env.LOGS.put("c:"+new Date().toISOString().slice(0,10)+":"+sid,clip({profile:prof,turns:(b.turns||[]).slice(0,40).map(t=>String(t).slice(0,200)),picks:(b.picks||[]).slice(0,5)}),{expirationTtl:60*60*24*90})}
+      try{
+      if(url.pathname==="/api/save"){const prof={...(b.profile||{})};delete prof.name;const payload=clip({profile:prof,turns:(b.turns||[]).slice(0,40).map(t=>String(t).slice(0,200)),picks:(b.picks||[]).slice(0,5)});const k="c:"+new Date().toISOString().slice(0,10)+":"+sid;if(await env.LOGS.get(k)!==payload)await env.LOGS.put(k,payload,{expirationTtl:60*60*24*90})}
       else{await env.LOGS.put("f:"+Date.now()+":"+sid,clip({v:(b.v>=1&&b.v<=5)?Math.round(b.v):(b.v===-1?-1:1),note:String(b.note||"").slice(0,300),picks:(b.picks||[]).slice(0,5)}),{expirationTtl:60*60*24*180})}
+      }catch(e){}
       return Response.json({ok:true})}
     if(url.pathname!=="/api/chat")return env.ASSETS.fetch(req);
     if(req.method!=="POST")return new Response("POST only",{status:405});
@@ -381,7 +383,7 @@ const INNER={
     const text=String(b.text||"").slice(0,300);
     {const sd=b.value?null:await sideChat(env,p,text,key,url);if(sd){const nx=mk(key);return Response.json({profile:p,reply:sd.reply,picks:sd.picks||[],side:true,next:nx})}}
     const okk=await absorb(env,key,p,text,b.value);
-    if(!okk){if(env.LOGS&&text){try{await env.LOGS.put("x:"+Date.now()+":"+Math.random().toString(36).slice(2,6),JSON.stringify({step:key,text:text.slice(0,120)}),{expirationTtl:60*60*24*90})}catch(e){}}return Response.json({profile:p,reply:graceful(p,key,text),next:mk(key),unclear:true})}
+    if(!okk){if(env.LOGS&&text&&Math.random()<0.1){try{await env.LOGS.put("x:"+Date.now()+":"+Math.random().toString(36).slice(2,6),JSON.stringify({step:key,text:text.slice(0,120)}),{expirationTtl:60*60*24*90})}catch(e){}}return Response.json({profile:p,reply:graceful(p,key,text),next:mk(key),unclear:true})}
     if(key==="budget"&&!p._bw){try{const bc=await budgetCheck(env,p,url);if(bc&&bc.min>p.budget*1.06){p._bw=1;const sug=Math.ceil(bc.min/1000)*1000,f0=n=>Math.round(n).toLocaleString("en-US");return Response.json({profile:p,reply:`بصراحة معاك عشان متتفاجئش بعدين: أقل جهاز يحقق احتياجاتك فعلًا بيبدأ من حوالي ${f0(sug)} جنيه (لقيت ${bc.n} جهاز مناسب). ميزانيتك (${f0(p.budget)} جنيه) أقل بحوالي ${f0(sug-p.budget)} جنيه.`,next:{key:"bwarn",q:"تحب تزود للمبلغ ده، ولا أكمل بنفس الميزانية وأقربلك أقرب حاجة (بمواصفات أخف)؟",chips:[O("bw:up","زوّد لـ "+f0(sug)),O("bw:keep","كمل بنفس الميزانية"),O("bw:edit","غيّر الميزانية")],done:progress(p),total:totalOf(p)}})}}catch(e){}}
     if(key!=="name")harvest(p,text);
     const a=key==="name"?(p.name?`أهلًا يا ${p.name}!  اسم حلو، فرصة سعيدة.`:"ولا يهمك، نكمل! "):ack(p,key);
