@@ -24,6 +24,9 @@ jobs:
         env:
           DEADLINE: "600"
         run: python collect_parts.py
+      - name: Phones from more stores (sitemap + JSON-LD, robots respected)
+        continue-on-error: true
+        run: CAP=150 BUDGET=420 python collect_jsonld_phones.py
       - name: Build DB and export daily prices
         run: |
           python build.py --fresh
