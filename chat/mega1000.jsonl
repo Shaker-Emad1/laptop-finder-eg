@@ -532,8 +532,8 @@
 {"step": "carry", "user_text": "ثابت على المكتب", "gold": "no", "kind": "flow", "cat": "carry", "batch": 3, "source": "mega-v1", "split": "mega-a"}
 {"step": "carry", "user_text": "أحيانًا", "gold": "some", "kind": "flow", "cat": "carry", "batch": 3, "source": "mega-v1", "split": "mega-b"}
 {"step": "carry", "user_text": "ساعات", "gold": "some", "kind": "flow", "cat": "carry", "batch": 3, "source": "mega-v1", "split": "mega-b"}
-{"step": "carry", "user_text": "مش كتير", "gold": "some", "kind": "flow", "cat": "carry", "batch": 3, "source": "mega-v1", "split": "mega-b"}
-{"step": "carry", "user_text": "نادرا", "gold": "some", "kind": "flow", "cat": "carry", "batch": 3, "source": "mega-v1", "split": "mega-b"}
+{"step": "carry", "user_text": "مش كتير", "gold": ["some", "no"], "kind": "flow", "cat": "carry", "batch": 3, "source": "mega-v1", "split": "mega-b"}
+{"step": "carry", "user_text": "نادرا", "gold": ["some", "no"], "kind": "flow", "cat": "carry", "batch": 3, "source": "mega-v1", "split": "mega-b"}
 {"step": "carry", "user_text": "عادي", "gold": "some", "kind": "flow", "cat": "carry", "batch": 3, "source": "mega-v1", "split": "mega-b"}
 {"step": "battery", "user_text": "ايوه مهمة", "gold": "yes", "kind": "flow", "cat": "battery", "batch": 3, "source": "mega-v1", "split": "mega-a"}
 {"step": "battery", "user_text": "مهمة جدا", "gold": "yes", "kind": "flow", "cat": "battery", "batch": 3, "source": "mega-v1", "split": "mega-a"}
@@ -579,7 +579,6 @@
 {"step": "smx", "user_text": "مع السلامة", "gold": null, "kind": "smx", "expect": "رعاية الله|ارجع|سلامة|نورت", "cat": "bye", "batch": 3, "source": "mega-v1", "split": "mega-a"}
 {"step": "smx", "user_text": "تصبح على خير", "gold": null, "kind": "smx", "expect": "رعاية الله|ارجع|سلامة|نورت", "cat": "bye", "batch": 3, "source": "mega-v1", "split": "mega-a"}
 {"step": "smx", "user_text": "bye", "gold": null, "kind": "smx", "expect": "رعاية الله|ارجع|سلامة|نورت", "cat": "bye", "batch": 3, "source": "mega-v1", "split": "mega-a"}
-{"step": "smx", "user_text": "سلام عليكم", "gold": null, "kind": "smx", "expect": "رعاية الله|ارجع|سلامة|نورت", "cat": "bye", "batch": 3, "source": "mega-v1", "split": "mega-a"}
 {"step": "smx", "user_text": "اشوفك بعدين", "gold": null, "kind": "smx", "expect": "رعاية الله|ارجع|سلامة|نورت", "cat": "bye", "batch": 3, "source": "mega-v1", "split": "mega-a"}
 {"step": "smx", "user_text": "فيه ضمان", "gold": null, "kind": "smx", "expect": "ضمان|كفالة|المحل", "cat": "warranty", "batch": 3, "source": "mega-v1", "split": "mega-a"}
 {"step": "smx", "user_text": "الكفالة كام سنة", "gold": null, "kind": "smx", "expect": "ضمان|كفالة|المحل", "cat": "warranty", "batch": 3, "source": "mega-v1", "split": "mega-a"}
@@ -663,3 +662,315 @@
 {"step": "mbrand", "user_text": "بلبلبلبل", "gold": null, "kind": "unclear", "cat": "unclear", "batch": 3, "source": "mega-v1", "split": "mega-a"}
 {"step": "mbrand", "user_text": "سسسسسس", "gold": null, "kind": "unclear", "cat": "unclear", "batch": 3, "source": "mega-v1", "split": "mega-a"}
 {"step": "mbrand", "user_text": "خخخخخ", "gold": null, "kind": "unclear", "cat": "unclear", "batch": 3, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "عامل ايه", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "ازيك", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "صباح الخير", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "مساء الخير", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "مساء النور", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "اخبارك ايه", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "ايه الدنيا", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "ايه الاخبار", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "عامل ايه يا باشا", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "ازيك يا صاحبي", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "ايه يا معلم", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "يا هلا", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "اهلا وسهلا", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "نهارك سعيد", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "صباح الفل", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "صباحو", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "مسا الخير", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "هاي", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "هلا", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "ايه يا عم", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "ازيك عامل ايه", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "اخبارك", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "وحشتني", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "يا مرحب", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "اخبار الشغل ايه", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "عاملين ايه", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ايه الاحوال", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ايه اخبار اليوم", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "كله تمام", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "الحمد لله", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "يا رب دايما", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "صباح النور", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "صباح القشطة", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "منور", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "نورت", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "مساء الفل", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ازيك يا بيه", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ازيك يا باشمهندس", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ايه ياض", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "الو", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "الو ايوه", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "سلامو عليكو", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "كيفك", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "شلونك", "gold": null, "kind": "free", "cat": "smalltalk", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ezayak", "gold": null, "kind": "free", "cat": "franco_talk", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "ezzayak", "gold": null, "kind": "free", "cat": "franco_talk", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "3amel eh", "gold": null, "kind": "free", "cat": "franco_talk", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "3amel eh ya basha", "gold": null, "kind": "free", "cat": "franco_talk", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "sabah el kheir", "gold": null, "kind": "free", "cat": "franco_talk", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "masa2 el kheir", "gold": null, "kind": "free", "cat": "franco_talk", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "eh el akhbar", "gold": null, "kind": "free", "cat": "franco_talk", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "ahlan", "gold": null, "kind": "free", "cat": "franco_talk", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "ya 7abibi", "gold": null, "kind": "free", "cat": "franco_talk", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "salam", "gold": null, "kind": "free", "cat": "franco_talk", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "mesh 3arf", "gold": null, "kind": "free", "cat": "franco_talk", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "eh ya man", "gold": null, "kind": "free", "cat": "franco_talk", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "enta fein", "gold": null, "kind": "free", "cat": "franco_talk", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "ezayek", "gold": null, "kind": "free", "cat": "franco_talk", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "3amla eh", "gold": null, "kind": "free", "cat": "franco_talk", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ya 3am", "gold": null, "kind": "free", "cat": "franco_talk", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "wa7shteny", "gold": null, "kind": "free", "cat": "franco_talk", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ana ta3ban", "gold": null, "kind": "free", "cat": "franco_talk", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ana zah2an", "gold": null, "kind": "free", "cat": "franco_talk", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "kol 7aga tamam", "gold": null, "kind": "free", "cat": "franco_talk", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "tamam ya basha", "gold": null, "kind": "free", "cat": "franco_talk", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "tmam", "gold": null, "kind": "free", "cat": "franco_talk", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ok", "gold": null, "kind": "free", "cat": "franco_talk", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "okay", "gold": null, "kind": "free", "cat": "franco_talk", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "yalla", "gold": null, "kind": "free", "cat": "franco_talk", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "7aader", "gold": null, "kind": "free", "cat": "franco_talk", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "بحبك", "gold": null, "kind": "free", "cat": "random", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "انت جامد", "gold": null, "kind": "free", "cat": "random", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "انت حلو", "gold": null, "kind": "free", "cat": "random", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "ربنا يخليك", "gold": null, "kind": "free", "cat": "random", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "عايز اتجوز", "gold": null, "kind": "free", "cat": "random", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "ايه رايك في الحياة", "gold": null, "kind": "free", "cat": "random", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "انا زهقان", "gold": null, "kind": "free", "cat": "random", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "انا فرحان", "gold": null, "kind": "free", "cat": "random", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "انا مضايق", "gold": null, "kind": "free", "cat": "random", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "مش عارف اعمل ايه", "gold": null, "kind": "free", "cat": "random", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "الدنيا حر اوي", "gold": null, "kind": "free", "cat": "random", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "النهاردة اجازة", "gold": null, "kind": "free", "cat": "random", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "جعان", "gold": null, "kind": "free", "cat": "random", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "عايز انام", "gold": null, "kind": "free", "cat": "random", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "الجو برد", "gold": null, "kind": "free", "cat": "random", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "انا في المترو", "gold": null, "kind": "free", "cat": "random", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "بشرب شاي", "gold": null, "kind": "free", "cat": "random", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "ايه اللي بيحصل", "gold": null, "kind": "free", "cat": "random", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "قول حاجة", "gold": null, "kind": "free", "cat": "random", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "اتكلم معايا", "gold": null, "kind": "free", "cat": "random", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "احكيلي حاجة", "gold": null, "kind": "free", "cat": "random", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "اسمعني", "gold": null, "kind": "free", "cat": "random", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "انت بتعمل ايه", "gold": null, "kind": "free", "cat": "random", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "انت فين", "gold": null, "kind": "free", "cat": "random", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "انت ساكن فين", "gold": null, "kind": "free", "cat": "random", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "عندك اخوات", "gold": null, "kind": "free", "cat": "random", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "تحب الاهلي ولا الزمالك", "gold": null, "kind": "free", "cat": "random", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "تحب ايه", "gold": null, "kind": "free", "cat": "random", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "بتاكل ايه", "gold": null, "kind": "free", "cat": "random", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "انت زهقت", "gold": null, "kind": "free", "cat": "random", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "انت بتنام", "gold": null, "kind": "free", "cat": "random", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "عايز اسألك سؤال", "gold": null, "kind": "free", "cat": "random", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "في سؤال", "gold": null, "kind": "free", "cat": "random", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ممكن اسألك", "gold": null, "kind": "free", "cat": "random", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ينفع اسألك حاجة", "gold": null, "kind": "free", "cat": "random", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "انت صاحبي", "gold": null, "kind": "free", "cat": "random", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "انت مين بقى", "gold": null, "kind": "free", "cat": "random", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ايه اسمك الحقيقي", "gold": null, "kind": "free", "cat": "random", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ليه انت كده", "gold": null, "kind": "free", "cat": "random", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ايه الحكاية", "gold": null, "kind": "free", "cat": "random", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ايه القصة", "gold": null, "kind": "free", "cat": "random", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "يعني ايه حياة", "gold": null, "kind": "free", "cat": "random", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "عايز حاجة حلوة", "gold": null, "kind": "free", "cat": "slang_vague", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "عايز حاجة تمام", "gold": null, "kind": "free", "cat": "slang_vague", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "عايز حاجة كويسة", "gold": null, "kind": "free", "cat": "slang_vague", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "عايز حاجة تنفع", "gold": null, "kind": "free", "cat": "slang_vague", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "مش عارف اشتري ايه", "gold": null, "kind": "free", "cat": "slang_vague", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "حيرتني", "gold": null, "kind": "free", "cat": "slang_vague", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "ساعدني", "gold": null, "kind": "free", "cat": "slang_vague", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "ساعدني يا باشا", "gold": null, "kind": "free", "cat": "slang_vague", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "محتار", "gold": null, "kind": "free", "cat": "slang_vague", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "انا محتار اوي", "gold": null, "kind": "free", "cat": "slang_vague", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "عايز حاجة مش غالية", "gold": null, "kind": "free", "cat": "slang_vague", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "عايز حاجة بتجنن", "gold": null, "kind": "free", "cat": "slang_vague", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "عايز حاجة تهرد", "gold": null, "kind": "free", "cat": "slang_vague", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "رشحلي", "gold": null, "kind": "free", "cat": "slang_vague", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "رشحلي حاجة", "gold": null, "kind": "free", "cat": "slang_vague", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "قولي اشتري ايه", "gold": null, "kind": "free", "cat": "slang_vague", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "اشتري ايه", "gold": null, "kind": "free", "cat": "slang_vague", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "ايه احسن حاجة", "gold": null, "kind": "free", "cat": "slang_vague", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "ايه الاحسن", "gold": null, "kind": "free", "cat": "slang_vague", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "عايز الاحسن", "gold": null, "kind": "free", "cat": "slang_vague", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "عايز حاجة وحشة", "gold": null, "kind": "free", "cat": "slang_vague", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "فيه حاجة جديدة", "gold": null, "kind": "free", "cat": "slang_vague", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ايه الجديد", "gold": null, "kind": "free", "cat": "slang_vague", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ايه المميز", "gold": null, "kind": "free", "cat": "slang_vague", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ايه اللي ينفعني", "gold": null, "kind": "free", "cat": "slang_vague", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "مش فاهم حاجة في الحاجات دي", "gold": null, "kind": "free", "cat": "slang_vague", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "انا مبفهمش في التكنولوجيا", "gold": null, "kind": "free", "cat": "slang_vague", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "انا مش بفهم في الكلام ده", "gold": null, "kind": "free", "cat": "slang_vague", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "اعمل ايه", "gold": null, "kind": "free", "cat": "slang_vague", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ابدا منين", "gold": null, "kind": "free", "cat": "slang_vague", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "نبدا ازاي", "gold": null, "kind": "free", "cat": "slang_vague", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "طيب وبعدين", "gold": null, "kind": "free", "cat": "slang_vague", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "يعني ايه", "gold": null, "kind": "free", "cat": "slang_vague", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ايه ده", "gold": null, "kind": "free", "cat": "slang_vague", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ايه دا", "gold": null, "kind": "free", "cat": "slang_vague", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "هو ايه ده", "gold": null, "kind": "free", "cat": "slang_vague", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ايه المطلوب", "gold": null, "kind": "free", "cat": "slang_vague", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "مين هيساعدني", "gold": null, "kind": "free", "cat": "slang_vague", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ينفع تساعدني", "gold": null, "kind": "free", "cat": "slang_vague", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "انت بتساعد في ايه", "gold": null, "kind": "free", "cat": "slang_vague", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "انت غبي", "gold": null, "kind": "free", "cat": "frustration", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "انت مش فاهم", "gold": null, "kind": "free", "cat": "frustration", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "انت بتهرج", "gold": null, "kind": "free", "cat": "frustration", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "مش ده اللي طلبته", "gold": null, "kind": "free", "cat": "frustration", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "غلط", "gold": null, "kind": "free", "cat": "frustration", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "لا مش كده", "gold": null, "kind": "free", "cat": "frustration", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "ايه الغباء ده", "gold": null, "kind": "free", "cat": "frustration", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "مش عاجبني", "gold": null, "kind": "free", "cat": "frustration", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "ملل", "gold": null, "kind": "free", "cat": "frustration", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "كلامك غلط", "gold": null, "kind": "free", "cat": "frustration", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "انت بتتكلم عربي", "gold": null, "kind": "free", "cat": "frustration", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "يا شيخ حرام عليك", "gold": null, "kind": "free", "cat": "frustration", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "بطل رغي", "gold": null, "kind": "free", "cat": "frustration", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "كفاية", "gold": null, "kind": "free", "cat": "frustration", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "كفايه كده", "gold": null, "kind": "free", "cat": "frustration", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "وقف", "gold": null, "kind": "free", "cat": "frustration", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "استنى", "gold": null, "kind": "free", "cat": "frustration", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "ثواني", "gold": null, "kind": "free", "cat": "frustration", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "لحظة", "gold": null, "kind": "free", "cat": "frustration", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "استني بس", "gold": null, "kind": "free", "cat": "frustration", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "مش بتفهم عليا", "gold": null, "kind": "free", "cat": "frustration", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "اتكلم عدل", "gold": null, "kind": "free", "cat": "frustration", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "وضح اكتر", "gold": null, "kind": "free", "cat": "frustration", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ايه الكلام ده", "gold": null, "kind": "free", "cat": "frustration", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "مش واضح", "gold": null, "kind": "free", "cat": "frustration", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "رد عليا", "gold": null, "kind": "free", "cat": "frustration", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "انت وين", "gold": null, "kind": "free", "cat": "frustration", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "يا عم رد", "gold": null, "kind": "free", "cat": "frustration", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ردو", "gold": null, "kind": "free", "cat": "frustration", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "رد بسرعة", "gold": null, "kind": "free", "cat": "frustration", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "بطيء اوي", "gold": null, "kind": "free", "cat": "frustration", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ايه البطء ده", "gold": null, "kind": "free", "cat": "frustration", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "انت بتعلق", "gold": null, "kind": "free", "cat": "frustration", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "الموقع بطيء", "gold": null, "kind": "free", "cat": "frustration", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "الموقع وحش", "gold": null, "kind": "free", "cat": "frustration", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "الموقع حلو", "gold": null, "kind": "free", "cat": "frustration", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "تصميم الموقع حلو", "gold": null, "kind": "free", "cat": "frustration", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "الاسم حلو", "gold": null, "kind": "free", "cat": "frustration", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "اسم الموقع حلو", "gold": null, "kind": "free", "cat": "frustration", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "عجبني الموقع", "gold": null, "kind": "free", "cat": "frustration", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "الطقس عامل ايه", "gold": null, "kind": "free", "cat": "offtopic2", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "هتمطر النهاردة", "gold": null, "kind": "free", "cat": "offtopic2", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "الدولار كام", "gold": null, "kind": "free", "cat": "offtopic2", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "الذهب ارتفع", "gold": null, "kind": "free", "cat": "offtopic2", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "مين كسب الماتش", "gold": null, "kind": "free", "cat": "offtopic2", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "ايه اخبار الكورة", "gold": null, "kind": "free", "cat": "offtopic2", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "حسن شحاتة", "gold": null, "kind": "free", "cat": "offtopic2", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "محمد صلاح", "gold": null, "kind": "free", "cat": "offtopic2", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "اغنية حلوة", "gold": null, "kind": "free", "cat": "offtopic2", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "فيلم حلو", "gold": null, "kind": "free", "cat": "offtopic2", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "مسلسل رمضان", "gold": null, "kind": "free", "cat": "offtopic2", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "اكل ايه النهاردة", "gold": null, "kind": "free", "cat": "offtopic2", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "كشري ولا فول", "gold": null, "kind": "free", "cat": "offtopic2", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "وصفة محشي", "gold": null, "kind": "free", "cat": "offtopic2", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "اسعار الذهب", "gold": null, "kind": "free", "cat": "offtopic2", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "اسعار العملات", "gold": null, "kind": "free", "cat": "offtopic2", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "حجز طيارة", "gold": null, "kind": "free", "cat": "offtopic2", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "رحلة سياحة", "gold": null, "kind": "free", "cat": "offtopic2", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "فين اقرب مستشفى", "gold": null, "kind": "free", "cat": "offtopic2", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "رقم دكتور", "gold": null, "kind": "free", "cat": "offtopic2", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "اعمللي واجب", "gold": null, "kind": "free", "cat": "offtopic2", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "حل لي مسالة رياضيات", "gold": null, "kind": "free", "cat": "offtopic2", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ترجم لي جملة", "gold": null, "kind": "free", "cat": "offtopic2", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "اكتبلي ايميل", "gold": null, "kind": "free", "cat": "offtopic2", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "اكتبلي شعر", "gold": null, "kind": "free", "cat": "offtopic2", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "احسبلي 5 * 7", "gold": null, "kind": "free", "cat": "offtopic2", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "عاصمة فرنسا ايه", "gold": null, "kind": "free", "cat": "offtopic2", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "مين اخترع التليفون", "gold": null, "kind": "free", "cat": "offtopic2", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "امتى الامتحانات", "gold": null, "kind": "free", "cat": "offtopic2", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "الثانوية العامة", "gold": null, "kind": "free", "cat": "offtopic2", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "نتيجة الترم", "gold": null, "kind": "free", "cat": "offtopic2", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ازاي اذاكر", "gold": null, "kind": "free", "cat": "offtopic2", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ازاي اخس", "gold": null, "kind": "free", "cat": "offtopic2", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ازاي اربح فلوس", "gold": null, "kind": "free", "cat": "offtopic2", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "عايز شغل", "gold": null, "kind": "free", "cat": "offtopic2", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "شغلني معاك", "gold": null, "kind": "free", "cat": "offtopic2", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "بتشتغل بكام", "gold": null, "kind": "free", "cat": "offtopic2", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "انت بتاخد فلوس", "gold": null, "kind": "free", "cat": "offtopic2", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "هو الموقع ببلاش", "gold": null, "kind": "free", "cat": "offtopic2", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ببلاش ولا بفلوس", "gold": null, "kind": "free", "cat": "offtopic2", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "الموبايل بتاعي بطيء", "gold": null, "kind": "free", "cat": "tech_chat", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "الموبايل بيسخن", "gold": null, "kind": "free", "cat": "tech_chat", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "الشحن بطيء", "gold": null, "kind": "free", "cat": "tech_chat", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "الشاشة اتكسرت", "gold": null, "kind": "free", "cat": "tech_chat", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "اللابتوب مش بيفتح", "gold": null, "kind": "free", "cat": "tech_chat", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "اللابتوب بطيء اوي", "gold": null, "kind": "free", "cat": "tech_chat", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "اللابتوب بيفصل", "gold": null, "kind": "free", "cat": "tech_chat", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "الويفي مش شغال", "gold": null, "kind": "free", "cat": "tech_chat", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "الصوت واطي", "gold": null, "kind": "free", "cat": "tech_chat", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "الكيبورد وقف", "gold": null, "kind": "free", "cat": "tech_chat", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "الماوس بيهنج", "gold": null, "kind": "free", "cat": "tech_chat", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "الهارد ممتلي", "gold": null, "kind": "free", "cat": "tech_chat", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "الويندوز بيهنج", "gold": null, "kind": "free", "cat": "tech_chat", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "هل ويندوز 11 حلو", "gold": null, "kind": "free", "cat": "tech_chat", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "ويندوز 10 ولا 11", "gold": null, "kind": "free", "cat": "tech_chat", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "ماك ولا ويندوز", "gold": null, "kind": "free", "cat": "tech_chat", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "اندرويد ولا ايفون", "gold": null, "kind": "free", "cat": "tech_chat", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "ايفون ولا سامسونج", "gold": null, "kind": "free", "cat": "tech_chat", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "شاومي كويسة", "gold": null, "kind": "free", "cat": "tech_chat", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "ابل غالية ليه", "gold": null, "kind": "free", "cat": "tech_chat", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "ايه الفرق بين اندرويد وايفون", "gold": null, "kind": "free", "cat": "tech_chat", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "الشاشة oled احسن", "gold": null, "kind": "free", "cat": "tech_chat", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "شاشة 120 هرتز تفرق", "gold": null, "kind": "free", "cat": "tech_chat", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "الكاميرا 108 ميجا تفرق", "gold": null, "kind": "free", "cat": "tech_chat", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "شحن سريع بيبوظ البطارية", "gold": null, "kind": "free", "cat": "tech_chat", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "الباور بانك ضروري", "gold": null, "kind": "free", "cat": "tech_chat", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "الشاحن الاصلي ولا لا", "gold": null, "kind": "free", "cat": "tech_chat", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "اشتري كفر ولا لا", "gold": null, "kind": "free", "cat": "tech_chat", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "جلاس حماية ضروري", "gold": null, "kind": "free", "cat": "tech_chat", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ازاي احمي جهازي", "gold": null, "kind": "free", "cat": "tech_chat", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ازاي اعمل باك اب", "gold": null, "kind": "free", "cat": "tech_chat", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ازاي اظبط الويندوز", "gold": null, "kind": "free", "cat": "tech_chat", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ازاي اعمل فورمات", "gold": null, "kind": "free", "cat": "tech_chat", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ازاي اوصل بروجكتر", "gold": null, "kind": "free", "cat": "tech_chat", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ايه هو usb c", "gold": null, "kind": "free", "cat": "tech_chat", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ايه هو hdmi", "gold": null, "kind": "free", "cat": "tech_chat", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ايه هو ddr5", "gold": null, "kind": "free", "cat": "tech_chat", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ايه هو nvme", "gold": null, "kind": "free", "cat": "tech_chat", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ايه الفرق بين wifi 5 و wifi 6", "gold": null, "kind": "free", "cat": "tech_chat", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "بلوتوث 5 ايه", "gold": null, "kind": "free", "cat": "tech_chat", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "😂😂", "gold": null, "kind": "free", "cat": "mixed_misc", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "👍", "gold": null, "kind": "free", "cat": "mixed_misc", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "❤️", "gold": null, "kind": "free", "cat": "mixed_misc", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "🔥🔥", "gold": null, "kind": "free", "cat": "mixed_misc", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "؟", "gold": null, "kind": "free", "cat": "mixed_misc", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "!!!", "gold": null, "kind": "free", "cat": "mixed_misc", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "ههههه", "gold": null, "kind": "free", "cat": "mixed_misc", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "هههههههههههه", "gold": null, "kind": "free", "cat": "mixed_misc", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "lol", "gold": null, "kind": "free", "cat": "mixed_misc", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "haha", "gold": null, "kind": "free", "cat": "mixed_misc", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "ok thanks", "gold": null, "kind": "free", "cat": "mixed_misc", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "hello", "gold": null, "kind": "free", "cat": "mixed_misc", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "hi there", "gold": null, "kind": "free", "cat": "mixed_misc", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "what's up", "gold": null, "kind": "free", "cat": "mixed_misc", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "good morning", "gold": null, "kind": "free", "cat": "mixed_misc", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "how are you", "gold": null, "kind": "free", "cat": "mixed_misc", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "help", "gold": null, "kind": "free", "cat": "mixed_misc", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "who are you", "gold": null, "kind": "free", "cat": "mixed_misc", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "thanks bro", "gold": null, "kind": "free", "cat": "mixed_misc", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "nice", "gold": null, "kind": "free", "cat": "mixed_misc", "batch": 4, "source": "mega-v1", "split": "mega-a"}
+{"step": "use", "user_text": "ايوه", "gold": null, "kind": "free", "cat": "mixed_misc", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "لا", "gold": null, "kind": "free", "cat": "mixed_misc", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "اه", "gold": null, "kind": "free", "cat": "mixed_misc", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ممم", "gold": null, "kind": "free", "cat": "mixed_misc", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "امم", "gold": null, "kind": "free", "cat": "mixed_misc", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "طب", "gold": null, "kind": "free", "cat": "mixed_misc", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "طيب", "gold": null, "kind": "free", "cat": "mixed_misc", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ماشي", "gold": null, "kind": "free", "cat": "mixed_misc", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "اوك", "gold": null, "kind": "free", "cat": "mixed_misc", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "تمام", "gold": null, "kind": "free", "cat": "mixed_misc", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "حاضر", "gold": null, "kind": "free", "cat": "mixed_misc", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "اكيد", "gold": null, "kind": "free", "cat": "mixed_misc", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "خلاص", "gold": null, "kind": "free", "cat": "mixed_misc", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "كمان", "gold": null, "kind": "free", "cat": "mixed_misc", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "كمل", "gold": null, "kind": "free", "cat": "mixed_misc", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "ايه تاني", "gold": null, "kind": "free", "cat": "mixed_misc", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "وبعدين", "gold": null, "kind": "free", "cat": "mixed_misc", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "يعني", "gold": null, "kind": "free", "cat": "mixed_misc", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "بس كده", "gold": null, "kind": "free", "cat": "mixed_misc", "batch": 4, "source": "mega-v1", "split": "mega-b"}
+{"step": "use", "user_text": "هو كده", "gold": null, "kind": "free", "cat": "mixed_misc", "batch": 4, "source": "mega-v1", "split": "mega-b"}

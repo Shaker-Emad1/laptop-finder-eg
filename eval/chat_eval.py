@@ -172,7 +172,7 @@ def run():
         j=call({"profile":dict(pr),"step":step,"text":text}); p=j.get("profile",{}); r=j.get("reply","")
         v=p.get(field)
         if exp==UNCL:
-            good=(not v) and any(w in r for w in ["لحد دلوقتي","لسه في أول الكلام"]) and "؟" in r+(j.get("next") or {}).get("q","")
+            good=(not v) and bool(r.strip()) and not any(w in r for w in ["مفهمتش","مش فاهم","مش متأكد إني فهمت","مش قادر أقرأ","آسف"]) and any(w in r+(j.get("next") or {}).get("q","") for w in ["؟","اكتب","اختار","دوس"])
         elif exp=="*": good=bool(v)
         else: good=(str(v)==str(exp))
         ok+=good

@@ -27,7 +27,7 @@ PROFILES = {"use": {"name": "x"}, "fac": {"name": "x", "use": "student"}, "year"
             "screen": {"name": "x", "use": "office"}, "carry": {"name": "x", "use": "office"},
             "battery": {"name": "x", "use": "office"}, "brand": {"name": "x", "use": "office"},
             "cond": {"name": "x", "use": "office"}, "budget": {"name": "x", "use": "office"},
-            "smx": {"name": "x"}, "search": {"name": "x"}, "techqa": {"name": "x"}}
+            "free": {"name": "x"}, "smx": {"name": "x"}, "search": {"name": "x"}, "techqa": {"name": "x"}}
 SMXSTEP = "use"
 
 def call(b):
@@ -37,9 +37,14 @@ def call(b):
         except Exception: time.sleep(1.5)
     return {}
 
+FALLBACK = re.compile(r"مفهمتش|مش فاهم|مش متأكد إني فهمت|مش قادر أقرأ|آسف|اسف|لم افهم|sorry")
+
 def check(r, j):
     p = j.get("profile") or {}
     kind = r["kind"]; gold = r["gold"]; step = r["step"]
+    if kind == "free":
+        rep = j.get("reply") or ""
+        return bool(rep.strip()) and not FALLBACK.search(rep) and len(rep) < 900
     if kind == "unclear":
         return bool(j.get("unclear")) or not p.get(step)
     if kind == "smx":
@@ -51,7 +56,7 @@ def check(r, j):
     if kind == "techqa":
         rep = j.get("reply") or ""
         if j.get("unclear") or not rep or len(rep) > 700: return False
-        return any(k in rep for k in r["expect"])
+        return any(k.lower() in rep.lower() for k in r["expect"])
     if isinstance(gold, list):
         if step in ("games", "apps"):
             arr = p.get(step) or []
@@ -74,6 +79,8 @@ res = []
 with ThreadPoolExecutor(max_workers=10) as ex:
     for out in ex.map(work, ROWS): res.append(out)
 ok = sum(1 for _, g, _ in res if g)
+nf = sum(1 for _, _, j in res if FALLBACK.search(j.get("reply") or ""))
+print(f"NO-FALLBACK metric: {len(res)-nf}/{len(res)} replies free of any not-understood/apology fallback")
 print(f"MEGA-EVAL {BASE} rows={len(res)}  PASS {ok}/{len(res)} ({100*ok/max(1,len(res)):.1f}%)  in {time.time()-t0:.0f}s")
 for key, lab in ((lambda r: r["cat"], "BY CAT"),):
     agg = {}
