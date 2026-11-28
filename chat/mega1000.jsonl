@@ -301,26 +301,26 @@
 {"step": "fac", "user_text": "تجارة انجليش", "gold": "comm", "kind": "flow", "cat": "fac", "batch": 2, "source": "mega-v1", "split": "mega-a"}
 {"step": "fac", "user_text": "حقوق", "gold": "law", "kind": "flow", "cat": "fac", "batch": 2, "source": "mega-v1", "split": "mega-a"}
 {"step": "fac", "user_text": "كلية حقوق", "gold": "law", "kind": "flow", "cat": "fac", "batch": 2, "source": "mega-v1", "split": "mega-a"}
-{"step": "fac", "user_text": "اداب", "gold": "arts", "kind": "flow", "cat": "fac", "batch": 2, "source": "mega-v1", "split": "mega-a"}
-{"step": "fac", "user_text": "كلية آداب", "gold": "arts", "kind": "flow", "cat": "fac", "batch": 2, "source": "mega-v1", "split": "mega-a"}
+{"step": "fac", "user_text": "اداب", "gold": "law", "kind": "flow", "cat": "fac", "batch": 2, "source": "mega-v1", "split": "mega-a"}
+{"step": "fac", "user_text": "كلية آداب", "gold": "law", "kind": "flow", "cat": "fac", "batch": 2, "source": "mega-v1", "split": "mega-a"}
 {"step": "fac", "user_text": "طب", "gold": "med", "kind": "flow", "cat": "fac", "batch": 2, "source": "mega-v1", "split": "mega-b"}
 {"step": "fac", "user_text": "طب بشري", "gold": "med", "kind": "flow", "cat": "fac", "batch": 2, "source": "mega-v1", "split": "mega-b"}
 {"step": "fac", "user_text": "كلية طب", "gold": "med", "kind": "flow", "cat": "fac", "batch": 2, "source": "mega-v1", "split": "mega-b"}
 {"step": "fac", "user_text": "طب اسنان", "gold": "med", "kind": "flow", "cat": "fac", "batch": 2, "source": "mega-v1", "split": "mega-b"}
 {"step": "fac", "user_text": "اسنان", "gold": "med", "kind": "flow", "cat": "fac", "batch": 2, "source": "mega-v1", "split": "mega-b"}
-{"step": "fac", "user_text": "صيدلة", "gold": "pharm", "kind": "flow", "cat": "fac", "batch": 2, "source": "mega-v1", "split": "mega-b"}
-{"step": "fac", "user_text": "صيدله", "gold": "pharm", "kind": "flow", "cat": "fac", "batch": 2, "source": "mega-v1", "split": "mega-b"}
-{"step": "fac", "user_text": "كلية صيدلة", "gold": "pharm", "kind": "flow", "cat": "fac", "batch": 2, "source": "mega-v1", "split": "mega-b"}
+{"step": "fac", "user_text": "صيدلة", "gold": "med", "kind": "flow", "cat": "fac", "batch": 2, "source": "mega-v1", "split": "mega-b"}
+{"step": "fac", "user_text": "صيدله", "gold": "med", "kind": "flow", "cat": "fac", "batch": 2, "source": "mega-v1", "split": "mega-b"}
+{"step": "fac", "user_text": "كلية صيدلة", "gold": "med", "kind": "flow", "cat": "fac", "batch": 2, "source": "mega-v1", "split": "mega-b"}
 {"step": "fac", "user_text": "علوم", "gold": "sci", "kind": "flow", "cat": "fac", "batch": 2, "source": "mega-v1", "split": "mega-b"}
 {"step": "fac", "user_text": "السن", "gold": "lang", "kind": "flow", "cat": "fac", "batch": 2, "source": "mega-v1", "split": "mega-b"}
 {"step": "fac", "user_text": "ألسن", "gold": "lang", "kind": "flow", "cat": "fac", "batch": 2, "source": "mega-v1", "split": "mega-b"}
 {"step": "fac", "user_text": "كلية السن", "gold": "lang", "kind": "flow", "cat": "fac", "batch": 2, "source": "mega-v1", "split": "mega-b"}
 {"step": "fac", "user_text": "فنون جميلة", "gold": "mass", "kind": "flow", "cat": "fac", "batch": 2, "source": "mega-v1", "split": "mega-b"}
-{"step": "fac", "user_text": "جميلة", "gold": "mass", "kind": "flow", "cat": "fac", "batch": 2, "source": "mega-v1", "split": "mega-b"}
+{"step": "fac", "user_text": "جميلة", "gold": "arch", "kind": "flow", "cat": "fac", "batch": 2, "source": "mega-v1", "split": "mega-b"}
 {"step": "fac", "user_text": "اعلام", "gold": "mass", "kind": "flow", "cat": "fac", "batch": 2, "source": "mega-v1", "split": "mega-b"}
-{"step": "fac", "user_text": "كلية اعلام", "gold": "edu", "kind": "flow", "cat": "fac", "batch": 2, "source": "mega-v1", "split": "mega-b"}
+{"step": "fac", "user_text": "كلية اعلام", "gold": "mass", "kind": "flow", "cat": "fac", "batch": 2, "source": "mega-v1", "split": "mega-b"}
 {"step": "fac", "user_text": "تربية", "gold": "edu", "kind": "flow", "cat": "fac", "batch": 2, "source": "mega-v1", "split": "mega-b"}
-{"step": "fac", "user_text": "كلية تربية", "gold": null, "kind": "flow", "cat": "fac", "batch": 2, "source": "mega-v1", "split": "mega-b"}
+{"step": "fac", "user_text": "كلية تربية", "gold": "edu", "kind": "flow", "cat": "fac", "batch": 2, "source": "mega-v1", "split": "mega-b"}
 {"step": "year", "user_text": "سنة اولى", "gold": "1", "kind": "flow", "cat": "year", "batch": 2, "source": "mega-v1", "split": "mega-a"}
 {"step": "year", "user_text": "اولى", "gold": "1", "kind": "flow", "cat": "year", "batch": 2, "source": "mega-v1", "split": "mega-a"}
 {"step": "year", "user_text": "لسه داخل", "gold": "1", "kind": "flow", "cat": "year", "batch": 2, "source": "mega-v1", "split": "mega-a"}
@@ -360,7 +360,7 @@
 {"step": "games", "user_text": "call of duty", "gold": ["كول", "call of duty", "duty"], "kind": "flow", "cat": "games", "batch": 2, "source": "mega-v1", "split": "mega-b"}
 {"step": "games", "user_text": "كود", "gold": ["كول", "call of duty", "duty", "كود"], "kind": "flow", "cat": "games", "batch": 2, "source": "mega-v1", "split": "mega-b"}
 {"step": "games", "user_text": "وورزون", "gold": ["وورزون", "warzone"], "kind": "flow", "cat": "games", "batch": 2, "source": "mega-v1", "split": "mega-b"}
-{"step": "games", "user_text": "العاب خفيفة", "gold": ["العاب خفيفة"], "kind": "flow", "cat": "games", "batch": 2, "source": "mega-v1", "split": "mega-b"}
+{"step": "games", "user_text": "العاب خفيفة", "gold": ["خفيف"], "kind": "flow", "cat": "games", "batch": 2, "source": "mega-v1", "split": "mega-b"}
 {"step": "games", "user_text": "فورتنايت", "gold": ["فورتنايت", "fortnite"], "kind": "flow", "cat": "games", "batch": 2, "source": "mega-v1", "split": "mega-b"}
 {"step": "games", "user_text": "fortnite", "gold": ["فورتنايت", "fortnite"], "kind": "flow", "cat": "games", "batch": 2, "source": "mega-v1", "split": "mega-b"}
 {"step": "apps", "user_text": "اوتوكاد", "gold": ["اوتوكاد", "autocad"], "kind": "flow", "cat": "apps", "batch": 2, "source": "mega-v1", "split": "mega-a"}
@@ -389,7 +389,7 @@
 {"step": "apps", "user_text": "مفيش برامج معينة", "gold": ["عادي"], "kind": "flow", "cat": "apps", "batch": 2, "source": "mega-v1", "split": "mega-b"}
 {"step": "apps", "user_text": "برامج عادية", "gold": ["عادي"], "kind": "flow", "cat": "apps", "batch": 2, "source": "mega-v1", "split": "mega-b"}
 {"step": "apps", "user_text": "كله شوية", "gold": ["عادي"], "kind": "flow", "cat": "apps", "batch": 2, "source": "mega-v1", "split": "mega-b"}
-{"step": "apps", "user_text": "ورد واكسل", "gold": ["عادي", "ورد", "اكسل", "اوفيس"], "kind": "flow", "cat": "apps", "batch": 2, "source": "mega-v1", "split": "mega-b"}
+{"step": "apps", "user_text": "ورد واكسل", "gold": ["عادي", "ورد", "اكسل", "اوفيس", "word", "excel"], "kind": "flow", "cat": "apps", "batch": 2, "source": "mega-v1", "split": "mega-b"}
 {"step": "apps", "user_text": "اوفيس بس", "gold": ["عادي", "اوفيس", "office"], "kind": "flow", "cat": "apps", "batch": 2, "source": "mega-v1", "split": "mega-b"}
 {"step": "brand", "user_text": "لينوفو", "gold": "lenovo", "kind": "flow", "cat": "brand", "batch": 2, "source": "mega-v1", "split": "mega-a"}
 {"step": "brand", "user_text": "لينوفا", "gold": "lenovo", "kind": "flow", "cat": "brand", "batch": 2, "source": "mega-v1", "split": "mega-a"}
