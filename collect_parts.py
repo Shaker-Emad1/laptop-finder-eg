@@ -41,7 +41,11 @@ def shop(r):
         for p in ps:
             c=cat(p["title"],p.get("product_type",""))
             if not c or c=="laptop": continue
-            v=p["variants"][0]
+            vs=p["variants"];av=[x for x in vs if x.get("available")]
+            def _pv(x):
+                try: return float(x["price"])
+                except: return 1e12
+            v=min(av,key=_pv) if av else min(vs,key=_pv)
             try: pr=float(v["price"])
             except: continue
             if pr<100: continue

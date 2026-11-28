@@ -53,7 +53,11 @@ def shop(r):
         except: break
         if not ps: break
         for p in ps:
-            v=p["variants"][0]
+            vs=p["variants"];av=[x for x in vs if x.get("available")]
+            def _pv(x):
+                try: return float(x["price"])
+                except: return 1e12
+            v=min(av,key=_pv) if av else min(vs,key=_pv)  # cheapest AVAILABLE variant; if none available the item is marked out of stock
             try: pr=float(v["price"])
             except: pr=0
             tags=" ".join(p["tags"]) if isinstance(p.get("tags"),list) else str(p.get("tags",""))

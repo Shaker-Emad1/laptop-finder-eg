@@ -39,7 +39,7 @@ def group(items,keyf):
         v.sort(key=lambda z:(z.get('ns',0),z['p']));f=v[0]
         seen=set();offers=[]
         for z in v:
-            kk=(z['s'],z['p'],z.get('ns',0))
+            kk=z['s']  # one offer per store per product (list is sorted in-stock first, then cheapest)
             if kk in seen:continue
             seen.add(kk);offers.append({'s':z['s'],'u':z['u'],'p':z['p'],'o':z['o'],**({'ns':1} if z.get('ns') else {})})
         out.append({'id':hashlib.md5(k.encode()).hexdigest()[:10],'t':f['t'],'im':next((z['im'] for z in v if z['im']),''),'k':f['k'],'b':f['b'],'a':f.get('a',{}),'of':offers[:8],'n':len(offers),**({'na':1} if all(z.get('ns') for z in v) else {})})
