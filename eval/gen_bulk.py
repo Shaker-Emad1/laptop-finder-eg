@@ -5,7 +5,7 @@ Row extras: gen (authored|typo|dataqa), typo (list of mutation classes or []), b
 import json, sys, random, re
 sys.path.insert(0, "eval")
 from typo import typo
-import corpus5, dataqa
+import corpus5, corpus6, dataqa
 
 BASE = [json.loads(l) for l in open("chat/mega1000.jsonl", encoding="utf-8")]
 BASE = [r for r in BASE if r["batch"] < 5]
@@ -91,13 +91,81 @@ def stage5(rows):
         add(rows, r)
     return len(rows) - n0
 
+def stage6(rows):
+    n0 = len(rows)
+    def G(g):
+        return json.loads(g) if isinstance(g, str) and g.startswith("[") else g
+    for i, (step, text, gold) in enumerate(corpus6.FLOW6):
+        add(rows, {"step": step, "user_text": text, "gold": G(gold), "kind": "flow", "cat": step,
+                   "batch": 6, "source": "mega-v2", "split": "mega-a" if i % 2 == 0 else "mega-b", "gen": "authored", "typo": []})
+    fi = 0
+    for cat, lines in corpus6.FREE6.items():
+        for t in lines:
+            fi += 1
+            add(rows, {"step": "use", "user_text": t, "gold": None, "kind": "free", "cat": cat,
+                       "batch": 6, "source": "mega-v2", "split": "mega-a" if fi % 2 else "mega-b", "gen": "authored", "typo": []})
+    mi = 0
+    for t, exp in corpus6.MISC6["smx"]:
+        mi += 1
+        add(rows, {"step": "smx", "user_text": t, "gold": None, "kind": "smx", "cat": "smx", "expect": exp,
+                   "batch": 6, "source": "mega-v2", "split": "mega-a" if mi % 2 else "mega-b", "gen": "authored", "typo": []})
+    for t, kw in corpus6.MISC6["techqa"]:
+        mi += 1
+        add(rows, {"step": "techqa", "user_text": t, "gold": None, "kind": "techqa", "cat": "techqa", "expect": kw,
+                   "batch": 6, "source": "mega-v2", "split": "mega-a" if mi % 2 else "mega-b", "gen": "authored", "typo": []})
+    for t, sub in corpus6.MISC6["search"]:
+        mi += 1
+        add(rows, {"step": "search", "user_text": t, "gold": None, "kind": "search", "cat": "search",
+                   "batch": 6, "source": "mega-v2", "split": "mega-a" if mi % 2 else "mega-b", "gen": "authored", "typo": []})
+    for t in corpus6.MISC6["unclear"]:
+        mi += 1
+        add(rows, {"step": "use", "user_text": t, "gold": None, "kind": "unclear", "cat": "unclear",
+                   "batch": 6, "source": "mega-v2", "split": "mega-a" if mi % 2 else "mega-b", "gen": "authored", "typo": []})
+    for r in dataqa.build(seed=23):
+        r = dict(r); r["batch"] = 6; r["cat"] = "d6_" + r["cat"]
+        add(rows, r)
+    kinds = ["kb", "drop", "double", "swap", "hamza", "ya", "ta", "elong", "auto", "space", "franco"]
+    a5 = [r for r in rows if r["batch"] == 5 and r.get("gen") == "authored" and len(r["user_text"]) >= 6]
+    for i, b in enumerate(a5):
+        k = kinds[(i + 4) % len(kinds)]
+        t = typo(b["user_text"], 60000 + i, [k])
+        add(rows, {"step": b["step"], "user_text": t, "gold": b["gold"], "kind": b["kind"], "cat": "typo6_" + b["cat"],
+                   "batch": 6, "source": "mega-v2", "split": b["split"], "gen": "typo", "typo": [k], "base": b["user_text"], **({"expect": b["expect"]} if b.get("expect") else {})})
+    for i, b in enumerate(a5):
+        k1 = kinds[(i + 7) % len(kinds)]; k2 = kinds[(i + 9) % len(kinds)]
+        if k1 == k2: k2 = kinds[(i + 10) % len(kinds)]
+        t = typo(b["user_text"], 70000 + i, [k1, k2])
+        add(rows, {"step": b["step"], "user_text": t, "gold": b["gold"], "kind": b["kind"], "cat": "typo6b_" + b["cat"],
+                   "batch": 6, "source": "mega-v2", "split": b["split"], "gen": "typo", "typo": [k1, k2], "base": b["user_text"], **({"expect": b["expect"]} if b.get("expect") else {})})
+    flow = [r for r in BASE if r["kind"] == "flow" and len(r["user_text"]) >= 8]
+    for i, b in enumerate(flow):
+        if len(rows) >= 3500: break
+        k1 = kinds[(i + 2) % len(kinds)]; k2 = kinds[(i + 6) % len(kinds)]
+        if k1 == k2: k2 = kinds[(i + 8) % len(kinds)]
+        t = typo(b["user_text"], 80000 + i, [k1, k2])
+        add(rows, {"step": b["step"], "user_text": t, "gold": b["gold"], "kind": b["kind"], "cat": "typo6c_" + b["cat"],
+                   "batch": 6, "source": "mega-v2", "split": b["split"], "gen": "typo", "typo": [k1, k2], "base": b["user_text"]})
+    for pz in range(3, 7):
+        if len(rows) >= 3500: break
+        for i, b in enumerate(a5):
+            if len(rows) >= 3500: break
+            k1 = kinds[(i + pz) % len(kinds)]; k2 = kinds[(i + pz + 3) % len(kinds)]
+            if k1 == k2: k2 = kinds[(i + pz + 5) % len(kinds)]
+            t = typo(b["user_text"], 90000 + pz * 1000 + i, [k1, k2] if pz % 2 else [k1])
+            add(rows, {"step": b["step"], "user_text": t, "gold": b["gold"], "kind": b["kind"],
+                       "cat": "typo6p%d_" % pz + b["cat"], "batch": 6, "source": "mega-v2",
+                       "split": b["split"], "gen": "typo", "typo": [k1, k2] if pz % 2 else [k1], "base": b["user_text"], **({"expect": b["expect"]} if b.get("expect") else {})})
+    return len(rows) - n0
+
 rows = list(BASE)
 c5 = stage5(rows)
 print("stage5 added", c5, "total", len(rows))
+c6 = stage6(rows)
+print("stage6 added", c6, "total", len(rows))
 with open("chat/mega1000.jsonl", "w", encoding="utf-8") as f:
     for r in rows:
         f.write(json.dumps(r, ensure_ascii=False) + "\n")
 import collections
 print(collections.Counter(r["batch"] for r in rows))
-print("kinds:", collections.Counter(r["kind"] for r in rows if r["batch"] == 5))
+print("kinds:", collections.Counter(r["kind"] for r in rows if r["batch"] in (5,6)))
 print("typo rows:", sum(1 for r in rows if r.get("typo")))

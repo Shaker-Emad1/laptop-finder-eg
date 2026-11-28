@@ -53,7 +53,7 @@ def check(r, j):
         return bool(j.get("unclear")) or not p.get(step)
     if kind == "smx":
         rep = j.get("reply") or ""
-        return bool(j.get("side") or j.get("reply")) and bool(re.search(r["expect"], rep))
+        return bool(j.get("side") or j.get("reply")) and bool(re.search(r.get("expect") or ".", rep))
     if kind == "search":
         rep = j.get("reply") or ""
         return len(j.get("picks") or []) >= 1 or bool(re.search("لقيت|مفيش|مالقيتش|دورت", rep))
