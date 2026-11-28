@@ -1,7 +1,7 @@
 [
  {
   "domain": "2c.com.eg",
-  "base": "https://2c.com.eg",
+  "base": "https://www.2c.com.eg",
   "home": 200,
   "plat": "other",
   "sm": [
@@ -160,8 +160,8 @@
   "home": 200,
   "plat": "woocommerce",
   "sm": [],
-  "method": "woo_feed",
-  "n": 9
+  "method": "woo_feed+jsonld",
+  "n": 0
  },
  {
   "domain": "blackmint.me",
@@ -228,12 +228,9 @@
  },
  {
   "domain": "codex-grp.com",
-  "base": "https://codex-grp.com",
-  "home": 200,
-  "plat": "woocommerce",
-  "sm": [],
-  "method": "woo_feed+jsonld",
-  "n": 0
+  "base": "https://www.codex-grp.com",
+  "home": 0,
+  "plat": "unreachable"
  },
  {
   "domain": "compumarts.com",
@@ -244,7 +241,7 @@
    "https://www.compumarts.com/sitemap.xml"
   ],
   "method": "shopify_feed",
-  "n": 444
+  "n": 441
  },
  {
   "domain": "computecheg.com",
@@ -547,9 +544,7 @@
   "base": "https://iklinikstores.com",
   "home": 200,
   "plat": "other",
-  "sm": [
-   "https://iklinikstores.com/sitemap.xml"
-  ],
+  "sm": [],
   "method": "jsonld",
   "n": 0
  },
@@ -596,12 +591,10 @@
   "domain": "itmarket.eg",
   "base": "https://itmarket.eg",
   "home": 200,
-  "plat": "woocommerce",
-  "sm": [
-   "https://www.itmarket.eg/sitemap_index.xml"
-  ],
-  "method": "woo_feed",
-  "n": 4
+  "plat": "other",
+  "sm": [],
+  "method": "jsonld",
+  "n": 0
  },
  {
   "domain": "itshop-eg.com",
@@ -837,7 +830,7 @@
   "domain": "nileshopper.com",
   "base": "https://nileshopper.com",
   "home": 200,
-  "plat": "woocommerce",
+  "plat": "shopify",
   "sm": [
    "https://nileshopper.com/sitemap.xml",
    "https://nileshopper.com/products/sitemap/1.xml",
@@ -845,7 +838,7 @@
    "https://nileshopper.com/products/sitemap/3.xml",
    "https://nileshopper.com/products/sitemap/4.xml"
   ],
-  "method": "woo_feed+jsonld",
+  "method": "shopify_feed+jsonld",
   "n": 0
  },
  {
@@ -905,7 +898,7 @@
    "https://priceteq.com/pt-sitemap.xml"
   ],
   "method": "jsonld",
-  "n": 0
+  "n": 9
  },
  {
   "domain": "prieq.com",
@@ -1259,7 +1252,7 @@
    "https://www.vista-store.com/sitemap.xml"
   ],
   "method": "jsonld",
-  "n": 4
+  "n": 6
  },
  {
   "domain": "wb.com.eg",
@@ -1267,8 +1260,8 @@
   "home": 200,
   "plat": "woocommerce",
   "sm": [],
-  "method": "woo_feed",
-  "n": 9
+  "method": "woo_feed+jsonld",
+  "n": 0
  },
  {
   "domain": "yas-eg.com",
@@ -1295,9 +1288,14 @@
  },
  {
   "domain": "zasshope.com",
-  "base": "https://www.zasshope.com",
-  "home": 0,
-  "plat": "unreachable"
+  "base": "https://zasshope.com",
+  "home": 200,
+  "plat": "other",
+  "sm": [
+   "/sitemap.xml"
+  ],
+  "method": "jsonld",
+  "n": 0
  },
  {
   "domain": "zonetecheg.com",
