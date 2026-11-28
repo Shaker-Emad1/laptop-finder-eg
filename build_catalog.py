@@ -125,7 +125,7 @@ def _chipfix(g):
 for g in out['phone']:_chipfix(g)
 upd=re.search(r'parts_(.*)\.csv',src).group(1)
 for k,v in out.items():
-    if k=='acc':v=sorted(v,key=lambda g:-g['n'])[:9000]
+    if k=='acc':v=sorted(v,key=lambda g:-g['n'])[:14000]
     elif k=='spare':v=[g for g in v][:6000]
     json.dump({'updated':upd,'items':v},open(f'site/cat_{k}.json','w'),ensure_ascii=False,separators=(',',':'))
     print(k,len(v),'groups; multi-store:',sum(1 for g in v if g['n']>1))
