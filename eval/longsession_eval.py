@@ -1,7 +1,7 @@
 """Context/compaction eval: 60-turn sessions. The profile is the compacted session memory; it must stay bounded, keep early facts, never fall back. Usage: longsession_eval.py URL"""
 import sys, json, re, urllib.request, random
 U = (sys.argv[1] if len(sys.argv) > 1 else "https://laptop-finder-eg.pages.dev") + "/api/chat"
-H = {"content-type": "application/json", "user-agent": "Mozilla/5.0 long-eval"}
+H = {"content-type": "application/json", "x-eval-key": open(__import__("os").path.join(__import__("os").path.dirname(__file__),"_evalkey.txt")).read().strip(), "user-agent": "Mozilla/5.0 long-eval"}
 FB = re.compile(r"مفهمتش|مش فاهم|sorry")
 def post(b):
     for _ in range(3):

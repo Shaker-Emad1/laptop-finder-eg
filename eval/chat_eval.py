@@ -7,7 +7,7 @@ import os
 MODELX=os.environ.get("MODELX")
 def call(b):
     if MODELX: b=dict(b,model=MODELX)
-    r=urllib.request.Request(U,json.dumps(b).encode(),{"content-type":"application/json","user-agent":"Mozilla/5.0 eval"})
+    r=urllib.request.Request(U,json.dumps(b).encode(),{"content-type":"application/json","x-eval-key": open(__import__("os").path.join(__import__("os").path.dirname(__file__),"_evalkey.txt")).read().strip(), "user-agent":"Mozilla/5.0 eval"})
     for i in range(3):
         try:return json.load(urllib.request.urlopen(r,timeout=90))
         except Exception as e: time.sleep(2)

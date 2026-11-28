@@ -2,7 +2,7 @@
 import sys, json, re, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 U = (sys.argv[1] if len(sys.argv) > 1 else "https://laptop-finder-eg.pages.dev") + "/api/chat"
-H = {"content-type": "application/json", "user-agent": "Mozilla/5.0 scope-eval"}
+H = {"content-type": "application/json", "x-eval-key": open(__import__("os").path.join(__import__("os").path.dirname(__file__),"_evalkey.txt")).read().strip(), "user-agent": "Mozilla/5.0 scope-eval"}
 def post(b):
     for _ in range(3):
         try: return json.load(urllib.request.urlopen(urllib.request.Request(U, json.dumps(b).encode(), H), timeout=60))

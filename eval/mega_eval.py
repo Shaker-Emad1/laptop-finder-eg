@@ -32,7 +32,7 @@ PROFILES = {"use": {"name": "x"}, "fac": {"name": "x", "use": "student"}, "year"
 SMXSTEP = "use"
 
 def call(b):
-    req = urllib.request.Request(U, json.dumps(b).encode(), {"content-type": "application/json", "user-agent": "Mozilla/5.0 mega-eval"})
+    req = urllib.request.Request(U, json.dumps(b).encode(), {"content-type": "application/json", "x-eval-key": open(__import__("os").path.join(__import__("os").path.dirname(__file__),"_evalkey.txt")).read().strip(), "user-agent": "Mozilla/5.0 mega-eval"})
     for i in range(3):
         try: return json.load(urllib.request.urlopen(req, timeout=90))
         except Exception: time.sleep(1.5)

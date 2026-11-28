@@ -24,7 +24,7 @@ P = {
 STEPS = ["use", "use", "budget", "brand"]
 
 def call(b):
-    r = urllib.request.Request(BASE, json.dumps(b).encode(), {"content-type": "application/json", "user-agent": "Mozilla/5.0 persona-eval"})
+    r = urllib.request.Request(BASE, json.dumps(b).encode(), {"content-type": "application/json", "x-eval-key": open(__import__("os").path.join(__import__("os").path.dirname(__file__),"_evalkey.txt")).read().strip(), "user-agent": "Mozilla/5.0 persona-eval"})
     return json.load(urllib.request.urlopen(r, timeout=90))
 
 def prof_for(step, text):
