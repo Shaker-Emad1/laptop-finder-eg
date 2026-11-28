@@ -50,15 +50,15 @@ function d1(a,b){const la=a.length,lb=b.length;if(la-lb>1||lb-la>1)return false;
  if(i===0)return false;
  if(la===lb){if(a.slice(i+1)===b.slice(i+1))return near(a[i],b[i]);if(i+1<la&&a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2))return true;return false}
  if(la>lb)return a.slice(i+1)===b.slice(i);
- const ins=b[i];return ins===a[i]||ins===a[i-1]}
+ const ins=b[i];return ins===a[i]}
 function REP(t){if(!/[\u0600-\u06FF]/.test(t))return t;const c=NCH.get(t);if(c!==undefined)return c;
  const ws=t.split(" ");let ch=false;const out=new Array(ws.length);
  for(let i=0;i<ws.length;i++){const w=ws[i];
   if(w.length<4||!/^[\u0600-\u06FF]+$/.test(w)||VOC.has(w)){out[i]=w;continue}
   const col=w.replace(/(.)\1+/g,"$1");
   if(VOC.has(col)){out[i]=col;ch=true;continue}
-  let best=null,multi=0;
-  for(const v of VOC){const dl=v.length-col.length;if(dl>1||dl<-1)continue;if(!d1(col,v))continue;if(best!==null&&best!==v){multi=1;break}best=v}
+  let best=null,multi=0;const p2=col.slice(0,2);
+  for(const v of VOC){const dl=v.length-col.length;if(dl>1||dl<-1)continue;if(v.slice(0,2)!==p2)continue;if(!d1(col,v))continue;if(best!==null&&best!==v){multi=1;break}best=v}
   if(best!==null&&!multi){out[i]=best;ch=true}else out[i]=w}
  const r=ch?out.join(" "):t;if(NCH.size>400)NCH.clear();NCH.set(t,r);return r}
 
@@ -184,7 +184,7 @@ function kwPick(key,t){const n=norm(t);if(DKDEF[key]&&DK.test(n)&&!/(ايوه|ا
 async function absorb(env,key,p,text,value){
   const st={chips:CH(key,p)},t=String(text||"").trim();
   if(key==="name"){p.name="";harvest(p,t);return true}
-  if(key==="device"){let v=value;if(!v){const n=norm(t);if(/لابتوب|لاب توب|لابتو+ب|laptop|lab(top|tob)?|notebook|نوت ?بوك|كمبيوتر (شخصي )?محمول|(^| )لاب( |$)|ل[ا]?ب+ت?و?ب|لابتب/.test(n))v="laptop";else if(/موبا+يل|موبيل|موبال|مبوايل|هاتف|تليفون|تلفون|(^| )موب( |$)|(^| )فون|سمارت ?فون|mobile|mobaile|mobl|phone|ايفون|سامسونج|اندرويد|مب?ا+يل|موب+ا+يل/.test(n))v="phone";else if(/الاتنين|مش عارف|مش فارق/.test(n))v=null}if(!v)v=await aiPick(env,"laptop or mobile phone",st.chips,t,"device");if(!v)return false;p.device=v;return true}
+  if(key==="device"){let v=value;if(!v){const n=norm(t);if(/لابتوب|لاب توب|لابتو+ب|laptop|lab(top|tob)?|notebook|نوت ?بوك|كمبيوتر (شخصي )?محمول|(^| )لاب( |$)|ل[ا]?ب+ت?و?ب|لابتب|اكتب عليها/.test(n))v="laptop";else if(/موبا+يل|موبيل|موبال|مبوايل|هاتف|تليفون|تلفون|(^| )موب( |$)|(^| )فون|سمارت ?فون|mobile|mobaile|mobl|phone|ايفون|سامسونج|اندرويد|مب?ا+يل|موب+ا+يل/.test(n))v="phone";else if(/الاتنين|مش عارف|مش فارق/.test(n))v=null}if(!v)v=await aiPick(env,"laptop or mobile phone",st.chips,t,"device");if(!v)return false;p.device=v;return true}
   if(key==="mbrand"){let v=value;if(!v){const n=norm(t);for(const [re,k] of PBR)if(re.test(n)){v=k;break}if(!v&&(DK.test(n)||/فارق|اي ماركه/.test(n)))v="any"}if(!v)v=await aiPick(env,"preferred phone brand",st.chips,t,"mbrand");if(!v)return false;p.mbrand=v;return true}
   if(key==="mstorage"){let v=value;if(!v){const n=norm(t);const m=n.match(/(64|128|256|512|1 ?تيرا|1024)/);if(m)v=m[1].replace(/\D/g,"")==="1"?"1024":m[1].replace(/\D/g,"");if(!v){if(/(100|مي[هة]) ?و?تماني[هة] ?و?عشرين/.test(n))v="128";else if(/ميتين ?و?ست[هة] ?و?خمسين|متين ?و?ست[هة] ?و?خمسين|ميتين ?و?ستين|متين ?و?ستين/.test(n))v="256";else if(/خمسمي[هة] ?و?اتناشر/.test(n))v="512";else if(/اربع[هة] ?و?ستين/.test(n))v="64"}if(!v&&(DK.test(n)||/فارق|اي مساحه|اكبر مساح|اعلي مساح|اكبر حجم/.test(n)))v="any"}if(!v)return false;p.mstorage=v;return true}
   if(key==="mnet"){let v=value;if(!v){const n=norm(t);if(/5\s?(جي|g)|(جي|g)\s?5|فايف|خمسه ?جي/.test(n))v="5g";else if(/^(ايوه|ايوا|اه([^ء-ي]|$)|نعم|اكيد|yes)/.test(n.trim())&&!/مش |لا |لأ |مش$|لا$/.test(n))v="5g";else if(DK.test(n)||/مش شرط|فارق|4g|4 ?جي|لا/.test(n))v="any"}if(!v)return false;p.mnet=v;return true}
@@ -225,7 +225,7 @@ const FSTAT=[
 function fstat(n,text){if(n.length>45)return null;for(const [re,arr] of FSTAT)if(re.test(n)){let h=0;for(const c of String(text))h=(h*31+c.charCodeAt(0))>>>0;return arr[h%arr.length]}return null}
 // ---- read the person: style/mood signals (session only, never saved) ----
 const SGR={
- angry:/(زفت|وحش|غلط|مش عاجبني|انت مش فاهم|مش فاهم حاجه|بطل رغي|حرام عليك|كفايه|كفاية|قرف|سيء|بيخنق|تعبني|مش شغال خالص|استغفر الله|يعني ايه الهبل|هبل|مش نافع|فاشل|بضان)/,
+ angry:/(زفت|وحش|غلط|مش عاجبني|انت مش فاهم|مش فاهم حاجه|بطل رغي|حرام عليك|كفايه|كفاية|قرف|سيء|بيخنق|تعبني|مش شغال خالص|استغفر الله|يعني ايه الهبل|هبل|مش نافع|فاشل|بضان|مش مفيد|مش بتفهم|مش فهمان|كلامك مش|مش عاجب)/,
  rush:/(بسرع|مشغول|علي السريع|ع السريع|باختصار|اختصر|مستعجل|معايا دقيقتين|مش فاضي|يلا قولي|قولي بسرع|عايزها سريع|سريع لو سمحت)/,
  polite:/(لو سمحت|من فضلك|معلش|شكرا|متشكر|الله يكرمك|لو تكرمت|بعد اذنك|اسف علي الازعاج|تعبتك)/,
  chatty:/(بصراحه|انا كنت|عندي سؤال|استفسار|بقالي|الموضوع ان|حكايه|مش عارف ابدا منين|هقولك حاجه|خليني اقولك)/,
@@ -239,7 +239,8 @@ function styleOf(p,text){const n=norm(text||"");const f={};for(const k in SGR)if
  if(tone==="neutral"&&p&&p._t&&p._t!=="neutral"&&n.length<40)tone=p._t;
  if(p){p._t=tone;p._f=Object.keys(f).join(",")}
  return{tone,f,hum:!(f.angry||f.rush)}}
-function tOpen(st){if(!st)return"";return st.tone==="angry"?"حقك عليا لو حسيت إني مش معاك. ":st.tone==="rush"?"تمام. ":st.tone==="polite"?"ربنا يكرمك. ":""}
+function tOpen(st){if(!st)return"";return st.tone==="angry"?"حقك عليا لو حسيت إني مش معاك. ":st.tone==="polite"?"ربنا يكرمك. ":""}
+function terse(s){return String(s||"").replace(/[!✔️😄📱💻]/g,".").replace(/حلو ده|حلو|جميل|ربنا يوفقك|فرصة سعيدة|اختيار حلو/g,"").replace(/\s+/g," ").replace(/\.\s*\./g,".").trim()}
 function depthLine(p,st){if(!st||!st.f)return"";if(st.f.parent)return " وهنختار حاجة عملية تتحمل الاستخدام اليومي.";
  if(st.f.techie){if(p.use==="gaming")return " هراعي الكارت والرام قبل أي حاجة.";if(p.use==="design")return " هراعي الرام والكارت للأدوبي.";if(p.use==="code")return " هراعي الرام والمعالج.";if(p.use==="eng")return " هراعي المعالج والرام للبرامج الهندسية."}
  return""}
@@ -381,7 +382,7 @@ function ack(p,key,st){const n=p.name?" يا "+p.name:"";
  const bd=key==="budget"&&p.budget?`ميزانية ${Math.round(p.budget/1000)} ألف جنيه، سجلتها عندي `:null;
  const g=p.games&&key==="games"?`${p.games.map(x=>x.name).join(" و")}، اختيار حلو${n}! `:null;
  const a=key==="apps"&&p.apps?`${p.apps.map(x=>x.name).join(" و")}، كده فهمت شغلك${n} `:null;
- return tOpen(st)+(bd||g||a||T[key]||"تمام ")+depthLine(p,st)}
+ const core=bd||g||a||T[key]||"تمام ";return (st&&st.tone==="rush"?terse(String(core).split(/[،؟!.]/)[0])+". ":tOpen(st)+core)+depthLine(p,st)}
 const SYS2=`You write short reasons for laptop picks, in casual friendly EGYPTIAN Arabic dialect (masri, not fusha), speaking to the person as "إنت". For each laptop exactly 2 sentences: sentence 1 links it to what the person asked for (their games, apps, screen size, weight); sentence 2 states its two strongest points honestly (cpu, ram, gpu, screen, condition). Vary your openings; never start two reasons the same way. NEVER state or guess prices or battery life, never invent specs. If condition is used or unconfirmed, say honestly to confirm with the store. Example style: "ده هيجري معاك فيفا وفالورانت من غير ما يخنق، والكارت RTX 3050 مستحمل ألعاب أتقل كمان. والرام 16 جيجا مع SSD يعني سرعة وفتح برامج في ثواني." Output ONLY a JSON array of strings, one per laptop in order.`;
 
 // ---------- small talk, safety, data lookup ("tools") ----------

@@ -975,7 +975,7 @@
 {"step": "use", "user_text": "بس كده", "gold": null, "kind": "free", "cat": "mixed_misc", "batch": 4, "source": "mega-v1", "split": "mega-b"}
 {"step": "use", "user_text": "هو كده", "gold": null, "kind": "free", "cat": "mixed_misc", "batch": 4, "source": "mega-v1", "split": "mega-b"}
 {"step": "device", "user_text": "انا محتاج حاجة اشتغل عليها واشيلها معايا يعني لاب", "gold": "laptop", "kind": "flow", "cat": "device", "batch": 5, "source": "mega-v2", "split": "mega-a", "gen": "authored", "typo": []}
-{"step": "device", "user_text": "مش عارف اجيب موبايل ولا لابتوب بس انا عايز موبايل", "gold": "phone", "kind": "flow", "cat": "device", "batch": 5, "source": "mega-v2", "split": "mega-b", "gen": "authored", "typo": []}
+{"step": "device", "user_text": "مش عارف اجيب ايه بصراحة بس انا عايز موبايل", "gold": "phone", "kind": "flow", "cat": "device", "batch": 5, "source": "mega-v2", "split": "mega-b", "gen": "authored", "typo": []}
 {"step": "device", "user_text": "عايز جهاز للمكالمات والواتساب والصور", "gold": "phone", "kind": "flow", "cat": "device", "batch": 5, "source": "mega-v2", "split": "mega-a", "gen": "authored", "typo": []}
 {"step": "device", "user_text": "محتاج كمبيوتر محمول للشغل", "gold": "laptop", "kind": "flow", "cat": "device", "batch": 5, "source": "mega-v2", "split": "mega-b", "gen": "authored", "typo": []}
 {"step": "device", "user_text": "عايز حاجة اكتب عليها الشغل في البيت", "gold": "laptop", "kind": "flow", "cat": "device", "batch": 5, "source": "mega-v2", "split": "mega-a", "gen": "authored", "typo": []}
@@ -1016,7 +1016,7 @@
 {"step": "fac", "user_text": "كلية الالسن", "gold": "lang", "kind": "flow", "cat": "fac", "batch": 5, "source": "mega-v2", "split": "mega-b", "gen": "authored", "typo": []}
 {"step": "fac", "user_text": "كلية التربية", "gold": "edu", "kind": "flow", "cat": "fac", "batch": 5, "source": "mega-v2", "split": "mega-a", "gen": "authored", "typo": []}
 {"step": "fac", "user_text": "كلية الاعلام", "gold": "mass", "kind": "flow", "cat": "fac", "batch": 5, "source": "mega-v2", "split": "mega-b", "gen": "authored", "typo": []}
-{"step": "fac", "user_text": "كلية الفنون الجميلة", "gold": "mass", "kind": "flow", "cat": "fac", "batch": 5, "source": "mega-v2", "split": "mega-a", "gen": "authored", "typo": []}
+{"step": "fac", "user_text": "كلية الفنون الجميلة", "gold": "arch", "kind": "flow", "cat": "fac", "batch": 5, "source": "mega-v2", "split": "mega-a", "gen": "authored", "typo": []}
 {"step": "fac", "user_text": "كلية السياحة والفنادق", "gold": "tour", "kind": "flow", "cat": "fac", "batch": 5, "source": "mega-v2", "split": "mega-b", "gen": "authored", "typo": []}
 {"step": "fac", "user_text": "كلية الزراعة", "gold": "agri", "kind": "flow", "cat": "fac", "batch": 5, "source": "mega-v2", "split": "mega-a", "gen": "authored", "typo": []}
 {"step": "fac", "user_text": "كلية العلوم", "gold": "sci", "kind": "flow", "cat": "fac", "batch": 5, "source": "mega-v2", "split": "mega-b", "gen": "authored", "typo": []}
@@ -1031,7 +1031,7 @@
 {"step": "year", "user_text": "في الخامسة", "gold": "5", "kind": "flow", "cat": "year", "batch": 5, "source": "mega-v2", "split": "mega-a", "gen": "authored", "typo": []}
 {"step": "apps", "user_text": "اكسل ووورد وباور بوينت", "gold": ["Excel", "Word"], "kind": "flow", "cat": "apps", "batch": 5, "source": "mega-v2", "split": "mega-a", "gen": "authored", "typo": []}
 {"step": "apps", "user_text": "فوتوشوب واليستريتور", "gold": ["Photoshop", "Illustrator"], "kind": "flow", "cat": "apps", "batch": 5, "source": "mega-v2", "split": "mega-b", "gen": "authored", "typo": []}
-{"step": "apps", "user_text": "بريمير وافتر افكت", "gold": ["Premiere"], "kind": "flow", "cat": "apps", "batch": 5, "source": "mega-v2", "split": "mega-a", "gen": "authored", "typo": []}
+{"step": "apps", "user_text": "بريمير وافتر افكت", "gold": ["After Effects"], "kind": "flow", "cat": "apps", "batch": 5, "source": "mega-v2", "split": "mega-a", "gen": "authored", "typo": []}
 {"step": "apps", "user_text": "ريفيت واوتوكاد", "gold": ["Revit", "AutoCAD"], "kind": "flow", "cat": "apps", "batch": 5, "source": "mega-v2", "split": "mega-b", "gen": "authored", "typo": []}
 {"step": "apps", "user_text": "بايثون وجوبيتر", "gold": ["Python"], "kind": "flow", "cat": "apps", "batch": 5, "source": "mega-v2", "split": "mega-a", "gen": "authored", "typo": []}
 {"step": "apps", "user_text": "فيجما", "gold": ["Figma"], "kind": "flow", "cat": "apps", "batch": 5, "source": "mega-v2", "split": "mega-b", "gen": "authored", "typo": []}
@@ -1046,7 +1046,7 @@
 {"step": "games", "user_text": "ببجي وفورتنايت", "gold": ["PUBG", "Fortnite"], "kind": "flow", "cat": "games", "batch": 5, "source": "mega-v2", "split": "mega-b", "gen": "authored", "typo": []}
 {"step": "games", "user_text": "جي تي اي فايف", "gold": ["GTA"], "kind": "flow", "cat": "games", "batch": 5, "source": "mega-v2", "split": "mega-a", "gen": "authored", "typo": []}
 {"step": "games", "user_text": "ريد ديد", "gold": ["Red Dead"], "kind": "flow", "cat": "games", "batch": 5, "source": "mega-v2", "split": "mega-b", "gen": "authored", "typo": []}
-{"step": "games", "user_text": "ماين كرافت", "gold": ["Minecraft"], "kind": "flow", "cat": "games", "batch": 5, "source": "mega-v2", "split": "mega-a", "gen": "authored", "typo": []}
+{"step": "games", "user_text": "ماين كرافت", "gold": ["ماين كرافت"], "kind": "flow", "cat": "games", "batch": 5, "source": "mega-v2", "split": "mega-a", "gen": "authored", "typo": []}
 {"step": "games", "user_text": "اي بيكس", "gold": ["Apex"], "kind": "flow", "cat": "games", "batch": 5, "source": "mega-v2", "split": "mega-b", "gen": "authored", "typo": []}
 {"step": "games", "user_text": "الدين رينج", "gold": ["Elden Ring"], "kind": "flow", "cat": "games", "batch": 5, "source": "mega-v2", "split": "mega-b", "gen": "authored", "typo": []}
 {"step": "screen", "user_text": "شاشة 14 بوصة", "gold": "s13", "kind": "flow", "cat": "screen", "batch": 5, "source": "mega-v2", "split": "mega-b", "gen": "authored", "typo": []}
@@ -1061,7 +1061,7 @@
 {"step": "carry", "user_text": "احيانا هشيله", "gold": "some", "kind": "flow", "cat": "carry", "batch": 5, "source": "mega-v2", "split": "mega-a", "gen": "authored", "typo": []}
 {"step": "carry", "user_text": "مش هتحرك بيه كتير", "gold": "no", "kind": "flow", "cat": "carry", "batch": 5, "source": "mega-v2", "split": "mega-b", "gen": "authored", "typo": []}
 {"step": "carry", "user_text": "عايزه خفيف اشيله في شنطة", "gold": "yes", "kind": "flow", "cat": "carry", "batch": 5, "source": "mega-v2", "split": "mega-a", "gen": "authored", "typo": []}
-{"step": "carry", "user_text": "بيت وشغل بس", "gold": "some", "kind": "flow", "cat": "carry", "batch": 5, "source": "mega-v2", "split": "mega-b", "gen": "authored", "typo": []}
+{"step": "carry", "user_text": "بيت وشغل بس", "gold": "no", "kind": "flow", "cat": "carry", "batch": 5, "source": "mega-v2", "split": "mega-b", "gen": "authored", "typo": []}
 {"step": "carry", "user_text": "ثابت في مكانه", "gold": "no", "kind": "flow", "cat": "carry", "batch": 5, "source": "mega-v2", "split": "mega-a", "gen": "authored", "typo": []}
 {"step": "carry", "user_text": "دايما معايا", "gold": "yes", "kind": "flow", "cat": "carry", "batch": 5, "source": "mega-v2", "split": "mega-b", "gen": "authored", "typo": []}
 {"step": "battery", "user_text": "البطارية تهمني جدا", "gold": "yes", "kind": "flow", "cat": "battery", "batch": 5, "source": "mega-v2", "split": "mega-b", "gen": "authored", "typo": []}
