@@ -379,7 +379,7 @@ const INNER={
     }
     const key=b.step&&STEPS[b.step]?b.step:nextStep(p);
     if(b.action==="goto"&&STEPS[b.target]){const t=b.target;delete p[t];if(t==="use"){["fac","year","apps","games","level","ramMin","gpuNeed"].forEach(k=>delete p[k])}if(t==="apps"||t==="games"){["level","ramMin","gpuNeed"].forEach(k=>delete p[k])}if(t==="budget")delete p._bw;const SL={device:"نوع الجهاز",mbrand:"الماركة",mstorage:"التخزين",mnet:"الشبكة",mprio:"الأولوية",mbudget:"الميزانية",use:"الاستخدام",fac:"الكلية",year:"السنة الدراسية",games:"الألعاب",apps:"البرامج",screen:"حجم الشاشة",carry:"الشيل",battery:"البطارية",brand:"الماركة",cond:"الحالة",budget:"الميزانية"};return Response.json({profile:p,reply:"ماشي، نرجع لسؤال "+(SL[t]||t)+".",next:mk(t)})}
-    if(b.start||!key&&!b.step)return Response.json({profile:{},reply:"أهلًا بيك ونورت!  أنا مساعدك هنا، شغلتي أظبطلك أنسب لابتوب أو موبايل على مزاجك وميزانيتك، بأسعار المحلات الحقيقية النهاردة. هسألك كام سؤال سريع على راحتنا، ولو عايز تدور على حاجة معينة على طول اكتبها براحتك.",next:mk("device")});
+    if(b.start||!key&&!b.step)return Response.json({profile:{},reply:"أهلًا بيك ونورت!  أنا مساعد اخترنالك، شغلتي أظبطلك أنسب لابتوب أو موبايل على مزاجك وميزانيتك، بأسعار المحلات الحقيقية النهاردة. هسألك كام سؤال سريع على راحتنا، ولو عايز تدور على حاجة معينة على طول اكتبها براحتك.",next:mk("device")});
     const text=String(b.text||"").slice(0,300);
     {const sd=b.value?null:await sideChat(env,p,text,key,url);if(sd){const nx=mk(key);return Response.json({profile:p,reply:sd.reply,picks:sd.picks||[],side:true,next:nx})}}
     const okk=await absorb(env,key,p,text,b.value);

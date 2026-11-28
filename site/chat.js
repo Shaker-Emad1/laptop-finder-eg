@@ -1,4 +1,4 @@
-/* مساعد اللابتوب والموبايل - chat widget v2. Prices/specs always rendered from data.json, never from the AI. */
+/* مساعد اخترنالك - chat widget v2. Prices/specs always rendered from data.json, never from the AI. */
 (()=>{
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),fmt=n=>Math.round(n).toLocaleString("en-US");
 let CS=null,BUSY=false,RAW=null;
@@ -99,7 +99,7 @@ const CSS=`
 `;
 function shell(){const w=$("#chat");if(!w)return false;
  if(!$("#chatcss")){const st=document.createElement("style");st.id="chatcss";st.textContent=CSS;document.head.appendChild(st)}
- w.innerHTML=`<header><div class="av"><svg class="i" aria-hidden="true"><use href="#i-bot"/></svg></div><div class="ct"><b>مساعد اللابتوب والموبايل</b><small>بسألك شوية أسئلة وبرشحلك الأنسب بأسعار النهاردة</small></div><button class="hb" id="cback" title="رجوع خطوة" style="display:none">↩</button><button class="hb" id="crs" title="ابدأ من جديد">↻</button><button class="hb" id="cx" aria-label="إغلاق">✕</button></header><div class="pbar"><i id="pb"></i></div><div class="pt" id="pt"></div><div class="eds" id="eds"></div><div id="log" class="log"></div><div class="cmps" id="cmps"></div><div class="qc" id="qc"></div><form class="cin" id="cf"><input id="ci" placeholder="اكتب ردك هنا..." autocomplete="off"><button class="btn">ابعت</button></form><div class="sub">الأسعار والمواصفات من المحلات بس، والذكاء الاصطناعي بيفهم كلامك مش بيكتب أسعار. بنحفظ إجاباتك بدون اسمك (90 يوم) عشان نحسّن الشات.</div>`;
+ w.innerHTML=`<header><div class="av"><svg class="i" aria-hidden="true"><use href="#i-bot"/></svg></div><div class="ct"><b>مساعد اخترنالك</b><small>بسألك شوية أسئلة وبرشحلك الأنسب بأسعار النهاردة</small></div><button class="hb" id="cback" title="رجوع خطوة" style="display:none">↩</button><button class="hb" id="crs" title="ابدأ من جديد">↻</button><button class="hb" id="cx" aria-label="إغلاق">✕</button></header><div class="pbar"><i id="pb"></i></div><div class="pt" id="pt"></div><div class="eds" id="eds"></div><div id="log" class="log"></div><div class="cmps" id="cmps"></div><div class="qc" id="qc"></div><form class="cin" id="cf"><input id="ci" placeholder="اكتب ردك هنا..." autocomplete="off"><button class="btn">ابعت</button></form><div class="sub">الأسعار والمواصفات من المحلات بس، والذكاء الاصطناعي بيفهم كلامك مش بيكتب أسعار. بنحفظ إجاباتك بدون اسمك (90 يوم) عشان نحسّن الشات.</div>`;
  $("#cx").onclick=()=>w.classList.remove("open");
  $("#crs").onclick=()=>cRestart(true);
  $("#cback").onclick=()=>goBack();
