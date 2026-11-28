@@ -2,6 +2,8 @@ name: daily-collect
 on:
   schedule:
     - cron: "17 3 * * *"
+    # fallback: GitHub delays scheduled runs, so a second slot raises the chance one lands early in the day
+    - cron: "41 5 * * *"
   workflow_dispatch:
 permissions:
   contents: write
