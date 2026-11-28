@@ -7,13 +7,61 @@ async function getData(env,url){if(DATA&&Date.now()-DATA_AT<300000)return DATA;c
 async function llm(env,messages,max=200,t=0.4){const r=await env.AI.run(env.MODEL||MODEL,{messages,max_tokens:max,temperature:t});const o=r.response!=null?r.response:(r.choices&&r.choices[0]&&r.choices[0].message?r.choices[0].message.content:"");return typeof o==="string"?o:(o==null?"":JSON.stringify(o))}
 const AR="٠١٢٣٤٥٦٧٨٩";
 const FRANCO={"talib":"طالب","talb":"طالب","taleb":"طالب","kolleya":"كليه","kolleyet":"كليه","koleya":"كليه","koleyet":"كليه","kolia":"كليه","handasa":"هندسه","handasah":"هندسه","tegara":"تجاره","tigara":"تجاره","7asabat":"حاسبات","hasabat":"حاسبات","tb":"طب","moza2ra":"مذاكره","mozakra":"مذاكره","mozakera":"مذاكره","laptop":"لابتوب","labtop":"لابتوب","games":"العاب","gaming":"العاب","gamez":"العاب","gamer":"العاب","alf":"الف","alaf":"الف","3ayez":"عايز","3ayz":"عايز","3ayza":"عايزه","ayez":"عايز","3awez":"عايز","3ayez":"عايز","sho8l":"شغل","shoghl":"شغل","shughl":"شغل","sheghl":"شغل","barmaga":"برمجه","bargama":"برمجه","montage":"مونتاج","msh":"مش","mesh":"مش","a3raf":"اعرف","aaraf":"اعرف","gdn":"جدا","gedan":"جدا","geddan":"جدا","ah":"اه","aywa":"ايوه","ayowa":"ايوه","la":"لا","la2":"لا","lenovo":"lenovo","dell":"dell","hp":"hp","mac":"ماك","fe":"في","fi":"في","ana":"","el":"","w":"و","wala":"ولا","kebeer":"كبير","kbeer":"كبير","so3'ayar":"صغير","so8ayar":"صغير","sghir":"صغير","5afeef":"خفيف","khafif":"خفيف","gded":"جديد","gedid":"جديد","mosta3mal":"مستعمل","mosta3mel":"مستعمل","3adi":"عادي","3ady":"عادي","edara":"ادارة","fanon":"فنون","alsun":"السن","tarbeya":"تربيه","e3lam":"اعلام","ma3had":"معهد","ma3hed":"معهد","fany":"فني","fani":"فني","seha":"صحي","se7a":"صحي","m3rafsh":"مش عارف","ma3rfsh":"مش عارف","m3rftsh":"معرفتش","darsa":"دراسه","gam3a":"جامعه","gama3a":"جامعه","sana":"سنه","sanah":"سنه","floos":"فلوس","mablagh":"مبلغ","raye7":"رايح","3alaptop":"","laptop":"لابتوب"};
+// franco/arabizi -> arabic letters (best effort, only used when the result is a known word)
+const FR2=[["th","ث"],["sh","ش"],["kh","خ"],["gh","غ"],["ch","ش"],["3","ع"],["7","ح"],["5","خ"],["2","ق"],["9","ص"],["6","ط"],["8","غ"],["4","غ"],["a","ا"],["b","ب"],["c","ك"],["d","د"],["e","ي"],["f","ف"],["g","ج"],["h","ه"],["i","ي"],["j","ج"],["k","ك"],["l","ل"],["m","م"],["n","ن"],["o","و"],["p","ب"],["q","ق"],["r","ر"],["s","س"],["t","ت"],["u","و"],["v","ف"],["w","و"],["x","كس"],["y","ي"],["z","ز"]];
+function fr2ar(w){let o="";for(let i=0;i<w.length;){let hit=null;for(const [k,v] of FR2){if(w.startsWith(k,i)){hit=[k,v];break}}if(!hit){i++;continue}o+=hit[1];i+=hit[0].length}return o}
+Object.assign(FRANCO,{"ezayak":"ازيك","ezayek":"ازيك","ezayko":"ازيك","ezay":"ازيك","3amel":"عامل","3amla":"عامله","3amal":"عامل","sabah":"صباح","sab7":"صباح","masa2":"مساء","masa":"مساء","el5er":"الخير","elkheir":"الخير","kheir":"خير","a5barak":"اخبارك","akhbarak":"اخبارك","a5bar":"اخبار","tmam":"تمام","tamam":"تمام","shokran":"شكرا","shukran":"شكرا","thx":"شكرا","7abibi":"حبيبي","7abiby":"حبيبي","wa7shteny":"وحشتني","ta3ban":"تعبان","ta3bana":"تعبانه","zah2an":"زهقان","zah2ana":"زهقانه","m7tag":"محتاج","m7taga":"محتاجه","3andy":"عندي","3andak":"عندك","momken":"ممكن","law":"لو","sama7t":"سمحت","beta3":"بتاع","keda":"كده","kda":"كده","eh":"ايه","enta":"انت","enti":"انتي","howa":"هو","heya":"هيا","feen":"فين","emta":"امتى","leh":"ليه","leih":"ليه","3ashan":"عشان","3alashan":"عشان","bas":"بس","khalas":"خلاص","yalla":"يلا","akeed":"اكيد","mazboot":"مظبوط","gamed":"جامد","3asl":"عسل","7elw":"حلو","we7esh":"وحش","gedid":"جديد","gded":"جديد","mosta3mal":"مستعمل","so8ayar":"صغير","kbeer":"كبير","khafif":"خفيف","floos":"فلوس","mizanya":"ميزانيه","budget":"ميزانيه","price":"سعر","specs":"مواصفات","compare":"قارن","cheap":"ارخص","gaming":"العاب","games":"العاب","design":"تصميم","programming":"برمجة","coding":"برمجة","study":"مذاكره","student":"طالب","office":"شغل","photoshop":"فوتوشوب","montage":"مونتاج","3ayz":"عايز","3ayza":"عايزه","3ayez":"عايز","lazem":"لازم","shakl":"شكل","kaman":"كمان","tany":"تاني","awel":"اول","akher":"اخر","sana":"سنه","faculty":"كليه","koleya":"كليه","handasa":"هندسه","se7a":"صحي","fany":"فني","ma3had":"معهد","thanaweya":"ثانويه","sanawy":"ثانوي","mobile":"موبايل","phone":"موبايل","laptop":"لابتوب","labtop":"لابتوب","tab":"تابلت","ram":"رام","storage":"تخزين","battery":"بطاريه","screen":"شاشه","camera":"كاميرا","processor":"معالج","warranty":"ضمان","used":"مستعمل","new":"جديد"});
+function fmap(w){const a=fr2ar(w);if(!a||!/^[\u0600-\u06FF]+$/.test(a))return w;if(VOC.has(a))return a;
+ let best=null,multi=0;for(const v of VOC){if(Math.abs(v.length-a.length)>1)continue;if(!d1(a,v))continue;if(best!==null&&best!==v){multi=1;break}best=v}
+ return (best!==null&&!multi)?best:w}
 const TENS={"عشره":10,"عشرين":20,"ثلاثين":30,"تلاتين":30,"اربعين":40,"خمسين":50,"ستين":60,"سبعين":70,"ثمانين":80,"تمانين":80,"تسعين":90,"مئه":100,"ميه":100,"مايه":100};
 const UNITS={"واحد":1,"اتنين":2,"ثلاثه":3,"تلاته":3,"اربعه":4,"خمسه":5,"خمس":5,"سته":6,"ست":6,"سبعه":7,"سبع":7,"ثمانيه":8,"تمانيه":8,"تسعه":9,"تسع":9,"عشره":10,"حداشر":11,"اتناشر":12,"تلتاشر":13,"اربعتاشر":14,"خمستاشر":15,"ستاشر":16,"سبعتاشر":17,"تمنتاشر":18,"تسعتاشر":19};
-const norm=s=>{let t=String(s||"").replace(/[\u064B-\u0652\u0640]/g,"").replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").toLowerCase();
- t=t.replace(/[a-z0-9']+/g,w=>(w in FRANCO)?FRANCO[w]:w);
+const norm=s=>{let t=String(s||"").replace(/[\u064B-\u0652\u0640]/g,"").replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/[أإآ]/g,"ا").replace(/[ؤئء]/g,c=>c==="ؤ"?"و":c==="ئ"?"ي":"").replace(/ى/g,"ي").replace(/ة/g,"ه").toLowerCase();
+ t=t.replace(/[a-z0-9']+/g,w=>(w in FRANCO)?FRANCO[w]:(/[a-z]{3}/.test(w)?fmap(w):w));
  // number words: "خمسه وعشرين الف" -> 25 الف
  const tk=t.split(/(\s+)/);for(let i=0;i<tk.length;i++){const a=tk[i].replace(/^و/,"");if(UNITS[tk[i]]!=null&&tk[i+2]&&tk[i+2][0]==="و"&&TENS[tk[i+2].slice(1)]){tk[i]=String(UNITS[tk[i]]+TENS[tk[i+2].slice(1)]);tk[i+1]="";tk[i+2]=""}else if(TENS[tk[i]]!=null){tk[i]=String(TENS[tk[i]])}else if(UNITS[tk[i]]!=null&&/^(الف|الاف|k)$/.test(tk[i+2]||"")){tk[i]=String(UNITS[tk[i]])}}
- return tk.join("").replace(/\s+/g," ")};
+ return REP(tk.join("").replace(/\s+/g," "))};
+// ---- typo repair: map a misspelled Arabic token to the unique close domain word (edit distance <=1) ----
+const VOC=new Set(("لابتوب لاب توب نوت بوك كمبيوتر محمول موبايل موبيل موبال موبايلات هاتف تليفون تلفون سمارت موب "+
+"العاب لعب جيمنج جيمينج جيمنغ جيمز جيم برمجة برمجه بروجرام كودينج كود سوفتوير ديفيلوبر مبرمج بايثون فلاتر ويب "+
+"مذاكرة مذاكره دراسة دراسه طالب طالبه كليه كلية جامعه جامعة مدرسه ثانويه معهد محاضرات تعليم "+
+"هندسة هندسه اوتوكاد اتوكاد معمار ريفيت سوليد ماتلاب "+
+"تصميم مونتاج مونتير فوتوشوب فوتشوب جرافيك ديزاين بريمير بلندر موشن ابليستريتور اليستريتور "+
+"شغل مكتب اوفيس اكسل اكسيل وورد ايميل محاسب محاسبه حسابات تصفح يوتيوب اجتماعات اداري شركه "+
+"لينوفو لينوفا لينفو ديل اسوس ايسوس ايسر ابل ماك سامسونج شاومي اوبو ريلمي انفينكس هونر فيفو هواوي "+
+"طب صيدلة صيدله اسنان تمريض تجارة تجاره حقوق اداب اعلام تربية تربيه السن سياحة سياحه فنون عمارة عماره حاسبات علوم زراعة بيطري "+
+"رام معالج بروسيسور بطارية بطاريه شاشة شاشه كيبورد ماوس هارد تخزين ويندوز شاحن كارت جرافيك "+
+"جديد مستعمل مستعمله ضمان توكيل مستورد اصلي تقليد "+
+"يعني الفرق فرق احسن افضل كويس وحش ليه ازاي ايه امتى فين كام ينفع يستاهل "+
+"عامل اخبارك ازيك صباح مساء الخير تمام الحمد شكرا معلش باشا صاحبي معلم بسرعة مشغول غالي رخيص ميزانية ميزانيه فلوس "+
+"الف جنيه ميزانيتي بحدود حدود اقل تحت "+
+"الاستخدام استخدام البرامج برامج اسمي انا انت عندك محتاج عايز عايزه محتاره محتار رشحلي رشح "+
+"خفيف تقيل كبير صغير متوسط "+
+"تاني تالت رابع خامس اول سنه سنة دراسية دراسيه فارق ثانيه تانيه اولى تالته رابعه خامسه سادسه "+"ايوه ايوا اوك تمام حاضر ماشي طيب خلاص خمسه سته سبعه ثمانيه تسعه عشره عشرين تلاتين ثلاثين اربعين خمسين ستين سبعين تمانين ثمانين تسعين ميه مايه "+"هو هي هيا ليه ليش ازاي اذاي فين امتى امتي كام قد ايه عايز عايزه محتاج محتاجه ممكن ينفع مفيش فيه عندي عندك معايا معاك "+"بكام سعر اسعار مواصفات مميزات قارن الفرق ارخص اغلي يستاهل تستاهل عروض ضمان يا في من علي الي عن مع لو او ان لا مش بس كده دي ده دا هو هي لل ال "+
+"مواصفات مواصفه مميزات عيوب مقارنة ايفون اندرويد كاميرا تصوير سيلفي ببجي فيفا فالورانت جاتا فورتنايت "+
+"اسعار سعر سعرها شراء اشتري اشتريه اجيب متوفر موجود متاح تسلم").split(" ").filter(Boolean));
+const NCH=new Map();
+const KBR=["ضصثقفغعهخحجد","شسيبلاتنمكط","ئءؤرلاىةوزظ"];const ADJ=new Map();
+KBR.forEach((row,ri)=>{for(let i=0;i<row.length;i++){const c=row[i];const s2=ADJ.get(c)||new Set();if(row[i-1])s2.add(row[i-1]);if(row[i+1])s2.add(row[i+1]);
+ for(const off of [0,-1,1]){const up=KBR[ri-1]&&KBR[ri-1][i+off];const dn=KBR[ri+1]&&KBR[ri+1][i+off];if(up)s2.add(up);if(dn)s2.add(dn)}
+ ADJ.set(c,s2)}});
+const near=(x,y)=>x===y||(ADJ.get(x)||new Set()).has(y);
+function d1(a,b){const la=a.length,lb=b.length;if(la-lb>1||lb-la>1)return false;let i=0;while(i<la&&i<lb&&a[i]===b[i])i++;
+ if(i===0)return false;
+ if(la===lb){if(a.slice(i+1)===b.slice(i+1))return near(a[i],b[i]);if(i+1<la&&a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2))return true;return false}
+ if(la>lb)return a.slice(i+1)===b.slice(i);
+ const ins=b[i];return ins===a[i]||ins===a[i-1]}
+function REP(t){if(!/[\u0600-\u06FF]/.test(t))return t;const c=NCH.get(t);if(c!==undefined)return c;
+ const ws=t.split(" ");let ch=false;const out=new Array(ws.length);
+ for(let i=0;i<ws.length;i++){const w=ws[i];
+  if(w.length<4||!/^[\u0600-\u06FF]+$/.test(w)||VOC.has(w)){out[i]=w;continue}
+  const col=w.replace(/(.)\1+/g,"$1");
+  if(VOC.has(col)){out[i]=col;ch=true;continue}
+  let best=null,multi=0;
+  for(const v of VOC){const dl=v.length-col.length;if(dl>1||dl<-1)continue;if(!d1(col,v))continue;if(best!==null&&best!==v){multi=1;break}best=v}
+  if(best!==null&&!multi){out[i]=best;ch=true}else out[i]=w}
+ const r=ch?out.join(" "):t;if(NCH.size>400)NCH.clear();NCH.set(t,r);return r}
+
 
 // ---------- games: approximate GPU tier from publishers' recommended specs (1 integrated ok, 2 GTX1650/RTX3050 class, 3 RTX4050-4060 class, 4 RTX4070+ class) ----------
 const GAMES=[
@@ -118,7 +166,7 @@ function nextStep(p){
 const TOTAL=8;const totalOf=p=>p.device==="phone"?6:(p.use==="student"?10:8)+1;function progress(p){const keys=p.device==="phone"?["device","mbrand","mstorage","mnet","mprio","mbudget"]:["device","use",...(p.use==="student"?["fac","year"]:[]),p.use==="gaming"?"games":"apps","screen","carry","battery","brand","cond","budget"];return keys.filter(k=>p[k]||p[k]===0).length}
 // ---------- answer parsing ----------
 function parseBudget(t){const n=norm(t).replace(/,/g,"");const m=n.match(/(\d+(?:\.\d+)?)\s*(الف|k|ألف)?/);if(!m)return null;let v=parseFloat(m[1]);if(m[2]||(v<1000&&v>=5))v*=1000;if(/مليون/.test(n))v*=1000;return v>=3000&&v<=500000?Math.round(v):null}
-const USEKW=[[/لعب|العاب|جيمنج|جيمينج|جيمنغ|جيمز|جيم|gaming|games?|بلاي ?ستيشن|فيفا|ببجي|fifa|pubg|valorant|فالورانت|فالو|warzone|فورتنايت|fortnite/,"gaming"],[/برمج|بروجرام|كودينج|كود|coding|\bcode\b|developer|programming|ويب ?ديف|باك ?اند|فرونت ?اند|فلاتر|flutter|بايثون|python|سكريبت|software|سوفتوير|ديفيلوبر/,"code"],[/مذاكر|ذاكر|زاكر|طالب|كليه|كلية|دراس|مدرس|جامع|ثانويه|معهد|student|محاضرات|دروس|تعليم|مناهج/,"student"],[/هندس|اوتوكاد|اتوكاد|autocad|معمار|ريفيت|سوليد|solidworks|ثري ?دي ?مكس|3d ?max|رسم هندسي|تصميم هندسي|(^| )eng( |$)/,"eng"],[/تصميم|مونتاج|مونتير|فوتوشوب|فوتشوب|جرافيك|فيديو|design|ديزاين|premiere|بريمير|blender|بلندر|موشن|ابليستريتور|3d/,"design"],[/شغل|مكتب|اوفيس|office|اكسل|وورد|ايميل|عادي|بسيط|محاسب|حسابات|شركه|تصفح|يوتيوب بس|داتا ?انتري|زوم|اجتماعات|اداري/,"office"]];
+const USEKW=[[/لعب|العاب|جيمنج|جيمينج|جيمنغ|جيمز|جيم|gaming|games?|بلاي ?ستيشن|فيفا|ببجي|fifa|pubg|valorant|فالورانت|فالو|warzone|فورتنايت|fortnite/,"gaming"],[/برمج|بروجرام|كودينج|كود|coding|\bcode\b|developer|programming|ويب ?ديف|باك ?اند|فرونت ?اند|فلاتر|flutter|بايثون|python|سكريبت|software|سوفتوير|ديفيلوبر|بطور|مواقع|رياكت|react|ابلكيشن|تطبيقات/,"code"],[/مذاكر|ذاكر|زاكر|طالب|كليه|كلية|دراس|مدرس|جامع|ثانويه|معهد|student|محاضرات|دروس|تعليم|مناهج|بدرس|بذاكر/,"student"],[/هندس|اوتوكاد|اتوكاد|autocad|معمار|ريفيت|سوليد|solidworks|ثري ?دي ?مكس|3d ?max|رسم هندسي|تصميم هندسي|(^| )eng( |$)/,"eng"],[/تصميم|مونتاج|مونتير|فوتوشوب|فوتشوب|جرافيك|فيديو|design|ديزاين|premiere|بريمير|blender|بلندر|موشن|ابليستريتور|3d|بصمم|اصمم|بوستات|سوشيال/,"design"],[/شغل|مكتب|اوفيس|office|اكسل|وورد|ايميل|عادي|بسيط|محاسب|حسابات|شركه|تصفح|يوتيوب بس|داتا ?انتري|زوم|اجتماعات|اداري|فواتير|بنك|موظف/,"office"]];
 async function aiPick(env,question,options,text,key){try{let ex="";if(key){const top=fsTop(await getBank(env),key,text);if(top.length)ex="\nReal examples from this site's users (message -> correct value): "+top.map(([s,t,v])=>`"${t}" -> ${v}`).join("; ")}
  const out=await llm(env,[{role:"system",content:`The user writes Egyptian Arabic or Franco-Arabic (Arabic in Latin letters, e.g. 3ayez, ana talib), with typos and slang. Map the answer to exactly one option value. Question: ${question}\nOptions: ${options.map(o=>o.v+" = "+o.l).join("; ")}\nOutput ONLY JSON like {"v":"<value or null>"}. Use null if the answer does not clearly match.${ex}`},{role:"user",content:text}],40,0);const m=out.match(/\{[\s\S]*\}/);const v=m&&JSON.parse(m[0]).v;return options.some(o=>o.v===v)?v:null}catch(e){return null}}
 async function aiGameTier(env,names){try{const out=await llm(env,[{role:"system",content:`For each PC game name, estimate the laptop GPU level needed for 1080p smooth play: 1=integrated graphics ok (esports/light), 2=GTX1650/RTX3050 class, 3=RTX4050-4060 class, 4=RTX4070 or better. Output ONLY JSON array like [{"name":"..","tier":2}]. If a name is not a game, use tier null. Real examples: "Baldur's Gate 3" -> [{"name":"Baldur's Gate 3","tier":4}]; "Elden Ring" -> [{"name":"Elden Ring","tier":4}]; "Hogwarts Legacy" -> [{"name":"Hogwarts Legacy","tier":4}]; "Helldivers 2" -> [{"name":"Helldivers 2","tier":4}]; "Starfield" -> [{"name":"Starfield","tier":4}]; "Red Dead Redemption 2" -> [{"name":"Red Dead Redemption 2","tier":4}]; "Palworld" -> [{"name":"Palworld","tier":3}]; "Hades" -> [{"name":"Hades","tier":1}]; "Stardew Valley" -> [{"name":"Stardew Valley","tier":1}]; "Among Us" -> [{"name":"Among Us","tier":1}]; "لعبة اسمها xyzzyq" -> []`},{role:"user",content:names}],150,0);const m=out.match(/\[[\s\S]*\]/);return JSON.parse(m[0]).filter(g=>g&&[1,2,3,4].includes(g.tier)).map(g=>({name:String(g.name).slice(0,30),tier:g.tier,est:true}))}catch(e){return[]}}
@@ -126,19 +174,19 @@ async function aiGameTier(env,names){try{const out=await llm(env,[{role:"system"
 const KW={
  year:[["pg",/عليا|ماجستير|دكتوراه/],["4",/اخر سنه|اخر|تخرج|رابع|4/],["1",/لسه داخل|طازه|مستجد|اول|1|أول/],["2",/تاني|ثاني|2/],["3",/تالت|ثالث|3/],["4",/رابع|4/],["5",/خامس|سادس|5|6|امتياز/]],
  screen:[["any",/فارق|اي حجم|اي واحد/],["s17",/17|18|كبير/],["s13",/13|14|صغير|خفيف/],["s15",/15|16|متوسط|عادي/]],
- carry:[["no",/^لا|لا خالص|لا يا|مكان|بيت|البيت|ثابت|مش هشيل|مش هشيله|مش كتير|نادرا|قليل/],["some",/احيان|ساعات|شويه|نص نص|(^| )عادي( |$)/],["yes",/ايوه|ايوا|اه|اكيد|كتير|دايما|خفيف|اشيل|هشيل|سفر|جامع|كليه|شغل|اوي/]],
- battery:[["no",/(^لا )|(^لا$)|(^لأ )|(^لأ$)|مش مهم|الفيشه|مش فارق|مش مشكله|شاحن جنب|الشاحن هيبق|هيبق.*جنب|مش لازم|ملهاش لازمه|مش قوي|مش اوي/],["yes",/ايوه|ايوا|اه|اكيد|مهم|جدا|ساعات|ايوة|نعم|yes|قويه|قوية|تعيش|تدوم|لازم بطاريه/]],
+ carry:[["no",/^لا|لا خالص|لا يا|مكان|بيت|البيت|ثابت|مش هشيل|مش هشيله|مش كتير|نادرا|قليل|مش هتحرك|هيفضل/],["some",/احيان|ساعات|شويه|نص نص|(^| )عادي( |$)|بيت وشغل/],["yes",/ايوه|ايوا|اه|اكيد|كتير|دايما|خفيف|اشيل|هشيل|سفر|جامع|كليه|شغل|اوي|بسافر|هسافر/]],
+ battery:[["no",/(^لا )|(^لا$)|(^لأ )|(^لأ$)|مش مهم|الفيشه|مش فارق|مش مشكله|شاحن جنب|الشاحن هيبق|هيبق.*جنب|مش لازم|ملهاش لازمه|مش قوي|مش اوي|جنب الكهربا|الشاحن دايما|الشاحن معايا/],["yes",/ايوه|ايوا|اه|اكيد|مهم|جدا|ساعات|ايوة|نعم|yes|قويه|قوية|تعيش|تدوم|لازم بطاريه|بقطع كهربا|كهربا كتير/]],
  cond:[["new",/مش مستعمل|مش عايز مستعمل|جديد|زيرو|بكر|new/],["used",/مستعمل|استيراد|يوزد|used/],["any",/فارق|الاتنين|اللي موجود|(^|[^ء-ي])اي([^ء-ي]|$)/]]
 };
-const DK=/مش عارف|معرفش|مش متاكد|مش فاكر|مرفش|عارفش|عرفش|ماعرفش|ميفرقش|هيفرق|يفرقش|مش فاهم|اي حاجه|اي واحد|اي حاجة|مش مهم|مش فارق|ولا اعرف|مفيش|ماليش|م3arf|ma3rf|msh 3arf|mesh 3aref|msh 3aref|msh fakr|mesh faker|لا اعرف|لست متاكد/;
+const DK=/مش بيفرق|مش بيفرقش|مش عارف|معرفش|مش متاكد|مش فاكر|مرفش|عارفش|عرفش|ماعرفش|ميفرقش|هيفرق|يفرقش|مش فاهم|اي حاجه|اي واحد|اي حاجة|مش مهم|مش فارق|ولا اعرف|مفيش|ماليش|م3arf|ma3rf|msh 3arf|mesh 3aref|msh 3aref|msh fakr|mesh faker|لا اعرف|لست متاكد/;
 const DKDEF={screen:"any",carry:"some",battery:"no",brand:"any",cond:"any"};
 function kwPick(key,t){const n=norm(t);if(DKDEF[key]&&DK.test(n)&&!/(ايوه|اه|اكيد)/.test(n))return DKDEF[key];for(const [v,re] of (KW[key]||[]))if(re.test(n))return v;return null}
 async function absorb(env,key,p,text,value){
   const st={chips:CH(key,p)},t=String(text||"").trim();
   if(key==="name"){p.name="";harvest(p,t);return true}
-  if(key==="device"){let v=value;if(!v){const n=norm(t);if(/لابتوب|لاب توب|لابتو+ب|laptop|lab(top|tob)?|notebook|نوت ?بوك|كمبيوتر (شخصي )?محمول|(^| )لاب( |$)/.test(n))v="laptop";else if(/موبا+يل|موبيل|موبال|مبوايل|هاتف|تليفون|تلفون|(^| )موب( |$)|(^| )فون|سمارت ?فون|mobile|mobaile|mobl|phone|ايفون|سامسونج|اندرويد/.test(n))v="phone";else if(/الاتنين|مش عارف|مش فارق/.test(n))v=null}if(!v)v=await aiPick(env,"laptop or mobile phone",st.chips,t,"device");if(!v)return false;p.device=v;return true}
+  if(key==="device"){let v=value;if(!v){const n=norm(t);if(/لابتوب|لاب توب|لابتو+ب|laptop|lab(top|tob)?|notebook|نوت ?بوك|كمبيوتر (شخصي )?محمول|(^| )لاب( |$)|ل[ا]?ب+ت?و?ب|لابتب/.test(n))v="laptop";else if(/موبا+يل|موبيل|موبال|مبوايل|هاتف|تليفون|تلفون|(^| )موب( |$)|(^| )فون|سمارت ?فون|mobile|mobaile|mobl|phone|ايفون|سامسونج|اندرويد|مب?ا+يل|موب+ا+يل/.test(n))v="phone";else if(/الاتنين|مش عارف|مش فارق/.test(n))v=null}if(!v)v=await aiPick(env,"laptop or mobile phone",st.chips,t,"device");if(!v)return false;p.device=v;return true}
   if(key==="mbrand"){let v=value;if(!v){const n=norm(t);for(const [re,k] of PBR)if(re.test(n)){v=k;break}if(!v&&(DK.test(n)||/فارق|اي ماركه/.test(n)))v="any"}if(!v)v=await aiPick(env,"preferred phone brand",st.chips,t,"mbrand");if(!v)return false;p.mbrand=v;return true}
-  if(key==="mstorage"){let v=value;if(!v){const n=norm(t);const m=n.match(/(64|128|256|512|1 ?تيرا|1024)/);if(m)v=m[1].replace(/\D/g,"")==="1"?"1024":m[1].replace(/\D/g,"");if(!v){if(/(100|مي[هة]) ?و?تماني[هة] ?و?عشرين/.test(n))v="128";else if(/ميتين ?و?ست[هة] ?و?خمسين|متين ?و?ست[هة] ?و?خمسين/.test(n))v="256";else if(/خمسمي[هة] ?و?اتناشر/.test(n))v="512";else if(/اربع[هة] ?و?ستين/.test(n))v="64"}if(!v&&(DK.test(n)||/فارق|اي مساحه|اكبر مساح|اعلي مساح|اكبر حجم/.test(n)))v="any"}if(!v)return false;p.mstorage=v;return true}
+  if(key==="mstorage"){let v=value;if(!v){const n=norm(t);const m=n.match(/(64|128|256|512|1 ?تيرا|1024)/);if(m)v=m[1].replace(/\D/g,"")==="1"?"1024":m[1].replace(/\D/g,"");if(!v){if(/(100|مي[هة]) ?و?تماني[هة] ?و?عشرين/.test(n))v="128";else if(/ميتين ?و?ست[هة] ?و?خمسين|متين ?و?ست[هة] ?و?خمسين|ميتين ?و?ستين|متين ?و?ستين/.test(n))v="256";else if(/خمسمي[هة] ?و?اتناشر/.test(n))v="512";else if(/اربع[هة] ?و?ستين/.test(n))v="64"}if(!v&&(DK.test(n)||/فارق|اي مساحه|اكبر مساح|اعلي مساح|اكبر حجم/.test(n)))v="any"}if(!v)return false;p.mstorage=v;return true}
   if(key==="mnet"){let v=value;if(!v){const n=norm(t);if(/5\s?(جي|g)|(جي|g)\s?5|فايف|خمسه ?جي/.test(n))v="5g";else if(/^(ايوه|ايوا|اه([^ء-ي]|$)|نعم|اكيد|yes)/.test(n.trim())&&!/مش |لا |لأ |مش$|لا$/.test(n))v="5g";else if(DK.test(n)||/مش شرط|فارق|4g|4 ?جي|لا/.test(n))v="any"}if(!v)return false;p.mnet=v;return true}
   if(key==="mprio"){let v=value;if(!v){const n=norm(t);if(/كاميرا|تصوير|سيلفي|صور|camera/.test(n))v="camera";else if(/لعب|العاب|جيمنج|ببجي|جيم|gaming|أداء/.test(n))v="gaming";else if(/بطاريه|بطارية|شحن|battery/.test(n))v="battery";else if(/متوازن|كل حاجه|كله|عادي|متوسط|الكل|اي حاجه|اي حاجة|مفيش حاجه|مفيش حاجة/.test(n)||DK.test(n))v="bal"}if(!v)v=await aiPick(env,"most important in a phone",st.chips,t,"mprio");if(!v)return false;p.mprio=v;return true}
   if(key==="mbudget"){const b2=parseBudget(value||t);if(!b2)return false;p.mbudget=b2;return true}
@@ -175,10 +223,32 @@ const FSTAT=[
  [/(ايه الدنيا|ايه الاخبار|اخبارك|عامل ايه|ازيك|عاملين ايه)/,["الحمد لله تمام، أنا هنا عشان أساعدك! ","تمام الحمد لله، وإنت عامل إيه؟ "]],
 ];
 function fstat(n,text){if(n.length>45)return null;for(const [re,arr] of FSTAT)if(re.test(n)){let h=0;for(const c of String(text))h=(h*31+c.charCodeAt(0))>>>0;return arr[h%arr.length]}return null}
+// ---- read the person: style/mood signals (session only, never saved) ----
+const SGR={
+ angry:/(زفت|وحش|غلط|مش عاجبني|انت مش فاهم|مش فاهم حاجه|بطل رغي|حرام عليك|كفايه|كفاية|قرف|سيء|بيخنق|تعبني|مش شغال خالص|استغفر الله|يعني ايه الهبل|هبل|مش نافع|فاشل|بضان)/,
+ rush:/(بسرع|مشغول|علي السريع|ع السريع|باختصار|اختصر|مستعجل|معايا دقيقتين|مش فاضي|يلا قولي|قولي بسرع|عايزها سريع|سريع لو سمحت)/,
+ polite:/(لو سمحت|من فضلك|معلش|شكرا|متشكر|الله يكرمك|لو تكرمت|بعد اذنك|اسف علي الازعاج|تعبتك)/,
+ chatty:/(بصراحه|انا كنت|عندي سؤال|استفسار|بقالي|الموضوع ان|حكايه|مش عارف ابدا منين|هقولك حاجه|خليني اقولك)/,
+ slang:/(يا باشا|ياض|يا معلم|يا صاحبي|جامد|عسل|فحل|علي الاخر|ع الاخر|عالمي|بتاع|هرد|فشيخ|يا بيه)/,
+ techie:/(بروسيسور|كارت الشاشه|كارت شاشه|كارت|nvme|ssd|i[3579]|ryzen|هرتز|hz|معالج|كاش|core|رام|ddr|جيجاهرتز|تيرابايت)/,
+ parent:/(لابني|لابنتي|بنتي|ابني|عيالي|الاولاد|مدرسه|ابتدائي|اعدادي|مراتي|جوزي)/
+};
+const JMARK=/ههه|هههه|😂|🤣|نكت|ضحك|بهزر|مزح|هزار|كوميدي/;
+function styleOf(p,text){const n=norm(text||"");const f={};for(const k in SGR)if(SGR[k].test(n))f[k]=1;
+ let tone=f.angry?"angry":f.rush?"rush":f.polite?"polite":(f.chatty||f.slang)?"chatty":"neutral";
+ if(tone==="neutral"&&p&&p._t&&p._t!=="neutral"&&n.length<40)tone=p._t;
+ if(p){p._t=tone;p._f=Object.keys(f).join(",")}
+ return{tone,f,hum:!(f.angry||f.rush)}}
+function tOpen(st){if(!st)return"";return st.tone==="angry"?"حقك عليا لو حسيت إني مش معاك. ":st.tone==="rush"?"تمام. ":st.tone==="polite"?"ربنا يكرمك. ":""}
+function depthLine(p,st){if(!st||!st.f)return"";if(st.f.parent)return " وهنختار حاجة عملية تتحمل الاستخدام اليومي.";
+ if(st.f.techie){if(p.use==="gaming")return " هراعي الكارت والرام قبل أي حاجة.";if(p.use==="design")return " هراعي الرام والكارت للأدوبي.";if(p.use==="code")return " هراعي الرام والمعالج.";if(p.use==="eng")return " هراعي المعالج والرام للبرامج الهندسية."}
+ return""}
+
 const SYS_FRIEND=`You are "مساعد اخترنالك", a friendly knowledgeable techy friend for Egyptians choosing laptops and phones. Reply to whatever the person wrote (slang, small talk, random message, joke, typo, anything) in casual EGYPTIAN Arabic (masri), warm and a little funny, in at most 2 short sentences. Answer naturally if you can. NEVER say you did not understand, never apologize, never ask them to rephrase. Do not ask a question yourself (a question follows your reply). Do not give prices or invent specs. If harmful, decline politely in one sentence. If it is off-topic, answer briefly or react like a friend, then say you are best at laptops and phones. Examples of the style: "ازيك؟" -> "الحمد لله تمام يا باشا، وإنت؟"; "انا زهقان" -> "ألف سلامة عليك، خلينا نفرفشك بجهاز حلو!"; "بحبك" -> "تسلم يا صاحبي، وأنا كمان بحبك في الله!"; "الطقس حر" -> "حر فعلًا! وأنا ما بحسش بيه، بس لو فاضي نشوفلك لابتوب بتبريد حلو."; "ايه رايك في الاهلي" -> "كورة وحماس! أنا أحسن في اللابتوبات والموبايلات يا كابتن." Output only the Arabic reply.`;
 function frPick(text){let h=0;for(const c of String(text))h=(h*31+c.charCodeAt(0))>>>0;return FR_POOL[h%FR_POOL.length]}
-async function friendly(env,text){const t=String(text||"").trim();if(!/[\u0600-\u06FFa-z0-9]/i.test(t)||t.length<2)return"ابعتلي رسالتك بالكلمات وأنا معاك، تحب نكمل اختيار جهازك؟";try{const o=(await llm(env,[{role:"system",content:SYS_FRIEND},{role:"user",content:t.slice(0,300)}],140,0.5)).trim();if(o&&o.length<320&&/[\u0600-\u06FF]/.test(o)&&!FR_BAD.test(o)&&!/\?|؟/.test(o))return o}catch(e){}return frPick(t)}
-function graceful(p,key,text,fl){const r=recap(p);return (fl||frPick(text))+(r.length?` لحد دلوقتي معايا: ${r.join("، ")}.`:"")+`\n${CLAR[key]||"كمّل معايا أو اختار من الاختيارات تحت."}`}
+async function friendly(env,text,st){const t=String(text||"").trim();if(!/[\u0600-\u06FFa-z0-9]/i.test(t)||t.length<2)return"ابعتلي رسالتك بالكلمات وأنا معاك، تحب نكمل اختيار جهازك؟";const TONE=!st?"":st.tone==="angry"?"\nTone: the person sounds annoyed. Be calm and warm, no jokes, one short sentence, no questions.":st.tone==="rush"?"\nTone: the person is in a hurry. Reply in one very short sentence, no jokes, no questions.":st.tone==="polite"?"\nTone: polite person, be warm and appreciative, light humor ok.":"\nTone: relaxed, light Egyptian humor is welcome.";
+try{const o=(await llm(env,[{role:"system",content:SYS_FRIEND+TONE},{role:"user",content:t.slice(0,300)}],140,0.5)).trim();if(o&&o.length<320&&/[\u0600-\u06FF]/.test(o)&&!FR_BAD.test(o)&&!/\?|؟/.test(o))return o}catch(e){}return frPick(t)}
+function graceful(p,key,text,fl,st){const r=recap(p);const s=st||styleOf(p,text);const head=s.tone==="angry"?"معلش، هركز معاك: ":s.tone==="rush"?"":(fl||frPick(text));const rec=(s.tone==="rush"||s.tone==="angry")?"":(r.length?` لحد دلوقتي معايا: ${r.join("، ")}.`:"");return head+rec+`\n${CLAR[key]||"كمّل معايا أو اختار من الاختيارات تحت."}`}
 // ---------- ranking (code only) ----------
 const WS=/precision|zbook|thinkpad p\d|workstation|quadro|rtx ?a\d{3,4}|mobile workstation/i;
 function cpuTier(c){c=(c||"").toLowerCase();if(/apple m[1-9]/.test(c))return /pro|max/.test(c)?5:4;if(/ultra 9|i9|ryzen 9/.test(c))return 5;if(/ultra 7|i7|ryzen 7/.test(c))return 4;if(/ultra 5|i5|ryzen 5|core 5/.test(c))return 3;if(/i3|ryzen 3/.test(c))return 2;return 1}
@@ -297,7 +367,7 @@ async function aiReasons(env,p,top){try{
 
 // ---------- warm, specific reactions (templated: reliable Egyptian Arabic, no AI invention) ----------
 const BR={lenovo:"Lenovo",hp:"HP",dell:"Dell",asus:"Asus",apple:"Apple",msi:"MSI",acer:"Acer"};
-function ack(p,key){const n=p.name?" يا "+p.name:"";
+function ack(p,key,st){const n=p.name?" يا "+p.name:"";
  const T={
   use:{gaming:`ألعاب؟ حلو ده${n}! `,code:`برمجة، جميل${n}! ‍ الجهاز لازم يتحمل شغلك.`,design:`تصميم ومونتاج!  ده شغل محتاج جهاز قوي ومظبوط${n}.`,eng:`هندسة${n}،  برامجها بتحتاج جهاز مش هين.`,student:`مذاكرة وكلية${n}،  ربنا يوفقك.`,office:`شغل مكتبي${n}،  يعني الاعتماد والراحة أهم حاجة.`}[p.use],
   fac:`${(FACS.find(f=>f[0]===p.fac)||[,""])[1].split(" /")[0]}${n}، حلو! `,
@@ -311,7 +381,7 @@ function ack(p,key){const n=p.name?" يا "+p.name:"";
  const bd=key==="budget"&&p.budget?`ميزانية ${Math.round(p.budget/1000)} ألف جنيه، سجلتها عندي `:null;
  const g=p.games&&key==="games"?`${p.games.map(x=>x.name).join(" و")}، اختيار حلو${n}! `:null;
  const a=key==="apps"&&p.apps?`${p.apps.map(x=>x.name).join(" و")}، كده فهمت شغلك${n} `:null;
- return bd||g||a||T[key]||"تمام "}
+ return tOpen(st)+(bd||g||a||T[key]||"تمام ")+depthLine(p,st)}
 const SYS2=`You write short reasons for laptop picks, in casual friendly EGYPTIAN Arabic dialect (masri, not fusha), speaking to the person as "إنت". For each laptop exactly 2 sentences: sentence 1 links it to what the person asked for (their games, apps, screen size, weight); sentence 2 states its two strongest points honestly (cpu, ram, gpu, screen, condition). Vary your openings; never start two reasons the same way. NEVER state or guess prices or battery life, never invent specs. If condition is used or unconfirmed, say honestly to confirm with the store. Example style: "ده هيجري معاك فيفا وفالورانت من غير ما يخنق، والكارت RTX 3050 مستحمل ألعاب أتقل كمان. والرام 16 جيجا مع SSD يعني سرعة وفتح برامج في ثواني." Output ONLY a JSON array of strings, one per laptop in order.`;
 
 // ---------- small talk, safety, data lookup ("tools") ----------
@@ -325,7 +395,7 @@ const SMX=[
  [/(مع السلامه|اشوفك|(^|[^ء-ي])باي([^ء-ي]|$)|سلام عليكم ورحمه|(^|[^a-z])bye([^a-z]|$)|تصبح علي خير|تصبحوا علي خير|تصبحي علي خير|ليله سعيده|نتكلم بعدين|يلا سلام)/,"في رعاية الله! ارجعلي في أي وقت."],[/ضمان|كفاله|كفالة/,"الضمان والكفالة من المحل اللي هتشتري منه مباشرة، راجع شروطهم على صفحة المنتج عندهم قبل الشراء."],
  [/(طقس|ماتش|الاهلي|الزمالك|برجي|انتخابات|سياسه|(^|[^ء-ي])رئيس([^ء-ي]|$)|(^|[^ء-ي])دين([^ء-ي]|$)|وصفه|طبخ|فيلم|مسلسل|اغنيه|(^|[^ء-ي])برج([^ء-ي]|$)|حظي|دولار|ذهب|عمله|بيتكوين|كورة)/,"ده برا اختصاصي شوية، أنا متخصص في اللابتوبات والموبايلات وأسعارها في المحلات. "],
 ];
-const BRM=[[/لينوفو|lenovo|ثينك ?باد|thinkpad|ايديا ?باد|ideapad|لينوفا/,"lenovo"],[/اتش ?بي|\bhp\b|هيولت|بافيليون|pavilion|اومن|omen|elitebook/,"hp"],[/ديل|dell|لاتيتيود|latitude|اليين ?وير|alienware|xps/,"dell"],[/اسوس|asus|ايسوس|(^|[^ء-ي])روج([^ء-ي]|$)|rog|(^|[^ء-ي])تاف([^ء-ي]|$)|tuf|زين ?بوك/,"asus"],[/ابل|apple|ماك ?بوك|macbook|ماك/,"apple"],[/ام ?اس ?اي|\bmsi\b/,"msi"],[/ايسر|acer|نيترو|nitro|ابسرون/,"acer"]];
+const BRM=[[/لينوفو|lenovo|ثينك ?باد|thinkpad|ايديا ?باد|ideapad|لينوفا/,"lenovo"],[/اتش ?بي|\bhp\b|هيولت|بافيليون|pavilion|اومن|omen|elitebook/,"hp"],[/ديل|(^|[^ء-ي])دل([^ء-ي]|$)|dell|لاتيتيود|latitude|اليين ?وير|alienware|xps/,"dell"],[/اسوس|asus|ايسوس|(^|[^ء-ي])روج([^ء-ي]|$)|rog|(^|[^ء-ي])تاف([^ء-ي]|$)|tuf|زين ?بوك/,"asus"],[/ابل|apple|ماك ?بوك|macbook|ماك/,"apple"],[/ام ?اس ?اي|\bmsi\b/,"msi"],[/ايسر|acer|نيترو|nitro|ابسرون/,"acer"]];
 // ---- tech Q&A: curated friendly answers first (reliable, free), LLM fallback second ----
 const TECHTERM=/(ssd|hdd|هارد|(^|[^ء-ي])(ال)?رام([^ء-ي]|$)|\bram\b|\bi[3579]\b|core ?i|كور ?i|رايزن|ryzen|انتل|intel|\bamd\b|rtx|gtx|كارت شاشه|كارت الشاشه|جرافيك|معالج|بروسيسور|processor|بطاريه|سخن|سخون|بيسخن|هنج|بيهنج|تقيل|مستورد|رسمي|توكيل|اصلي|oled|ips|هرتز|hz|ويندوز|windows|لينكس|linux|ماك ?بوك|m[1-4]\b|تاتش|touch|تبريد|مروحه|معجون|باتش|درايفر|بايوس|bios|usb|type ?c|hdmi|ويفاي|wifi|بلوتوث|رام ?ddr|ddr[45]|nvme|تيرا|جيجا|كاميرا|شحن|امولد|amoled|بيكسل|snapdragon|سنابدراجون|ميديا ?تك|mediatek|exynos|a1[5-9]|تخزين|اسطوانه|الصوت|كيبورد|ماوس|ويفي|فورمات|باك ?اب|شاحن|باور ?بنك|جلاس|كفر|مش شغال|اتكسر|مش بيفتح|بيفصل|حمايه|بروجكتر|موبايلي|لابتوبي|جهازي|ضمان المحل|ضمان التوكيل)/;
 const TECHCUE=/(ايه|يعني|فرق|ولا |كفايه|كويس|حلو|وحش|ليه|ازاي|احسن|افضل|يستاهل|يشغل|هتفرق|بتفرق|يلحق|مناسب|ينفع|اعرف|[؟?]|مشكله|كام|حل|واطي|وقف|مش شغال|اتكسر|مش بيفتح|بيفصل|ضروري|اشتري|اعمل|سخن|سخون|هنج|بطي|بيفصل)/;
@@ -343,6 +413,62 @@ const TKB=[
 function techKB(n){if(!TECHTERM.test(n)||!TECHCUE.test(n))return null;for(const [re,gate,ans] of TKB)if(re.test(n)&&(!gate||gate.test(n)))return ans;return null}
 const SYS_TECH=`You are "مساعد اخترنالك", a knowledgeable techy friend for Egyptians choosing laptops and phones. Talk in casual EGYPTIAN Arabic (masri), light friendly humor allowed, never fusha. Answer the tech question in at most 3 short sentences. Be accurate and honest: if unsure say you are not sure. NEVER state prices, never invent specs or model numbers, never claim a specific product's battery life. Do not give instructions for hacking or anything harmful. If the question is not about computers/phones/tech, say politely it is outside your specialty. End with a short nudge to continue choosing a device only if natural. Output only the Arabic answer.`;
 async function techLLM(env,text){try{const o=(await llm(env,[{role:"system",content:SYS_TECH},{role:"user",content:String(text).slice(0,300)}],230,0.3)).trim();if(!o||o.length>650||!/[\u0600-\u06FF]/.test(o)||/\d{4,}\s*(جنيه|ج\.م|EGP)/.test(o))return null;return o}catch(e){return null}}
+// ---------- data-grounded Q&A: answers only from data.json / cat_phone.json (never invents) ----------
+const FAM={"ايديا باد":"ideapad","ايدياباد":"ideapad","ثينك باد":"thinkpad","ثينكباد":"thinkpad","لاتيتيود":"latitude","ماك بوك":"macbook","ماكبو":"macbook","بافيليون":"pavilion","اومن":"omen","نيترو":"nitro","روج":"rog","تاف":"tuf","فيكتوس":"victus","انسبايرون":"inspiron","زين بوك":"zenbook","فيفو بوك":"vivobook","ايفون":"iphone","ريدمي":"redmi","ريد مي":"redmi","ريديمي":"redmi","بوكو":"poco","جالاكسي":"galaxy","بيكسل":"pixel","ريلمي":"realme","اوبو":"oppo","رينو":"reno","شاومي":"xiaomi","سامسونج":"samsung","هواوي":"huawei","هونر":"honor","انفينكس":"infinix","فيفو":"vivo","موتورولا":"moto","نوكيا":"nokia"};
+const DQ=/(بكام|بكم|سعره|سعرها|سعر|اسعار|مواصفات|مميزات|قارن|مقارن|الفرق بين|ارخص|اغلي|يستاهل|يستحق|تستاهل|كام رام|كام جيجا|معالج ايه|كارت ايه|شاشه كام|كاميرا كام|عندكم|متوفر|موجود)/;
+let PIDX=null,PIDX_AT=0;
+async function prodIndex(env,url){if(PIDX&&Date.now()-PIDX_AT<300000)return PIDX;const d=await getData(env,url);
+ const L=d.items.map(x=>({t:x.t,p:x.p,s:x.s,u:x.u,k:"laptop",id:x.id,cpu:x.cpu||"",r:x.r||"",st:x.st||"",gpu:x.gpu||"",sc:x.sc||"",b:x.b||"",c:x.c||"",mp:0,n:1}));
+ let PH=[];try{const ph=await getPhones(env);PH=ph.map(x=>({t:x.t,p:x.p||0,s:x.s||"",u:x.u||"",k:"phone",id:x.id,cpu:"",r:x.ram?String(x.ram):"",st:x.st?x.st+"GB":"",gpu:"",sc:x.sc?String(x.sc):"",mp:x.mp||0,b:x.b||"",c:"new",n:1}))}catch(e){}
+ PIDX=L.concat(PH).filter(x=>x.p>0&&x.t).map(x=>{const tl=String(x.t).toLowerCase();x.tl=tl;x.nums=new Set(tl.match(/\d+/g)||[]);return x});
+ PIDX_AT=Date.now();return PIDX}
+function dqMatch(idx,n){const words=n.split(" ");const nums=words.filter(w=>/^\d{2,4}$/.test(w));
+ const fam=[];for(const a in FAM)if(n.includes(a)&&fam.indexOf(FAM[a])<0)fam.push(FAM[a]);
+ const br=(BRM.find(([re])=>re.test(n))||PBR.find(([re])=>re.test(n))||[])[1]||null;
+ const hasModel=!!(fam.length||(nums.length&&br));
+ let c=idx.filter(x=>(!br||x.b===br)&&fam.every(f=>x.tl.includes(f))&&nums.every(d=>x.nums.has(d)));
+ if(c.length&&fam.length&&nums.length){const tight=c.filter(x=>fam.every(f=>x.tl.includes(f+" "+nums[0])));if(tight.length)c=tight}
+ if(!c.length&&hasModel&&br&&nums.length)c=idx.filter(x=>x.b===br&&nums.every(d=>x.nums.has(d)));
+ return {c:c.sort((a,b)=>a.p-b.p),br,fam,nums,hasModel}}
+const f0=n=>Math.round(n).toLocaleString("en-US");
+function specLine(x){const a=[];if(x.cpu)a.push("معالج "+x.cpu);if(x.r)a.push("رام "+x.r+" جيجا");if(x.st)a.push("تخزين "+x.st);if(x.gpu)a.push("كارت "+x.gpu);if(x.sc)a.push("شاشة "+x.sc);if(x.mp)a.push("كاميرا "+x.mp+" ميجا");return a.join("، ")}
+function dqPrice(x){return `${f0(x.p)} جنيه${x.s?" عند "+x.s:""}`}
+async function dataQA(env,p,text,url){const n=norm(text);if(!DQ.test(n)||n.length>170)return null;
+ const idx=await prodIndex(env,url);const m=dqMatch(idx,n);const wantCompare=/(قارن|مقارن|الفرق بين)/.test(n)||(/\sولا\s/.test(" "+n+" ")&&m.hasModel);
+ if(wantCompare){const parts=n.split(/\s(?:ولا|و|vs|مع|ضد)\s/).filter(s=>s.trim().length>2);const got=[];
+  for(const part of parts){const mm=dqMatch(idx,part);if(mm.c.length&&mm.hasModel&&!got.some(g=>g.id===mm.c[0].id))got.push(mm.c[0])}
+  if(got.length>=2){const a=got[0],b=got[1];const lines=[`${a.t} — ${dqPrice(a)}${specLine(a)?" | "+specLine(a):""}`,`${b.t} — ${dqPrice(b)}${specLine(b)?" | "+specLine(b):""}`];
+   const d=Math.abs(a.p-b.p);const cheap=a.p<=b.p?a:b;const v=[`الأرخص: ${cheap.t} بفرق ${f0(d)} جنيه`];
+   const ra=parseFloat(a.r)||0,rb=parseFloat(b.r)||0;if(ra&&rb&&ra!==rb)v.push(`الرام الأكبر: ${(ra>rb?a:b).t} (${Math.max(ra,rb)} جيجا)`);
+   const ga=gpuTier(a.gpu),gb=gpuTier(b.gpu);if(ga!==gb)v.push(`الكارت الأقوى: ${(ga>gb?a:b).t}`);
+   if(a.k!==b.k)v.push("ملحوظة: واحد لابتوب وواحد موبايل، فالمقارنة بالسعر والمواصفات المكتوبة بس");
+   return `مقارنة من الداتا (الأسعار من المحلات النهاردة):\n${lines.join("\n")}\n${v.join("، ")}.`}
+  return null}
+ const specFilter=x=>{const rm=n.match(/رام\s*(\d{1,2})|(\d{1,2})\s*(?:جيجا\s*)?رام/);const rr=rm?+(rm[1]||rm[2]):0;
+  const sm=n.match(/(\d{3,4})\s*(?:جيجا|gb)/);const ss=sm?+sm[1]:0;const rt=n.match(/rtx\s?(\d{4})|gtx\s?(\d{4})/);
+  if(rr&&(+x.r||0)<rr)return false;if(ss&&x.st&&!/TB/i.test(x.st)&&(parseInt(x.st)||0)<ss)return false;
+  if(rt&&!x.gpu.toLowerCase().includes((rt[1]||rt[2])))return false;
+  if(/كاميرا/.test(n)&&x.k==="phone"&&!(x.mp>=48))return false;
+  if(/كارت/.test(n)&&!rt&&!x.gpu)return false;
+  return true};
+ if(/(ارخص|اقل سعر|ارخصهم)/.test(n)&&(!m.hasModel||m.c.length>1)){
+  const k=/موبايل|موبيل|هاتف|تليفون|فون/.test(n)?"phone":/لابتوب|لاب/.test(n)?"laptop":null;
+  const base=(k?idx.filter(x=>x.k===k):m.hasModel?m.c:idx).filter(specFilter);
+  if(base.length){const x=base.slice().sort((a,b)=>a.p-b.p)[0];const cnt=base.length;
+   return `أرخص ${x.k==="phone"?"موبايل":"لابتوب"}${/رام|كارت|جيجا|كاميرا/.test(n)?" بالمواصفة دي":""} في الداتا: ${x.t} — ${dqPrice(x)}${specLine(x)?" | "+specLine(x):""}.\n(لقيت ${cnt} موديل مطابق، ده أرخصهم — كله من الداتا مش تقدير.)`}
+  return "دورت في الداتا ومفيش موديل بالمواصفة دي. جرب تخفف شرط واحد (الرام أو الكارت) وأنا أدور تاني."}
+ if(!m.hasModel){
+  if(/(بكام|سعر|اسعار)/.test(n))return "عايز سعر أنهي موديل بالظبط؟ اكتب الاسم (مثلًا: ايديا باد 3، لاتيتيود 7420، ايفون 18) وأنا أجيبلك السعر من المحلات.";
+  return null}
+ if(!m.c.length)return `الموديل ده مش موجود في الداتا اللي عندي دلوقتي، ومش هخترع لك سعر أو مواصفات. عندي ${idx.length} موديل لابتوب وموبايل — اكتب ماركة أو رقم موديل وأنا أدور.`;
+ const x=m.c[0];const many=m.c.length>1?`\n(لقيت ${m.c.length} موديل قريبين، ده أرخصهم)`:"";const sp=specLine(x);
+ if(/(يستاهل|يستحق|تستاهل)/.test(n)){const cls=idx.filter(y=>y.k===x.k&&String(y.r||"")===String(x.r||"")).map(y=>y.p).sort((a,b)=>a-b);
+  const med=cls.length?cls[Math.floor(cls.length/2)]:x.p;const d=x.p-med;
+  return `${x.t} — ${dqPrice(x)}.${sp?" مواصفاته: "+sp+".":""} سعره ${d<=0?"أقل من":"أعلى من"} متوسط ${cls.length} موديل بنفس فئة الرام في الداتا بحوالي ${f0(Math.abs(d))} جنيه${d<=0?"، يعني قيمة كويسة":"، فقارن قبل ما تدفع"}.`}
+ if(/(مواصفات|مميزات|كام رام|كام جيجا|معالج ايه|كارت ايه|شاشه كام|كاميرا كام)/.test(n))
+  return `${x.t}\n${sp||"المواصفات التفصيلية مش مكتوبة كاملة في الداتا"}.\nالسعر: ${dqPrice(x)}.${many}`;
+ return `${x.t} — ${dqPrice(x)}.${sp?" | "+sp:""}${many}`}
+
 const SRCH=/(هات لابتوب .*\d|وريني|ورني|دورلي|دور لي|هاتلي|اعرض|عايز اشوف|ابحثلي|فيه لابتوب|في لابتوب|عندكم لابتوب|لاقيلي|اقترح)/;
 function sideSearch(p,text,data){
   const n=norm(text);if(!SRCH.test(n)&&!(/(لابتوب|لاب توب|موبايل)/.test(n)&&/(تحت|لحد|حدود|اقل من|ميزانيتي)/.test(n)))return null;
@@ -356,10 +482,11 @@ function sideSearch(p,text,data){
   L.sort((a,b)=>sc(b)-sc(a));const top=L.slice(0,3),fm=v=>Math.round(v).toLocaleString("en-US");
   return{reply:`لقيت ${L.length.toLocaleString("en-US")} لابتوب مطابق${br?" من "+BR[br]:""}${max?" تحت "+fm(max)+" جنيه":""}. دي أحسن 3 من بينهم (الأسعار من المحلات النهاردة):`,picks:top.map(x=>({id:x.id,susp:suspOf(x)||undefined,reason:[x.cpu,x.r?x.r+" جيجا رام":"",x.st,x.gpu].filter(Boolean).join("، ")+" بسعر "+fm(x.p)+" جنيه من "+x.s+"."}))}}
 async function sideChat(env,p,text,key,url){
-  const n=norm(text);if(n.length>140&&!SRCH.test(n))return null;
-  if(key!=="name"&&!SRCH.test(n)&&!(key&&kwPick(key,text))){const fs=fstat(n,text);if(fs)return{reply:fs+"\nخلينا نكمل: "}}
+  const n=norm(text);const st=styleOf(p,text);if(n.length>140&&!SRCH.test(n))return null;
+  if(key!=="name"&&!SRCH.test(n)&&!(key&&kwPick(key,text))){const fs=fstat(n,text);if(fs){let f2=fs;if(st.tone==="angry")f2="معلش لو ضايقتك، هركز معاك. ";else if(st.tone==="rush")f2=fs.split(/[!.\n]/)[0].trim()+". ";return{reply:f2+"\nخلينا نكمل: "}}}
+  if(!SRCH.test(n)){const dq=await dataQA(env,p,text,url);if(dq)return{reply:dq+"\nخلينا نكمل: "}}
   if(!SRCH.test(n)&&!(key&&kwPick(key,text))&&!(key&&/^m|^(budget|year|carry|battery|screen|cond|brand)$/.test(key))){const tk=techKB(n);if(tk)return{reply:tk+"\nخلينا نكمل: "};if(TECHTERM.test(n)&&TECHCUE.test(n)&&n.length>10){const tl=await techLLM(env,text);if(tl)return{reply:tl+"\nخلينا نكمل: "}}}
-  for(const [i,[re,msg]] of SMX.entries()){if(re.test(n)&&(i<2||n.length<60)&&!(key&&kwPick(key,text))){return{reply:msg+((re===SMX[0][0]||re===SMX[1][0])?"":"\nخلينا نكمل: ")}}}
+  for(const [i,[re,msg]] of SMX.entries()){if(JMARK.test(msg)&&!st.hum&&i>1&&!/نكت|نكته|هزار|اضحكني/.test(n))continue;if(re.test(n)&&(i<2||n.length<60)&&!(key&&kwPick(key,text))){return{reply:msg+((re===SMX[0][0]||re===SMX[1][0])?"":"\nخلينا نكمل: ")}}}
   const SRCHCMD=/^(وريني|ورينا|ابحث|دو?ر|دوّر|هات|جيب|اعرض|عرض)/;const FLOWHIT=SRCHCMD.test(n)?{}:{use:USEKW.some(([re])=>re.test(n)),fac:typeof FACKW!=="undefined"&&FACKW.some(([,re])=>re.test(n)),brand:/ديل|لينوفو|لينفو|thinkpad|ثينك ?باد|اتش ?بي|اتشبي|\bhp\b|اسوس|ايسوس|ابل|ماكبوك|ام اس اي|ايم اس اي|ايسر|\bmsi\b|\bacer\b|\bdell\b|\basus\b|\blenovo\b/.test(n)};
   if(!(key&&FLOWHIT[key])&&(SRCH.test(n)||/(تحت|لحد|حدود|اقل من)\s*\d/.test(n)&&/(لابتوب|لاب توب|laptop)/.test(n))){const d=await getData(env,url);return sideSearch(p,text,d)}
   return null}
@@ -373,7 +500,7 @@ const INNER={
       const sid=String(b.sid||"").replace(/[^a-z0-9]/gi,"").slice(0,24);if(!sid)return Response.json({ok:false},{status:400});
       const clip=v=>JSON.stringify(v).slice(0,3500);
       try{
-      if(url.pathname==="/api/save"){const prof={...(b.profile||{})};delete prof.name;const payload=clip({profile:prof,turns:(b.turns||[]).slice(0,40).map(t=>String(t).slice(0,200)),picks:(b.picks||[]).slice(0,5)});const k="c:"+new Date().toISOString().slice(0,10)+":"+sid;if(await env.LOGS.get(k)!==payload)await env.LOGS.put(k,payload,{expirationTtl:60*60*24*90})}
+      if(url.pathname==="/api/save"){const prof={...(b.profile||{})};delete prof.name;for(const k of Object.keys(prof))if(k[0]==="_")delete prof[k];const payload=clip({profile:prof,turns:(b.turns||[]).slice(0,40).map(t=>String(t).slice(0,200)),picks:(b.picks||[]).slice(0,5)});const k="c:"+new Date().toISOString().slice(0,10)+":"+sid;if(await env.LOGS.get(k)!==payload)await env.LOGS.put(k,payload,{expirationTtl:60*60*24*90})}
       else{await env.LOGS.put("f:"+Date.now()+":"+sid,clip({v:(b.v>=1&&b.v<=5)?Math.round(b.v):(b.v===-1?-1:1),note:String(b.note||"").slice(0,300),picks:(b.picks||[]).slice(0,5)}),{expirationTtl:60*60*24*180})}
       }catch(e){}
       return Response.json({ok:true})}
@@ -414,13 +541,13 @@ const INNER={
     const key=b.step&&STEPS[b.step]?b.step:nextStep(p);
     if(b.action==="goto"&&STEPS[b.target]){const t=b.target;delete p[t];if(t==="use"){["fac","year","apps","games","level","ramMin","gpuNeed"].forEach(k=>delete p[k])}if(t==="apps"||t==="games"){["level","ramMin","gpuNeed"].forEach(k=>delete p[k])}if(t==="budget")delete p._bw;const SL={device:"نوع الجهاز",mbrand:"الماركة",mstorage:"التخزين",mnet:"الشبكة",mprio:"الأولوية",mbudget:"الميزانية",use:"الاستخدام",fac:"الكلية",year:"السنة الدراسية",games:"الألعاب",apps:"البرامج",screen:"حجم الشاشة",carry:"الشيل",battery:"البطارية",brand:"الماركة",cond:"الحالة",budget:"الميزانية"};return Response.json({profile:p,reply:"ماشي، نرجع لسؤال "+(SL[t]||t)+".",next:mk(t)})}
     if(b.start||!key&&!b.step)return Response.json({profile:{},reply:"أهلًا بيك ونورت!  أنا مساعد اخترنالك، شغلتي أظبطلك أنسب لابتوب أو موبايل على مزاجك وميزانيتك، بأسعار المحلات الحقيقية النهاردة. هسألك كام سؤال سريع على راحتنا، ولو عايز تدور على حاجة معينة على طول اكتبها براحتك.",next:mk("device")});
-    const text=String(b.text||"").slice(0,300);
+    const text=String(b.text||"").slice(0,300);const st=styleOf(p,text);
     {const sd=b.value?null:await sideChat(env,p,text,key,url);if(sd){const nx=mk(key);return Response.json({profile:p,reply:sd.reply,picks:sd.picks||[],side:true,next:nx})}}
     const okk=await absorb(env,key,p,text,b.value);
-    if(!okk){if(env.LOGS&&text&&Math.random()<0.1){try{await env.LOGS.put("x:"+Date.now()+":"+Math.random().toString(36).slice(2,6),JSON.stringify({step:key,text:text.slice(0,120)}),{expirationTtl:60*60*24*90})}catch(e){}}return Response.json({profile:p,reply:graceful(p,key,text,await friendly(env,text)),next:mk(key),unclear:true})}
+    if(!okk){if(env.LOGS&&text&&Math.random()<0.1){try{await env.LOGS.put("x:"+Date.now()+":"+Math.random().toString(36).slice(2,6),JSON.stringify({step:key,text:text.slice(0,120)}),{expirationTtl:60*60*24*90})}catch(e){}}return Response.json({profile:p,reply:graceful(p,key,text,await friendly(env,text,st),st),next:mk(key),unclear:true})}
     if(key==="budget"&&!p._bw){try{const bc=await budgetCheck(env,p,url);if(bc&&bc.min>p.budget*1.06){p._bw=1;const sug=Math.ceil(bc.min/1000)*1000,f0=n=>Math.round(n).toLocaleString("en-US");return Response.json({profile:p,reply:`بصراحة معاك عشان متتفاجئش بعدين: أقل جهاز يحقق احتياجاتك فعلًا بيبدأ من حوالي ${f0(sug)} جنيه (لقيت ${bc.n} جهاز مناسب). ميزانيتك (${f0(p.budget)} جنيه) أقل بحوالي ${f0(sug-p.budget)} جنيه.`,next:{key:"bwarn",q:"تحب تزود للمبلغ ده، ولا أكمل بنفس الميزانية وأقربلك أقرب حاجة (بمواصفات أخف)؟",chips:[O("bw:up","زوّد لـ "+f0(sug)),O("bw:keep","كمل بنفس الميزانية"),O("bw:edit","غيّر الميزانية")],done:progress(p),total:totalOf(p)}})}}catch(e){}}
     if(key!=="name")harvest(p,text);
-    const a=key==="name"?(p.name?`أهلًا يا ${p.name}!  اسم حلو، فرصة سعيدة.`:"ولا يهمك، نكمل! "):ack(p,key);
+    const a=key==="name"?(p.name?`أهلًا يا ${p.name}!  اسم حلو، فرصة سعيدة.`:"ولا يهمك، نكمل! "):ack(p,key,st);
     const nk=nextStep(p);
     if(nk){
       let extra="";

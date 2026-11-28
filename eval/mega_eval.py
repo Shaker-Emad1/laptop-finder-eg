@@ -6,7 +6,7 @@ import json, sys, re, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 BASE = "https://laptop-finder-eg.pages.dev"
-MAXBATCH, SPLIT, CAT, SHOWFAILS = 9, None, None, False
+MAXBATCH, SPLIT, CAT, SHOWFAILS, ONLYBATCH = 9, None, None, False, None
 args = sys.argv[1:]
 if args and not args[0].startswith("-"): BASE = args.pop(0)
 while args:
@@ -15,10 +15,11 @@ while args:
     elif a == "--split": SPLIT = args.pop(0)
     elif a == "--cat": CAT = args.pop(0)
     elif a == "--fails": SHOWFAILS = True
+    elif a == "--batch": ONLYBATCH = int(args.pop(0))
 U = BASE + "/api/chat"
 
 ROWS = [json.loads(l) for l in open("chat/mega1000.jsonl", encoding="utf-8")]
-ROWS = [r for r in ROWS if r["batch"] <= MAXBATCH and (not SPLIT or r["split"] == SPLIT) and (not CAT or r["cat"] == CAT)]
+ROWS = [r for r in ROWS if r["batch"] <= MAXBATCH and (ONLYBATCH is None or r["batch"] == ONLYBATCH) and (not SPLIT or r["split"] == SPLIT) and (not CAT or r["cat"] == CAT)]
 
 PROFILES = {"use": {"name": "x"}, "fac": {"name": "x", "use": "student"}, "year": {"name": "x", "use": "student", "fac": "eng"},
             "apps": {"name": "x", "use": "student", "fac": "eng"}, "games": {"name": "x", "use": "gaming"},
@@ -42,6 +43,9 @@ FALLBACK = re.compile(r"مفهمتش|مش فاهم|مش متأكد إني فهم
 def check(r, j):
     p = j.get("profile") or {}
     kind = r["kind"]; gold = r["gold"]; step = r["step"]
+    if kind == "dataqa":
+        rep = j.get("reply") or ""
+        return bool(rep.strip()) and all(str(e) in rep for e in (r.get("expect") or [])) and not FALLBACK.search(rep)
     if kind == "free":
         rep = j.get("reply") or ""
         return bool(rep.strip()) and not FALLBACK.search(rep) and len(rep) < 900
@@ -92,6 +96,18 @@ agg = {}
 for r, g, _ in res:
     a = agg.setdefault(r["split"], [0, 0]); a[0] += bool(g); a[1] += 1
 print("BY SPLIT:", {k: f"{v[0]}/{v[1]}" for k, v in sorted(agg.items())})
+ty = [(r, g) for r, g, _ in res if r.get("typo")]
+if ty:
+    print(f"TYPO metric: {sum(1 for _, g in ty if g)}/{len(ty)} ({100*sum(1 for _, g in ty if g)/len(ty):.1f}%)")
+    per = {}
+    for r, g in ty:
+        for k in r["typo"]:
+            a = per.setdefault(k, [0, 0]); a[0] += bool(g); a[1] += 1
+    print("TYPO by class:", {k: f"{v[0]}/{v[1]}" for k, v in sorted(per.items())})
+gen = {}
+for r, g, _ in res:
+    a = gen.setdefault(r.get("gen", "old"), [0, 0]); a[0] += bool(g); a[1] += 1
+print("BY GEN:", {k: f"{v[0]}/{v[1]}" for k, v in sorted(gen.items())})
 if SHOWFAILS:
     print("FAILS:")
     for r, g, j in res:
