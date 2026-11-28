@@ -26,7 +26,7 @@ def build(n_price=22, n_spec=10, n_cmp=10, n_cheap=10, n_absent=8, seed=11):
     def pick_laptop(pool):
         for x in pool:
             ns = num_of(x["t"])
-            if not ns: continue
+            if not ns or not x.get("b"): continue
             n = ns[0]
             cands = [y for y in L if y.get("b") == x.get("b") and n in y["t"]]
             if len(cands) == 1:
