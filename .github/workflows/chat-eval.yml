@@ -1,0 +1,28 @@
+name: chat-eval
+# Free remote execution: nightly regression + typo/data run against the LIVE chat, results recorded as an artifact.
+on:
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Gate (regression + safety)
+        run: sh eval/gate.sh https://laptop-finder-eg.pages.dev
+      - name: Mega run (recorded)
+        run: |
+          RECORD_RUN=1 python3 eval/mega_eval.py https://laptop-finder-eg.pages.dev | tee mega.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chat-eval-run
+          path: |
+            mega.txt
+            eval/runs/

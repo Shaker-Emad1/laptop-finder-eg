@@ -588,6 +588,16 @@ const INNER={
 };
 
 const CORS_OK=o=>/^https:\/\/([a-z0-9-]+\.)?laptop-finder-eg\.pages\.dev$/.test(o||"");
+// sandbox: strip control/zero-width chars from input; strip html/script from replies (rendered as text, so this is defense in depth)
+const SBX_IN=/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g;
+const SBX_OUT=/<\/?(script|iframe|object|embed|style|img|svg|link|meta)[^>]*>|\son(error|load|click)\s*=/gi;
 export default{async fetch(req,env){const o=req.headers.get("origin");const api=new URL(req.url).pathname.startsWith("/api/");
  if(api&&req.method==="OPTIONS"&&CORS_OK(o))return new Response(null,{status:204,headers:{"access-control-allow-origin":o,"access-control-allow-methods":"GET,POST,OPTIONS","access-control-allow-headers":"content-type","access-control-max-age":"86400",vary:"Origin"}});
- const r=await INNER.fetch(req,env);if(api&&CORS_OK(o)){const h=new Headers(r.headers);h.set("access-control-allow-origin",o);h.set("vary","Origin");return new Response(r.body,{status:r.status,headers:h})}return r}};
+ let req2=req;const isChat=api&&req.method==="POST"&&new URL(req.url).pathname==="/api/chat";
+ if(isChat){const raw=await req.text();if(raw.length>20000)return Response.json({reply:"الرسالة طويلة قوي، اكتبها أقصر وأنا معاك.",side:true},{status:413});
+  let j;try{j=JSON.parse(raw)}catch(e){return Response.json({error:"bad json"},{status:400})}
+  if(j&&typeof j==="object"){if(typeof j.text==="string")j.text=j.text.replace(SBX_IN,"").slice(0,300);if(typeof j.value==="string")j.value=j.value.replace(SBX_IN,"").slice(0,300)}
+  req2=new Request(req.url,{method:"POST",headers:req.headers,body:JSON.stringify(j)})}
+ let r=await INNER.fetch(req2,env);
+ if(isChat&&/json/.test(r.headers.get("content-type")||"")){try{const j=await r.clone().json();if(j&&typeof j.reply==="string"){j.reply=j.reply.replace(SBX_OUT,"").replace(/javascript:/gi,"").slice(0,2500);const h0=new Headers(r.headers);h0.delete("content-length");r=new Response(JSON.stringify(j),{status:r.status,headers:h0})}}catch(e){}}
+ if(api&&CORS_OK(o)){const h=new Headers(r.headers);h.set("access-control-allow-origin",o);h.set("vary","Origin");return new Response(r.body,{status:r.status,headers:h})}return r}};
