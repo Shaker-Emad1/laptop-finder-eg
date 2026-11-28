@@ -114,3 +114,15 @@ if SHOWFAILS:
         if not g:
             rep = (j.get("reply") or "")[:70].replace("\n", " / ")
             print(f"  [{r['cat']}/{r['split']}] {r['user_text'][:50]!r} gold={str(r['gold'])[:40]} reply={rep!r}")
+import os
+if os.environ.get("SAVE_FAILS"):
+    # failure replay: keep every failing row so the next run can re-test exactly these
+    old = {}
+    try:
+        for l in open("chat/failures.jsonl"): d = json.loads(l); old[(d["step"], d["user_text"])] = d
+    except FileNotFoundError: pass
+    for r, g, j in res:
+        if not g: old[(r["step"], r["user_text"])] = r
+    with open("chat/failures.jsonl", "w") as f:
+        for d in old.values(): f.write(json.dumps(d, ensure_ascii=False) + "\n")
+    print("FAILURE REPLAY SET:", len(old), "rows saved to chat/failures.jsonl")
