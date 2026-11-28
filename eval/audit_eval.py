@@ -32,7 +32,8 @@ for t, dev, br, bud in CASES:
     okp = p.get("device") == dev and p.get(brk) == br and p.get(bk) == bud
     if dev == "laptop": okp = okp or len(r.get("picks") or []) >= 1  # laptop one-shot goes straight to results
     res.append(("oneshot:" + t, okp, {k: p.get(k) for k in ("device", brk, bk)}))
-codes = [post({"profile": {"name": "x"}, "step": "device", "text": "ازيك"}, key=False)[0] for _ in range(70)]
+from concurrent.futures import ThreadPoolExecutor
+with ThreadPoolExecutor(20) as ex: codes = list(ex.map(lambda _: post({"profile": {"name": "x"}, "step": "device", "text": "ازيك"}, key=False)[0], range(250)))
 res.append(("ratelimit:429 appears without key", 429 in codes, codes.count(429)))
 _, j = post({"profile": {"name": "x"}, "step": "device", "text": "ازيك"}, key=False)
 res.append(("ratelimit:429 reply is friendly", "براحة" in (j.get("reply") or ""), j.get("reply")))
