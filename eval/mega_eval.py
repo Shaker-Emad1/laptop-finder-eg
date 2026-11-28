@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Mega-corpus eval: realistic Egyptian-Arabic utterances vs a deployed /api/chat.
+Usage: python3 eval/mega_eval.py [base] [--maxbatch N] [--split mega-a|mega-b] [--cat x] [--fails]
+Kinds: flow (gold value/list), unclear (no value expected), smx (regex in reply), search (results or honest none), techqa (topic keywords, side, not unclear)."""
+import json, sys, re, time, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+
+BASE = "https://laptop-finder-eg.pages.dev"
+MAXBATCH, SPLIT, CAT, SHOWFAILS = 9, None, None, False
+args = sys.argv[1:]
+if args and not args[0].startswith("-"): BASE = args.pop(0)
+while args:
+    a = args.pop(0)
+    if a == "--maxbatch": MAXBATCH = int(args.pop(0))
+    elif a == "--split": SPLIT = args.pop(0)
+    elif a == "--cat": CAT = args.pop(0)
+    elif a == "--fails": SHOWFAILS = True
+U = BASE + "/api/chat"
+
+ROWS = [json.loads(l) for l in open("chat/mega1000.jsonl", encoding="utf-8")]
+ROWS = [r for r in ROWS if r["batch"] <= MAXBATCH and (not SPLIT or r["split"] == SPLIT) and (not CAT or r["cat"] == CAT)]
+
+PROFILES = {"use": {"name": "x"}, "fac": {"name": "x", "use": "student"}, "year": {"name": "x", "use": "student", "fac": "eng"},
+            "apps": {"name": "x", "use": "student", "fac": "eng"}, "games": {"name": "x", "use": "gaming"},
+            "device": {"name": "x"}, "mbrand": {"device": "phone"}, "mstorage": {"device": "phone"},
+            "mnet": {"device": "phone"}, "mprio": {"device": "phone"}, "mbudget": {"device": "phone"},
+            "screen": {"name": "x", "use": "office"}, "carry": {"name": "x", "use": "office"},
+            "battery": {"name": "x", "use": "office"}, "brand": {"name": "x", "use": "office"},
+            "cond": {"name": "x", "use": "office"}, "budget": {"name": "x", "use": "office"},
+            "smx": {"name": "x"}, "search": {"name": "x"}, "techqa": {"name": "x"}}
+SMXSTEP = "use"
+
+def call(b):
+    req = urllib.request.Request(U, json.dumps(b).encode(), {"content-type": "application/json", "user-agent": "Mozilla/5.0 mega-eval"})
+    for i in range(3):
+        try: return json.load(urllib.request.urlopen(req, timeout=90))
+        except Exception: time.sleep(1.5)
+    return {}
+
+def check(r, j):
+    p = j.get("profile") or {}
+    kind = r["kind"]; gold = r["gold"]; step = r["step"]
+    if kind == "unclear":
+        return bool(j.get("unclear")) or not p.get(step)
+    if kind == "smx":
+        rep = j.get("reply") or ""
+        return bool(j.get("side") or j.get("reply")) and bool(re.search(r["expect"], rep))
+    if kind == "search":
+        rep = j.get("reply") or ""
+        return len(j.get("picks") or []) >= 1 or bool(re.search("لقيت|مفيش|مالقيتش|دورت", rep))
+    if kind == "techqa":
+        rep = j.get("reply") or ""
+        if j.get("unclear") or not rep or len(rep) > 700: return False
+        return any(k in rep for k in r["expect"])
+    if isinstance(gold, list):
+        if step in ("games", "apps"):
+            arr = p.get(step) or []
+            names = " ".join((g.get("name") or "") for g in arr).lower()
+            return any(str(g).lower() in names for g in gold)
+        return any(str(p.get(step)) == str(g) for g in gold)
+    if step in ("games", "apps"):
+        arr = p.get(step) or []
+        return any(str(gold).lower()[:6] in (g.get("name") or "").lower() for g in arr)
+    return str(p.get(step)) == str(gold)
+
+def work(r):
+    step = r["step"] if r["kind"] in ("flow", "unclear") else SMXSTEP
+    prof = dict(PROFILES.get(r["step"], {"name": "x"}))
+    j = call({"profile": prof, "step": step, "text": r["user_text"]})
+    return r, check(r, j), j
+
+t0 = time.time()
+res = []
+with ThreadPoolExecutor(max_workers=10) as ex:
+    for out in ex.map(work, ROWS): res.append(out)
+ok = sum(1 for _, g, _ in res if g)
+print(f"MEGA-EVAL {BASE} rows={len(res)}  PASS {ok}/{len(res)} ({100*ok/max(1,len(res)):.1f}%)  in {time.time()-t0:.0f}s")
+for key, lab in ((lambda r: r["cat"], "BY CAT"),):
+    agg = {}
+    for r, g, _ in res:
+        a = agg.setdefault(key(r), [0, 0]); a[0] += bool(g); a[1] += 1
+    print(lab + ":")
+    for c in sorted(agg): a = agg[c]; print(f"  {c:10s} {a[0]}/{a[1]}")
+agg = {}
+for r, g, _ in res:
+    a = agg.setdefault(r["split"], [0, 0]); a[0] += bool(g); a[1] += 1
+print("BY SPLIT:", {k: f"{v[0]}/{v[1]}" for k, v in sorted(agg.items())})
+if SHOWFAILS:
+    print("FAILS:")
+    for r, g, j in res:
+        if not g:
+            rep = (j.get("reply") or "")[:70].replace("\n", " / ")
+            print(f"  [{r['cat']}/{r['split']}] {r['user_text'][:50]!r} gold={str(r['gold'])[:40]} reply={rep!r}")
