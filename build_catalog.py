@@ -60,6 +60,9 @@ def attrs(t):
     if m:a['mp']=int(m.group(1))
     return a
 phones=[];tabs=[];parts=[];spares=[];accs=[]
+PHONEACC=re.compile(r'(case|cover|جراب|كفر)\b.*\b(iphone|samsung|galaxy|oppo|vivo|redmi|xiaomi|realme|infinix|honor|tecno|poco|huawei|nokia|itel|pixel|motorola|ipad|a\d{2}|s\d{2})\b|\b(tpu|silicone|leather|magsafe)\b.*\bcase\b|\bcase\b.*\b(tpu|silicone|leather|magsafe)\b',re.I)
+SPACC=re.compile(r'power ?bank|wireless|magsafe|car charger|iphone|galaxy|redmi|xiaomi|oppo|vivo|realme|infinix|earbud|headphone|speaker|\bhdmi|cable|\bgan\b|\bpd\b|type-c|باور ?بانك|شاحن (موبايل|سيارة|لاسلكي)',re.I)
+LAPW=re.compile(r'laptop|notebook|macbook|لاب|thinkpad|ideapad|vivobook|zenbook|latitude|inspiron|probook|elitebook|thinkbook|predator|hinge|palmrest|so-?dimm|\b(dell|hp|lenovo|asus|acer|msi|toshiba|fujitsu|surface)\b|\b19(.5)?v\b|4.5 ?mm|7.4 ?mm',re.I)
 PARTCATS={'cpu','gpu','motherboard','ssd_hdd','psu','ram','case','monitor','prebuilt_pc','cooler'}
 for x in rows:
     ns=x['in_stock']!='1'
@@ -67,6 +70,9 @@ for x in rows:
     t=x['title'];p=pnum(x['price_egp']);c=x['category']
     if p<=0:continue
     isacc=bool(ACC.search(t))
+    # phone cases are not PC cases; chargers/adapters/cables not meant for laptops are accessories, not laptop spare parts
+    if c=='case' and PHONEACC.search(t):c='accessory'
+    if c=='spare_part' and SPACC.search(t) and not LAPW.search(t):c='accessory'
     if re.search(r'\bipad\b|galaxy tab|\btablet\b|\btab [a-z]?\d|lenovo tab|xiaomi pad|redmi pad|matepad',t,re.I) and not isacc and p>=2500 and not ns:
         it=mk(x,'tablet',brand(t,PHB+[('apple',r'ipad')]));it['a']=attrs(t);tabs.append(it);continue
     if c=='phone' and not isacc and p>=3000 and not PHX.search(t):
@@ -119,6 +125,7 @@ def _chipfix(g):
 for g in out['phone']:_chipfix(g)
 upd=re.search(r'parts_(.*)\.csv',src).group(1)
 for k,v in out.items():
-    if k in('acc','spare'):v=[g for g in v][:6000]
+    if k=='acc':v=sorted(v,key=lambda g:-g['n'])[:9000]
+    elif k=='spare':v=[g for g in v][:6000]
     json.dump({'updated':upd,'items':v},open(f'site/cat_{k}.json','w'),ensure_ascii=False,separators=(',',':'))
     print(k,len(v),'groups; multi-store:',sum(1 for g in v if g['n']>1))
