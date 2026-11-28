@@ -36,7 +36,7 @@ export async function handleAlerts(req,env,url){
   const e=b.sub&&b.sub.endpoint;if(typeof e!=="string"||!/^https:\/\//.test(e)||e.length>600)return J({ok:false},400);
   rec.subs=(rec.subs||[]).filter(s=>s.endpoint!==e);if(b.off)rec.subs=rec.subs;else rec.subs.push({endpoint:e});rec.subs=rec.subs.slice(-5);
   await env.LOGS.put("s:"+b.code,JSON.stringify(rec),{expirationTtl:31536000});return J({ok:true,push:rec.subs.length})}
- if(path==="/api/push/msg"){const k=url.searchParams.get("k")||"";if(!/^[A-Za-z0-9_\-]{20,60}$/.test(k))return J({},400);const m=await env.LOGS.get("m:"+k,"json");return J(m||{title:"لابتوب ريدار · تنبيه سعر",body:"في تغيير في أسعار منتجاتك",url:"/#/fav"})}
+ if(path==="/api/push/msg"){const k=url.searchParams.get("k")||"";if(!/^[A-Za-z0-9_\-]{20,60}$/.test(k))return J({},400);const m=await env.LOGS.get("m:"+k,"json");return J(m||{title:"اخترنالك · تنبيه سعر",body:"في تغيير في أسعار منتجاتك",url:"/#/fav"})}
  if(path==="/api/push/run"&&req.method==="POST"){
   const day=new Date().toISOString().slice(0,10),cursor=url.searchParams.get("cursor")||"";
   if(!cursor){if(await env.LOGS.get("run:"+day))return J({ok:true,skipped:"already ran today"});await env.LOGS.put("run:"+day,"1",{expirationTtl:172800})}
@@ -44,7 +44,7 @@ export async function handleAlerts(req,env,url){
   for(const k of l.keys){const rec=await env.LOGS.get(k.name,"json");if(!rec||!(rec.subs||[]).length)continue;checked++;
    const hits=await check(rec,P);if(!hits.length)continue;
    rec.n=rec.n||{};hits.forEach(h=>{rec.n[h.id]=h.p});
-   const m=hits.length===1?{title:"لابتوب ريدار · تنبيه سعر",body:short(hits[0].t)+" "+hits[0].why+" "+hits[0].p+" جنيه",url:"/#/p/"+hits[0].id}:{title:"لابتوب ريدار · تنبيه سعر",body:hits.length+" منتجات في قائمتك سعرها اتغير",url:"/#/fav"};
+   const m=hits.length===1?{title:"اخترنالك · تنبيه سعر",body:short(hits[0].t)+" "+hits[0].why+" "+hits[0].p+" جنيه",url:"/#/p/"+hits[0].id}:{title:"اخترنالك · تنبيه سعر",body:hits.length+" منتجات في قائمتك سعرها اتغير",url:"/#/fav"};
    const keep=[];for(const s of rec.subs){const h=await sha(s.endpoint);await env.LOGS.put("m:"+h,JSON.stringify(m),{expirationTtl:172800});
     try{const r=await push(env,s);if(r.status===404||r.status===410)continue;if(r.ok)sent++}catch(e){}keep.push(s)}
    rec.subs=keep;await env.LOGS.put(k.name,JSON.stringify(rec),{expirationTtl:31536000})}
