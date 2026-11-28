@@ -103,7 +103,7 @@
    "https://ahw.store/sitemap.xml"
   ],
   "method": "shopify_feed+jsonld",
-  "n": 43
+  "n": 42
  },
  {
   "domain": "alarabiya-computer.com",
@@ -141,6 +141,17 @@
   "base": "https://alfrensia.com",
   "home": 403,
   "plat": "blocked"
+ },
+ {
+  "domain": "alroaaya.com",
+  "base": "https://alroaaya.com",
+  "home": 200,
+  "plat": "woocommerce",
+  "sm": [
+   "https://alroaaya.com/sitemap_index.xml"
+  ],
+  "method": "woo_feed+jsonld",
+  "n": 0
  },
  {
   "domain": "alsaadeg.com",
@@ -334,6 +345,15 @@
   "n": 0
  },
  {
+  "domain": "buzztech.store",
+  "base": "https://buzztech.store",
+  "home": 200,
+  "plat": "other",
+  "sm": [],
+  "method": "jsonld",
+  "n": 0
+ },
+ {
   "domain": "cairosales.com",
   "base": "https://cairosales.com",
   "home": 200,
@@ -390,7 +410,20 @@
   "base": "https://codex-grp.com",
   "home": 200,
   "plat": "woocommerce",
-  "sm": [],
+  "sm": [
+   "https://codex-grp.com/sitemap_index.xml"
+  ],
+  "method": "woo_feed",
+  "n": 2
+ },
+ {
+  "domain": "compu-station.com",
+  "base": "https://compu-station.com",
+  "home": 200,
+  "plat": "woocommerce",
+  "sm": [
+   "https://compu-station.com/sitemap_index.xml"
+  ],
   "method": "woo_feed+jsonld",
   "n": 0
  },
@@ -425,7 +458,7 @@
    "https://www.compumarts.com/sitemap.xml"
   ],
   "method": "shopify_feed",
-  "n": 441
+  "n": 440
  },
  {
   "domain": "computecheg.com",
@@ -437,6 +470,15 @@
   ],
   "method": "woo_feed",
   "n": 7
+ },
+ {
+  "domain": "compuwaystore.com",
+  "base": "https://compuwaystore.com",
+  "home": 200,
+  "plat": "other",
+  "sm": [],
+  "method": "jsonld",
+  "n": 0
  },
  {
   "domain": "corvant.cc",
@@ -579,11 +621,11 @@
   "domain": "egy4gamers.com",
   "base": "https://egy4gamers.com",
   "home": 200,
-  "plat": "other",
+  "plat": "woocommerce",
   "sm": [
    "https://egy4gamers.com/sitemap_index.xml"
   ],
-  "method": "jsonld",
+  "method": "woo_feed+jsonld",
   "n": 0
  },
  {
@@ -640,13 +682,8 @@
  {
   "domain": "elghazawy.com",
   "base": "https://elghazawy.com",
-  "home": 200,
-  "plat": "other",
-  "sm": [
-   "https://elghazawy.com/sitemap.xml"
-  ],
-  "method": "jsonld",
-  "n": 0
+  "home": 500,
+  "plat": "blocked"
  },
  {
   "domain": "elhamdstore.com",
@@ -699,6 +736,17 @@
   ],
   "method": "woo_feed+jsonld",
   "n": 0
+ },
+ {
+  "domain": "elmasryatech.com",
+  "base": "https://elmasryatech.com",
+  "home": 200,
+  "plat": "woocommerce",
+  "sm": [
+   "https://elmasryatech.com/sitemap.xml"
+  ],
+  "method": "woo_feed+jsonld",
+  "n": 2
  },
  {
   "domain": "elmatjr.com",
@@ -768,8 +816,14 @@
  {
   "domain": "esterad.com.eg",
   "base": "https://esterad.com.eg",
-  "home": 403,
-  "plat": "blocked"
+  "home": 200,
+  "plat": "other",
+  "sm": [
+   "https://esterad.com.eg/sitemap.xml",
+   "https://esterad.com.eg/sitemap_index.xml"
+  ],
+  "method": "jsonld",
+  "n": 0
  },
  {
   "domain": "etcegy.com",
@@ -867,6 +921,17 @@
   "n": 0
  },
  {
+  "domain": "hawarystore.com",
+  "base": "https://hawarystore.com",
+  "home": 200,
+  "plat": "shopify",
+  "sm": [
+   "https://hawarystore.com/sitemap.xml"
+  ],
+  "method": "shopify_feed+jsonld",
+  "n": 0
+ },
+ {
   "domain": "hitechegypt.com",
   "base": "https://hitechegypt.com",
   "home": 200,
@@ -921,6 +986,17 @@
   "n": 0
  },
  {
+  "domain": "ink-egypt.com",
+  "base": "https://ink-egypt.com",
+  "home": 200,
+  "plat": "woocommerce",
+  "sm": [
+   "https://ink-egypt.com/sitemap.xml"
+  ],
+  "method": "woo_feed+jsonld",
+  "n": 0
+ },
+ {
   "domain": "intekstore.com",
   "base": "https://intekstore.com",
   "home": 200,
@@ -942,9 +1018,23 @@
  },
  {
   "domain": "iplusegypt.com",
-  "base": "https://www.iplusegypt.com",
-  "home": 0,
-  "plat": "unreachable"
+  "base": "https://iplusegypt.com",
+  "home": 200,
+  "plat": "other",
+  "sm": [],
+  "method": "jsonld",
+  "n": 0
+ },
+ {
+  "domain": "iqraa-eg.com",
+  "base": "https://iqraa-eg.com",
+  "home": 200,
+  "plat": "woocommerce",
+  "sm": [
+   "https://iqraa-eg.com/sitemap_index.xml"
+  ],
+  "method": "woo_feed+jsonld",
+  "n": 0
  },
  {
   "domain": "isupport-eg.com",
@@ -1079,7 +1169,7 @@
    "https://kimostore.net/sitemap.xml"
   ],
   "method": "shopify_feed",
-  "n": 245
+  "n": 242
  },
  {
   "domain": "knownstore.com",
@@ -1321,7 +1411,9 @@
   "base": "https://miamicenters.com",
   "home": 200,
   "plat": "other",
-  "sm": [],
+  "sm": [
+   "https://miamicenters.com/sitemap_index.xml"
+  ],
   "method": "jsonld",
   "n": 0
  },
@@ -1515,6 +1607,17 @@
   "n": 0
  },
  {
+  "domain": "okastore.online",
+  "base": "https://okastore.online",
+  "home": 200,
+  "plat": "woocommerce",
+  "sm": [
+   "https://okastore.online/sitemap_index.xml"
+  ],
+  "method": "woo_feed+jsonld",
+  "n": 0
+ },
+ {
   "domain": "olaps.net",
   "base": "https://olaps.net",
   "home": 200,
@@ -1565,7 +1668,7 @@
    "https://pentecheg.com/sitemap.xml"
   ],
   "method": "shopify_feed",
-  "n": 70
+  "n": 77
  },
  {
   "domain": "planetgate.net",
@@ -1615,7 +1718,7 @@
    "https://priceteq.com/pt-sitemap.xml"
   ],
   "method": "jsonld",
-  "n": 0
+  "n": 9
  },
  {
   "domain": "prieq.com",
@@ -1638,6 +1741,17 @@
   "n": 0
  },
  {
+  "domain": "printersmarketegy.com",
+  "base": "https://printersmarketegy.com",
+  "home": 200,
+  "plat": "woocommerce",
+  "sm": [
+   "https://printersmarketegy.com/wp-sitemap.xml"
+  ],
+  "method": "woo_feed+jsonld",
+  "n": 0
+ },
+ {
   "domain": "prizero.net",
   "base": "https://prizero.net",
   "home": 200,
@@ -1647,6 +1761,28 @@
   ],
   "method": "jsonld",
   "n": 48
+ },
+ {
+  "domain": "prof4eg.com",
+  "base": "https://prof4eg.com",
+  "home": 200,
+  "plat": "woocommerce",
+  "sm": [
+   "https://prof4eg.com/wp-sitemap.xml"
+  ],
+  "method": "woo_feed+jsonld",
+  "n": 0
+ },
+ {
+  "domain": "prymecart.com",
+  "base": "https://prymecart.com",
+  "home": 200,
+  "plat": "woocommerce",
+  "sm": [
+   "https://prymecart.com/sitemap_index.xml"
+  ],
+  "method": "woo_feed+jsonld",
+  "n": 0
  },
  {
   "domain": "quality-egypt.com",
@@ -1678,14 +1814,8 @@
  {
   "domain": "raneen.com",
   "base": "https://raneen.com",
-  "home": 200,
-  "plat": "other",
-  "sm": [
-   "https://www.raneen.com/sitemap/sitemap_ar.xml",
-   "https://www.raneen.com/sitemap/sitemap_en.xml"
-  ],
-  "method": "jsonld",
-  "n": 0
+  "home": 405,
+  "plat": "blocked"
  },
  {
   "domain": "rashadtech.com",
@@ -1717,6 +1847,17 @@
    "https://www.rayashop.com/en-sitemap.xml"
   ],
   "method": "jsonld",
+  "n": 0
+ },
+ {
+  "domain": "rebuy-box.com",
+  "base": "https://rebuy-box.com",
+  "home": 200,
+  "plat": "shopify",
+  "sm": [
+   "https://www.rebuy-box.com/sitemap.xml"
+  ],
+  "method": "shopify_feed+jsonld",
   "n": 0
  },
  {
@@ -1763,6 +1904,17 @@
    "https://shamystores.com/apps/seo-sitemaps/shamystores/pages-sitemap.xml"
   ],
   "method": "shopify_feed+jsonld",
+  "n": 0
+ },
+ {
+  "domain": "share7a.com",
+  "base": "https://share7a.com",
+  "home": 200,
+  "plat": "woocommerce",
+  "sm": [
+   "https://share7a.com/sitemap_index.xml"
+  ],
+  "method": "woo_feed+jsonld",
   "n": 0
  },
  {
@@ -2093,6 +2245,19 @@
   "n": 0
  },
  {
+  "domain": "tp.com.eg",
+  "base": "https://tp.com.eg",
+  "home": 200,
+  "plat": "woocommerce",
+  "sm": [
+   "https://www.tp.com.eg/sitemap.xml",
+   "https://www.tp.com.eg/blog/sitemap.xml",
+   "https://www.tp.com.eg/contact/sitemap.xml"
+  ],
+  "method": "woo_feed+jsonld",
+  "n": 0
+ },
+ {
   "domain": "tpc-store.com",
   "base": "https://tpc-store.com",
   "home": 200,
@@ -2124,6 +2289,17 @@
   ],
   "method": "shopify_feed",
   "n": 65
+ },
+ {
+  "domain": "trademark-eg.com",
+  "base": "https://trademark-eg.com",
+  "home": 200,
+  "plat": "woocommerce",
+  "sm": [
+   "https://trademark-eg.com/sitemap_index.xml"
+  ],
+  "method": "woo_feed",
+  "n": 166
  },
  {
   "domain": "tsb-eg.com",
@@ -2160,14 +2336,9 @@
  },
  {
   "domain": "updatestore.co",
-  "base": "https://updatestore.co",
-  "home": 200,
-  "plat": "woocommerce",
-  "sm": [
-   "https://updatestore.co/sitemap_index.xml"
-  ],
-  "method": "woo_feed+jsonld",
-  "n": 0
+  "base": "https://www.updatestore.co",
+  "home": 0,
+  "plat": "unreachable"
  },
  {
   "domain": "uptodate.store",
@@ -2178,7 +2349,7 @@
    "https://uptodate.store/wp-sitemap.xml"
   ],
   "method": "woo_feed+jsonld",
-  "n": 14
+  "n": 0
  },
  {
   "domain": "venomtecheg.com",
@@ -2203,12 +2374,23 @@
   "n": 6
  },
  {
+  "domain": "vontx.com",
+  "base": "https://vontx.com",
+  "home": 200,
+  "plat": "shopify",
+  "sm": [
+   "https://vontx.com/sitemap.xml"
+  ],
+  "method": "shopify_feed",
+  "n": 2
+ },
+ {
   "domain": "wb.com.eg",
   "base": "https://wb.com.eg",
   "home": 200,
-  "plat": "other",
+  "plat": "woocommerce",
   "sm": [],
-  "method": "jsonld",
+  "method": "woo_feed+jsonld",
   "n": 0
  },
  {

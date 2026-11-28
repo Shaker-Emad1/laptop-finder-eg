@@ -38,7 +38,14 @@ out=[]
 for i,r in last.items():
     x=L.get(i)
     if not x or x["price_flag"]: continue
+    if str(r.get("in_stock","1"))=="0": continue  # sold out at the store: never shown as available
     out.append({"id":i,"s":x["store"],"u":x["url"],"t":x["title"],"b":x["brand"],"m":x["model_id"],"c":x["condition"],"cpu":x["cpu"],"g":x["cpu_gen"],"r":x["ram_gb"],"st":x["storage"],"gpu":x["gpu"],"sc":(x["screen_in"] if x["screen_in"] else (lambda r:r[0])(infer_screen(x["title"],x["brand"])) or ""),"sci":0 if x["screen_in"] else (1 if infer_screen(x["title"],x["brand"])[0] else 0),"p":float(r["price"]),"o":r["compare_at"],"im":x["image"],"h":hist[i]})
+# drop duplicate (store,title) rows, keep the cheapest
+_best={}
+for x in out:
+    k=(x["s"]," ".join(x["t"].lower().split()))
+    if k not in _best or x["p"]<_best[k]["p"]: _best[k]=x
+_keep={id(v) for v in _best.values()};out=[x for x in out if id(x) in _keep]
 os.makedirs("site",exist_ok=True)
 json.dump({"updated":os.path.basename(days[-1])[:-7],"items":out},open("site/data.json","w"),ensure_ascii=False,separators=(",",":"))
 print(len(out),"items for site, days",len(days))
