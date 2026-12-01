@@ -108,7 +108,7 @@
    "https://ahw.store/sitemap.xml"
   ],
   "method": "shopify_feed+jsonld",
-  "n": 42
+  "n": 43
  },
  {
   "domain": "alarabiya-computer.com",
@@ -194,7 +194,7 @@
    "https://altyseer.com/wp-sitemap.xml"
   ],
   "method": "woo_feed",
-  "n": 7
+  "n": 6
  },
  {
   "domain": "aluurastore.com",
@@ -234,7 +234,7 @@
    "https://amlaptop.com/sitemap_index.xml"
   ],
   "method": "woo_feed+jsonld",
-  "n": 31
+  "n": 27
  },
  {
   "domain": "annoshka.com",
@@ -275,7 +275,7 @@
   "plat": "woocommerce",
   "sm": [],
   "method": "woo_feed",
-  "n": 21
+  "n": 22
  },
  {
   "domain": "bekofy.com",
@@ -468,7 +468,7 @@
    "https://www.compumarts.com/sitemap.xml"
   ],
   "method": "shopify_feed",
-  "n": 439
+  "n": 433
  },
  {
   "domain": "computecheg.com",
@@ -564,7 +564,7 @@
    "https://dream2000.com/sitemap.xml"
   ],
   "method": "shopify_feed",
-  "n": 172
+  "n": 171
  },
  {
   "domain": "ecc-alex.com",
@@ -665,7 +665,7 @@
   "plat": "woocommerce",
   "sm": [],
   "method": "woo_feed+jsonld",
-  "n": 9
+  "n": 5
  },
  {
   "domain": "elbadrgroupeg.store",
@@ -894,7 +894,7 @@
    "https://gadedly.com/sitemap.xml"
   ],
   "method": "shopify_feed",
-  "n": 10
+  "n": 13
  },
  {
   "domain": "gebnalk.store",
@@ -959,9 +959,14 @@
  },
  {
   "domain": "ict-store.com",
-  "base": "https://www.ict-store.com",
-  "home": 0,
-  "plat": "unreachable"
+  "base": "https://ict-store.com",
+  "home": 200,
+  "plat": "woocommerce",
+  "sm": [
+   "https://ict-store.com/sitemap_index.xml"
+  ],
+  "method": "woo_feed",
+  "n": 6
  },
  {
   "domain": "ictechdistribution.com",
@@ -997,7 +1002,7 @@
   "home": 200,
   "plat": "woocommerce",
   "sm": [
-   "https://ink-egypt.com/sitemap.xml"
+   "https://ink-egypt.com/index.php/sitemap.xml"
   ],
   "method": "woo_feed+jsonld",
   "n": 0
@@ -1053,7 +1058,7 @@
    "https://isupport-eg.com/sitemap_index.xml"
   ],
   "method": "woo_feed+jsonld",
-  "n": 6
+  "n": 9
  },
  {
   "domain": "itech.eg",
@@ -1131,7 +1136,7 @@
    "https://jehazk.com/sitemap_index.xml"
   ],
   "method": "woo_feed+jsonld",
-  "n": 2
+  "n": 0
  },
  {
   "domain": "jent-egy.com",
@@ -1177,7 +1182,7 @@
    "https://kimostore.net/sitemap.xml"
   ],
   "method": "shopify_feed",
-  "n": 241
+  "n": 238
  },
  {
   "domain": "knownstore.com",
@@ -1381,7 +1386,7 @@
    "https://mediacomputereg.com/sitemap.xml"
   ],
   "method": "woo_feed",
-  "n": 112
+  "n": 109
  },
  {
   "domain": "mega-tech-eg.com",
@@ -1401,7 +1406,7 @@
   "plat": "woocommerce",
   "sm": [],
   "method": "woo_feed",
-  "n": 175
+  "n": 178
  },
  {
   "domain": "mhubstore.com",
@@ -1500,7 +1505,7 @@
    "https://mobilemasr.com/sitemap.xml"
   ],
   "method": "jsonld",
-  "n": 13
+  "n": 12
  },
  {
   "domain": "mobileshop.com.eg",
@@ -1586,8 +1591,7 @@
    "https://nileshopper.com/sitemap.xml",
    "https://nileshopper.com/products/sitemap/1.xml",
    "https://nileshopper.com/products/sitemap/2.xml",
-   "https://nileshopper.com/products/sitemap/3.xml",
-   "https://nileshopper.com/products/sitemap/4.xml"
+   "https://nileshopper.com/products/sitemap/3.xml"
   ],
   "method": "woo_feed+jsonld",
   "n": 0
@@ -1609,7 +1613,7 @@
   "home": 200,
   "plat": "woocommerce",
   "sm": [
-   "https://www.ocean.com.eg/wp-sitemap.xml"
+   "https://www.ocean.com.eg/sitemap.xml"
   ],
   "method": "woo_feed+jsonld",
   "n": 0
@@ -1728,7 +1732,7 @@
    "https://priceteq.com/pt-sitemap.xml"
   ],
   "method": "jsonld",
-  "n": 0
+  "n": 9
  },
  {
   "domain": "prieq.com",
@@ -1805,13 +1809,10 @@
  },
  {
   "domain": "qualityeg.com",
-  "base": "https://qualityeg.com",
+  "base": "https://www.qualityeg.com",
   "home": 200,
   "plat": "other",
-  "sm": [
-   "https://www.qualityeg.com/sitemap.xml",
-   "https://www.qualityeg.com/sitemap.xml"
-  ],
+  "sm": [],
   "method": "jsonld",
   "n": 0
  },
@@ -2057,7 +2058,7 @@
    "https://smartshop-it.com/sitemap.xml"
   ],
   "method": "shopify_feed",
-  "n": 178
+  "n": 180
  },
  {
   "domain": "smarttechnology-eg.com",
@@ -2355,14 +2356,9 @@
  },
  {
   "domain": "updatestore.co",
-  "base": "https://updatestore.co",
-  "home": 200,
-  "plat": "woocommerce",
-  "sm": [
-   "https://updatestore.co/sitemap_index.xml"
-  ],
-  "method": "woo_feed+jsonld",
-  "n": 0
+  "base": "https://www.updatestore.co",
+  "home": 0,
+  "plat": "unreachable"
  },
  {
   "domain": "uptodate.store",
