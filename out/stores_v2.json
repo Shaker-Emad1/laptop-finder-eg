@@ -108,7 +108,7 @@
    "https://ahw.store/sitemap.xml"
   ],
   "method": "shopify_feed+jsonld",
-  "n": 42
+  "n": 43
  },
  {
   "domain": "alarabiya-computer.com",
@@ -133,8 +133,13 @@
  {
   "domain": "alexstore-eg.com",
   "base": "https://alexstore-eg.com",
-  "home": 500,
-  "plat": "blocked"
+  "home": 200,
+  "plat": "other",
+  "sm": [
+   "https://alexstore-eg.com/sitemap.xml"
+  ],
+  "method": "jsonld",
+  "n": 0
  },
  {
   "domain": "alfrensia.com",
@@ -178,7 +183,7 @@
    "https://alsahaba.com.eg/sitemap_index.xml"
   ],
   "method": "woo_feed",
-  "n": 15
+  "n": 14
  },
  {
   "domain": "altyseer.com",
@@ -397,7 +402,7 @@
    "https://clickstoreeg.com/google/merchant-feed.xml"
   ],
   "method": "jsonld",
-  "n": 30
+  "n": 31
  },
  {
   "domain": "clixeg.com",
@@ -660,18 +665,16 @@
   "plat": "woocommerce",
   "sm": [],
   "method": "woo_feed+jsonld",
-  "n": 9
+  "n": 0
  },
  {
   "domain": "elbadrgroupeg.store",
   "base": "https://elbadrgroupeg.store",
   "home": 200,
   "plat": "other",
-  "sm": [
-   "https://elbadrgroupeg.store/sitemap.xml"
-  ],
+  "sm": [],
   "method": "jsonld",
-  "n": 25
+  "n": 0
  },
  {
   "domain": "electroart.net",
@@ -687,13 +690,8 @@
  {
   "domain": "elghazawy.com",
   "base": "https://elghazawy.com",
-  "home": 200,
-  "plat": "other",
-  "sm": [
-   "https://elghazawy.com/sitemap.xml"
-  ],
-  "method": "jsonld",
-  "n": 2
+  "home": 500,
+  "plat": "blocked"
  },
  {
   "domain": "elhamdstore.com",
@@ -954,14 +952,9 @@
  },
  {
   "domain": "ict-store.com",
-  "base": "https://ict-store.com",
-  "home": 200,
-  "plat": "woocommerce",
-  "sm": [
-   "https://ict-store.com/sitemap_index.xml"
-  ],
-  "method": "woo_feed",
-  "n": 6
+  "base": "https://www.ict-store.com",
+  "home": 0,
+  "plat": "unreachable"
  },
  {
   "domain": "ictechdistribution.com",
@@ -1024,12 +1017,9 @@
  },
  {
   "domain": "iplusegypt.com",
-  "base": "https://iplusegypt.com",
-  "home": 200,
-  "plat": "other",
-  "sm": [],
-  "method": "jsonld",
-  "n": 0
+  "base": "https://www.iplusegypt.com",
+  "home": 0,
+  "plat": "unreachable"
  },
  {
   "domain": "iqraa-eg.com",
@@ -1131,7 +1121,7 @@
    "https://jehazk.com/sitemap_index.xml"
   ],
   "method": "woo_feed+jsonld",
-  "n": 0
+  "n": 2
  },
  {
   "domain": "jent-egy.com",
@@ -1177,7 +1167,7 @@
    "https://kimostore.net/sitemap.xml"
   ],
   "method": "shopify_feed",
-  "n": 234
+  "n": 237
  },
  {
   "domain": "knownstore.com",
@@ -1319,8 +1309,13 @@
  {
   "domain": "livestores.co",
   "base": "https://livestores.co",
-  "home": 403,
-  "plat": "blocked"
+  "home": 200,
+  "plat": "woocommerce",
+  "sm": [
+   "https://livestores.co/sitemap_index.xml"
+  ],
+  "method": "woo_feed+jsonld",
+  "n": 0
  },
  {
   "domain": "lqta-eg.com",
@@ -1370,8 +1365,13 @@
  {
   "domain": "mediacomputereg.com",
   "base": "https://mediacomputereg.com",
-  "home": 403,
-  "plat": "blocked"
+  "home": 200,
+  "plat": "woocommerce",
+  "sm": [
+   "https://mediacomputereg.com/sitemap.xml"
+  ],
+  "method": "woo_feed",
+  "n": 113
  },
  {
   "domain": "mega-tech-eg.com",
@@ -1579,8 +1579,7 @@
    "https://nileshopper.com/products/sitemap/3.xml",
    "https://nileshopper.com/products/sitemap/4.xml",
    "https://nileshopper.com/products/sitemap/5.xml",
-   "https://nileshopper.com/products/sitemap/6.xml",
-   "https://nileshopper.com/products/sitemap/7.xml"
+   "https://nileshopper.com/products/sitemap/6.xml"
   ],
   "method": "shopify_feed+jsonld",
   "n": 0
@@ -1721,7 +1720,7 @@
    "https://priceteq.com/pt-sitemap.xml"
   ],
   "method": "jsonld",
-  "n": 0
+  "n": 10
  },
  {
   "domain": "prieq.com",
@@ -1960,7 +1959,7 @@
    "https://shikostore.com/sitemap.xml"
   ],
   "method": "shopify_feed",
-  "n": 123
+  "n": 124
  },
  {
   "domain": "shop.halan.com",
@@ -2050,7 +2049,7 @@
    "https://smartshop-it.com/sitemap.xml"
   ],
   "method": "shopify_feed",
-  "n": 181
+  "n": 184
  },
  {
   "domain": "smarttechnology-eg.com",
@@ -2119,7 +2118,7 @@
    "https://store.techspoteg.com/sitemap.xml"
   ],
   "method": "jsonld",
-  "n": 30
+  "n": 0
  },
  {
   "domain": "sunlitesystems.com",
@@ -2180,7 +2179,7 @@
    "https://targetstoreg.com/sitemap.xml"
   ],
   "method": "shopify_feed",
-  "n": 27
+  "n": 26
  },
  {
   "domain": "technoplaze-eg.com",
@@ -2315,14 +2314,9 @@
  },
  {
   "domain": "tsb-eg.com",
-  "base": "https://tsb-eg.com",
-  "home": 200,
-  "plat": "woocommerce",
-  "sm": [
-   "https://www.tsb-eg.com/sitemap.xml"
-  ],
-  "method": "woo_feed+jsonld",
-  "n": 19
+  "base": "https://www.tsb-eg.com",
+  "home": 0,
+  "plat": "unreachable"
  },
  {
   "domain": "tv-it.com",
