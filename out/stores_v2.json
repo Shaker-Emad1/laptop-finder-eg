@@ -59,9 +59,12 @@
   "base": "https://abcshop-eg.com",
   "home": 200,
   "plat": "other",
-  "sm": [],
+  "sm": [
+   "https://www.abcshop-eg.com/sitemap.xml",
+   "https://www.abcshop-eg.com/sitemap.xml"
+  ],
   "method": "jsonld",
-  "n": 0
+  "n": 4
  },
  {
   "domain": "activestore-as.com",
@@ -105,7 +108,7 @@
    "https://ahw.store/sitemap.xml"
   ],
   "method": "shopify_feed+jsonld",
-  "n": 42
+  "n": 43
  },
  {
   "domain": "alarabiya-computer.com",
@@ -465,7 +468,7 @@
    "https://www.compumarts.com/sitemap.xml"
   ],
   "method": "shopify_feed",
-  "n": 433
+  "n": 431
  },
  {
   "domain": "computecheg.com",
@@ -561,7 +564,7 @@
    "https://dream2000.com/sitemap.xml"
   ],
   "method": "shopify_feed",
-  "n": 171
+  "n": 172
  },
  {
   "domain": "ecc-alex.com",
@@ -662,16 +665,13 @@
   "plat": "woocommerce",
   "sm": [],
   "method": "woo_feed+jsonld",
-  "n": 9
+  "n": 8
  },
  {
   "domain": "elbadrgroupeg.store",
   "base": "https://elbadrgroupeg.store",
-  "home": 200,
-  "plat": "other",
-  "sm": [],
-  "method": "jsonld",
-  "n": 0
+  "home": 503,
+  "plat": "blocked"
  },
  {
   "domain": "electroart.net",
@@ -955,8 +955,8 @@
   "sm": [
    "https://ict-store.com/sitemap_index.xml"
   ],
-  "method": "woo_feed+jsonld",
-  "n": 0
+  "method": "woo_feed",
+  "n": 6
  },
  {
   "domain": "ictechdistribution.com",
@@ -1019,12 +1019,9 @@
  },
  {
   "domain": "iplusegypt.com",
-  "base": "https://iplusegypt.com",
-  "home": 200,
-  "plat": "other",
-  "sm": [],
-  "method": "jsonld",
-  "n": 0
+  "base": "https://www.iplusegypt.com",
+  "home": 0,
+  "plat": "unreachable"
  },
  {
   "domain": "iqraa-eg.com",
@@ -1172,7 +1169,7 @@
    "https://kimostore.net/sitemap.xml"
   ],
   "method": "shopify_feed",
-  "n": 236
+  "n": 235
  },
  {
   "domain": "knownstore.com",
@@ -1391,12 +1388,9 @@
  },
  {
   "domain": "meststores.com",
-  "base": "https://meststores.com",
-  "home": 200,
-  "plat": "woocommerce",
-  "sm": [],
-  "method": "woo_feed",
-  "n": 186
+  "base": "https://www.meststores.com",
+  "home": 0,
+  "plat": "unreachable"
  },
  {
   "domain": "mhubstore.com",
@@ -1726,7 +1720,7 @@
    "https://priceteq.com/pt-sitemap.xml"
   ],
   "method": "jsonld",
-  "n": 0
+  "n": 11
  },
  {
   "domain": "prieq.com",
@@ -1925,7 +1919,7 @@
  },
  {
   "domain": "share7a.com",
-  "base": "https://share7a.com",
+  "base": "https://www.share7a.com",
   "home": 200,
   "plat": "woocommerce",
   "sm": [
@@ -2055,7 +2049,7 @@
    "https://smartshop-it.com/sitemap.xml"
   ],
   "method": "shopify_feed",
-  "n": 184
+  "n": 185
  },
  {
   "domain": "smarttechnology-eg.com",
