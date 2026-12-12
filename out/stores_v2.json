@@ -177,8 +177,13 @@
  {
   "domain": "alsahaba.com.eg",
   "base": "https://alsahaba.com.eg",
-  "home": 503,
-  "plat": "blocked"
+  "home": 200,
+  "plat": "woocommerce",
+  "sm": [
+   "https://alsahaba.com.eg/sitemap_index.xml"
+  ],
+  "method": "woo_feed",
+  "n": 18
  },
  {
   "domain": "altyseer.com",
@@ -270,7 +275,7 @@
   "plat": "woocommerce",
   "sm": [],
   "method": "woo_feed",
-  "n": 17
+  "n": 16
  },
  {
   "domain": "bekofy.com",
@@ -474,7 +479,7 @@
    "https://computecheg.com/sitemap_index.xml"
   ],
   "method": "woo_feed",
-  "n": 14
+  "n": 15
  },
  {
   "domain": "compuwaystore.com",
@@ -1032,15 +1037,8 @@
  {
   "domain": "isupport-eg.com",
   "base": "https://isupport-eg.com",
-  "home": 200,
-  "plat": "woocommerce",
-  "sm": [
-   "https://isupport-eg.com/sitemap.xml",
-   "https://isupport-eg.com/news-sitemap.xml",
-   "https://isupport-eg.com/sitemap_index.xml"
-  ],
-  "method": "woo_feed+jsonld",
-  "n": 9
+  "home": 404,
+  "plat": "blocked"
  },
  {
   "domain": "itech.eg",
@@ -1164,7 +1162,7 @@
    "https://kimostore.net/sitemap.xml"
   ],
   "method": "shopify_feed",
-  "n": 233
+  "n": 232
  },
  {
   "domain": "knownstore.com",
@@ -1372,14 +1370,9 @@
  },
  {
   "domain": "mega-tech-eg.com",
-  "base": "https://mega-tech-eg.com",
-  "home": 200,
-  "plat": "other",
-  "sm": [
-   "/sitemap.xml"
-  ],
-  "method": "jsonld",
-  "n": 0
+  "base": "https://www.mega-tech-eg.com",
+  "home": 0,
+  "plat": "unreachable"
  },
  {
   "domain": "meststores.com",
@@ -1918,18 +1911,23 @@
  {
   "domain": "shiftstore-eg.com",
   "base": "https://shiftstore-eg.com",
-  "home": 403,
-  "plat": "blocked"
+  "home": 200,
+  "plat": "woocommerce",
+  "sm": [
+   "https://shiftstore-eg.com/sitemap_index.xml"
+  ],
+  "method": "woo_feed+jsonld",
+  "n": 5
  },
  {
   "domain": "shikogamestore.com",
   "base": "https://shikogamestore.com",
   "home": 200,
-  "plat": "other",
+  "plat": "woocommerce",
   "sm": [
    "https://shikogamestore.com/sitemap_index.xml"
   ],
-  "method": "jsonld",
+  "method": "woo_feed+jsonld",
   "n": 0
  },
  {
@@ -1941,7 +1939,7 @@
    "https://shikostore.com/sitemap.xml"
   ],
   "method": "shopify_feed",
-  "n": 126
+  "n": 127
  },
  {
   "domain": "shop.halan.com",
