@@ -108,7 +108,7 @@
    "https://ahw.store/sitemap.xml"
   ],
   "method": "shopify_feed+jsonld",
-  "n": 42
+  "n": 43
  },
  {
   "domain": "alarabiya-computer.com",
@@ -183,7 +183,7 @@
    "https://alsahaba.com.eg/sitemap_index.xml"
   ],
   "method": "woo_feed",
-  "n": 18
+  "n": 15
  },
  {
   "domain": "altyseer.com",
@@ -468,7 +468,7 @@
    "https://www.compumarts.com/sitemap.xml"
   ],
   "method": "shopify_feed",
-  "n": 421
+  "n": 422
  },
  {
   "domain": "computecheg.com",
@@ -479,7 +479,7 @@
    "https://computecheg.com/sitemap_index.xml"
   ],
   "method": "woo_feed",
-  "n": 15
+  "n": 16
  },
  {
   "domain": "compuwaystore.com",
@@ -564,7 +564,7 @@
    "https://dream2000.com/sitemap.xml"
   ],
   "method": "shopify_feed",
-  "n": 172
+  "n": 171
  },
  {
   "domain": "ecc-alex.com",
@@ -806,7 +806,7 @@
    "https://ennap.com/sitemap.xml"
   ],
   "method": "shopify_feed",
-  "n": 488
+  "n": 489
  },
  {
   "domain": "eskendria.com",
@@ -1037,8 +1037,13 @@
  {
   "domain": "isupport-eg.com",
   "base": "https://isupport-eg.com",
-  "home": 404,
-  "plat": "blocked"
+  "home": 200,
+  "plat": "woocommerce",
+  "sm": [
+   "https://isupport-eg.com/index.php/sitemap.xml"
+  ],
+  "method": "woo_feed+jsonld",
+  "n": 0
  },
  {
   "domain": "itech.eg",
@@ -1162,7 +1167,7 @@
    "https://kimostore.net/sitemap.xml"
   ],
   "method": "shopify_feed",
-  "n": 232
+  "n": 234
  },
  {
   "domain": "knownstore.com",
@@ -1366,7 +1371,7 @@
    "https://mediacomputereg.com/sitemap.xml"
   ],
   "method": "woo_feed",
-  "n": 108
+  "n": 110
  },
  {
   "domain": "mega-tech-eg.com",
@@ -1481,7 +1486,7 @@
    "https://mobilemasr.com/sitemap.xml"
   ],
   "method": "jsonld",
-  "n": 11
+  "n": 5
  },
  {
   "domain": "mobileshop.com.eg",
@@ -1569,8 +1574,7 @@
    "https://nileshopper.com/products/sitemap/2.xml",
    "https://nileshopper.com/products/sitemap/3.xml",
    "https://nileshopper.com/products/sitemap/4.xml",
-   "https://nileshopper.com/products/sitemap/5.xml",
-   "https://nileshopper.com/products/sitemap/6.xml"
+   "https://nileshopper.com/products/sitemap/5.xml"
   ],
   "method": "shopify_feed+jsonld",
   "n": 0
@@ -1711,7 +1715,7 @@
    "https://priceteq.com/pt-sitemap.xml"
   ],
   "method": "jsonld",
-  "n": 0
+  "n": 9
  },
  {
   "domain": "prieq.com",
@@ -1788,9 +1792,15 @@
  },
  {
   "domain": "qualityeg.com",
-  "base": "https://www.qualityeg.com",
-  "home": 0,
-  "plat": "unreachable"
+  "base": "https://qualityeg.com",
+  "home": 200,
+  "plat": "other",
+  "sm": [
+   "https://www.qualityeg.com/sitemap.xml",
+   "https://www.qualityeg.com/sitemap.xml"
+  ],
+  "method": "jsonld",
+  "n": 0
  },
  {
   "domain": "ram-egypt.com",
@@ -1917,17 +1927,17 @@
    "https://shiftstore-eg.com/sitemap_index.xml"
   ],
   "method": "woo_feed+jsonld",
-  "n": 5
+  "n": 19
  },
  {
   "domain": "shikogamestore.com",
   "base": "https://shikogamestore.com",
   "home": 200,
-  "plat": "woocommerce",
+  "plat": "other",
   "sm": [
    "https://shikogamestore.com/sitemap_index.xml"
   ],
-  "method": "woo_feed+jsonld",
+  "method": "jsonld",
   "n": 0
  },
  {
@@ -2029,7 +2039,7 @@
    "https://smartshop-it.com/sitemap.xml"
   ],
   "method": "shopify_feed",
-  "n": 186
+  "n": 187
  },
  {
   "domain": "smarttechnology-eg.com",
