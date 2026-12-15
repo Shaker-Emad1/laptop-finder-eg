@@ -108,7 +108,7 @@
    "https://ahw.store/sitemap.xml"
   ],
   "method": "shopify_feed+jsonld",
-  "n": 42
+  "n": 40
  },
  {
   "domain": "alarabiya-computer.com",
@@ -128,7 +128,7 @@
   "plat": "other",
   "sm": [],
   "method": "jsonld",
-  "n": 52
+  "n": 50
  },
  {
   "domain": "alexstore-eg.com",
@@ -144,8 +144,13 @@
  {
   "domain": "alfrensia.com",
   "base": "https://alfrensia.com",
-  "home": 403,
-  "plat": "blocked"
+  "home": 200,
+  "plat": "woocommerce",
+  "sm": [
+   "https://alfrensia.com/sitemap_index.xml"
+  ],
+  "method": "woo_feed",
+  "n": 246
  },
  {
   "domain": "alroaaya.com",
@@ -178,7 +183,7 @@
    "https://alsahaba.com.eg/sitemap_index.xml"
   ],
   "method": "woo_feed",
-  "n": 14
+  "n": 13
  },
  {
   "domain": "altyseer.com",
@@ -270,7 +275,7 @@
   "plat": "woocommerce",
   "sm": [],
   "method": "woo_feed",
-  "n": 16
+  "n": 15
  },
  {
   "domain": "bekofy.com",
@@ -474,7 +479,7 @@
    "https://computecheg.com/sitemap_index.xml"
   ],
   "method": "woo_feed",
-  "n": 15
+  "n": 14
  },
  {
   "domain": "compuwaystore.com",
@@ -559,7 +564,7 @@
    "https://dream2000.com/sitemap.xml"
   ],
   "method": "shopify_feed",
-  "n": 170
+  "n": 169
  },
  {
   "domain": "ecc-alex.com",
@@ -665,8 +670,11 @@
  {
   "domain": "elbadrgroupeg.store",
   "base": "https://elbadrgroupeg.store",
-  "home": 503,
-  "plat": "blocked"
+  "home": 200,
+  "plat": "other",
+  "sm": [],
+  "method": "jsonld",
+  "n": 0
  },
  {
   "domain": "electroart.net",
@@ -818,14 +826,8 @@
  {
   "domain": "esterad.com.eg",
   "base": "https://esterad.com.eg",
-  "home": 200,
-  "plat": "other",
-  "sm": [
-   "https://esterad.com.eg/sitemap.xml",
-   "https://esterad.com.eg/sitemap_index.xml"
-  ],
-  "method": "jsonld",
-  "n": 0
+  "home": 403,
+  "plat": "blocked"
  },
  {
   "domain": "etcegy.com",
@@ -1168,7 +1170,7 @@
    "https://kimostore.net/sitemap.xml"
   ],
   "method": "shopify_feed",
-  "n": 234
+  "n": 232
  },
  {
   "domain": "knownstore.com",
@@ -1288,13 +1290,8 @@
  {
   "domain": "ldnioegypt.com",
   "base": "https://ldnioegypt.com",
-  "home": 200,
-  "plat": "woocommerce",
-  "sm": [
-   "https://www.ldnioegypt.com/sitemap_index.xml"
-  ],
-  "method": "woo_feed+jsonld",
-  "n": 0
+  "home": 523,
+  "plat": "blocked"
  },
  {
   "domain": "lenok-egypt.com",
@@ -1487,7 +1484,7 @@
    "https://mobilemasr.com/sitemap.xml"
   ],
   "method": "jsonld",
-  "n": 4
+  "n": 8
  },
  {
   "domain": "mobileshop.com.eg",
@@ -1518,7 +1515,7 @@
    "https://montagstore.com/sitemap.xml"
   ],
   "method": "shopify_feed",
-  "n": 97
+  "n": 96
  },
  {
   "domain": "moreshopping.com",
@@ -1575,7 +1572,8 @@
    "https://nileshopper.com/products/sitemap/2.xml",
    "https://nileshopper.com/products/sitemap/3.xml",
    "https://nileshopper.com/products/sitemap/4.xml",
-   "https://nileshopper.com/products/sitemap/5.xml"
+   "https://nileshopper.com/products/sitemap/5.xml",
+   "https://nileshopper.com/products/sitemap/6.xml"
   ],
   "method": "shopify_feed+jsonld",
   "n": 0
@@ -1633,7 +1631,7 @@
    "https://paragoncomputer.com/sitemap_index.xml"
   ],
   "method": "woo_feed+jsonld",
-  "n": 32
+  "n": 33
  },
  {
   "domain": "payer-eg.com",
@@ -1666,7 +1664,7 @@
    "https://pentecheg.com/sitemap.xml"
   ],
   "method": "shopify_feed",
-  "n": 79
+  "n": 81
  },
  {
   "domain": "planetgate.net",
@@ -1815,8 +1813,14 @@
  {
   "domain": "raneen.com",
   "base": "https://raneen.com",
-  "home": 405,
-  "plat": "blocked"
+  "home": 200,
+  "plat": "other",
+  "sm": [
+   "https://www.raneen.com/sitemap/sitemap_ar.xml",
+   "https://www.raneen.com/sitemap/sitemap_en.xml"
+  ],
+  "method": "jsonld",
+  "n": 0
  },
  {
   "domain": "rashadtech.com",
@@ -1840,7 +1844,7 @@
  },
  {
   "domain": "rayashop.com",
-  "base": "https://www.rayashop.com",
+  "base": "https://rayashop.com",
   "home": 200,
   "plat": "other",
   "sm": [],
@@ -1919,7 +1923,7 @@
    "https://shiftstore-eg.com/sitemap_index.xml"
   ],
   "method": "woo_feed+jsonld",
-  "n": 19
+  "n": 18
  },
  {
   "domain": "shikogamestore.com",
@@ -2031,7 +2035,7 @@
    "https://smartshop-it.com/sitemap.xml"
   ],
   "method": "shopify_feed",
-  "n": 187
+  "n": 188
  },
  {
   "domain": "smarttechnology-eg.com",
@@ -2404,7 +2408,7 @@
    "https://www.yas-eg.com/sitemap.xml"
   ],
   "method": "shopify_feed",
-  "n": 150
+  "n": 158
  },
  {
   "domain": "yojad.com",
