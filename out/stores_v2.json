@@ -108,7 +108,7 @@
    "https://ahw.store/sitemap.xml"
   ],
   "method": "shopify_feed+jsonld",
-  "n": 40
+  "n": 36
  },
  {
   "domain": "alarabiya-computer.com",
@@ -439,7 +439,7 @@
  },
  {
   "domain": "compuartstore.com",
-  "base": "https://compuartstore.com",
+  "base": "https://www.compuartstore.com",
   "home": 200,
   "plat": "woocommerce",
   "sm": [
@@ -631,11 +631,11 @@
   "domain": "egy4gamers.com",
   "base": "https://egy4gamers.com",
   "home": 200,
-  "plat": "other",
+  "plat": "woocommerce",
   "sm": [
    "https://egy4gamers.com/sitemap_index.xml"
   ],
-  "method": "jsonld",
+  "method": "woo_feed+jsonld",
   "n": 0
  },
  {
@@ -1290,8 +1290,13 @@
  {
   "domain": "ldnioegypt.com",
   "base": "https://ldnioegypt.com",
-  "home": 523,
-  "plat": "blocked"
+  "home": 200,
+  "plat": "woocommerce",
+  "sm": [
+   "https://www.ldnioegypt.com/sitemap_index.xml"
+  ],
+  "method": "woo_feed+jsonld",
+  "n": 0
  },
  {
   "domain": "lenok-egypt.com",
@@ -1923,7 +1928,7 @@
    "https://shiftstore-eg.com/sitemap_index.xml"
   ],
   "method": "woo_feed+jsonld",
-  "n": 18
+  "n": 19
  },
  {
   "domain": "shikogamestore.com",
