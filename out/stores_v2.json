@@ -56,15 +56,9 @@
  },
  {
   "domain": "abcshop-eg.com",
-  "base": "https://abcshop-eg.com",
-  "home": 200,
-  "plat": "other",
-  "sm": [
-   "https://www.abcshop-eg.com/sitemap.xml",
-   "https://www.abcshop-eg.com/sitemap.xml"
-  ],
-  "method": "jsonld",
-  "n": 4
+  "base": "https://www.abcshop-eg.com",
+  "home": 0,
+  "plat": "unreachable"
  },
  {
   "domain": "activestore-as.com",
@@ -150,7 +144,7 @@
    "https://alfrensia.com/sitemap_index.xml"
   ],
   "method": "woo_feed",
-  "n": 246
+  "n": 254
  },
  {
   "domain": "alroaaya.com",
@@ -1001,7 +995,7 @@
   "home": 200,
   "plat": "woocommerce",
   "sm": [
-   "https://ink-egypt.com/sitemap_index.xml"
+   "https://ink-egypt.com/sitemap.xml"
   ],
   "method": "woo_feed+jsonld",
   "n": 0
@@ -1028,9 +1022,9 @@
  },
  {
   "domain": "iplusegypt.com",
-  "base": "https://www.iplusegypt.com",
-  "home": 0,
-  "plat": "unreachable"
+  "base": "https://iplusegypt.com",
+  "home": 429,
+  "plat": "blocked"
  },
  {
   "domain": "iqraa-eg.com",
@@ -1937,7 +1931,7 @@
    "https://shiftstore-eg.com/sitemap_index.xml"
   ],
   "method": "woo_feed+jsonld",
-  "n": 0
+  "n": 19
  },
  {
   "domain": "shikogamestore.com",
@@ -2359,8 +2353,8 @@
   "sm": [
    "https://uptodate.store/wp-sitemap.xml"
   ],
-  "method": "woo_feed+jsonld",
-  "n": 0
+  "method": "woo_feed",
+  "n": 30
  },
  {
   "domain": "venomtecheg.com",
@@ -2436,7 +2430,7 @@
    "https://www.yojad.com/ar-eg/blog/sitemap_index.xml"
   ],
   "method": "jsonld",
-  "n": 1
+  "n": 0
  },
  {
   "domain": "zasshope.com",
