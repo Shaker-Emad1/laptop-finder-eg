@@ -56,15 +56,9 @@
  },
  {
   "domain": "abcshop-eg.com",
-  "base": "https://abcshop-eg.com",
-  "home": 200,
-  "plat": "other",
-  "sm": [
-   "https://www.abcshop-eg.com/sitemap.xml",
-   "https://www.abcshop-eg.com/sitemap.xml"
-  ],
-  "method": "jsonld",
-  "n": 0
+  "base": "https://www.abcshop-eg.com",
+  "home": 0,
+  "plat": "unreachable"
  },
  {
   "domain": "activestore-as.com",
@@ -143,9 +137,14 @@
  },
  {
   "domain": "alfrensia.com",
-  "base": "https://www.alfrensia.com",
-  "home": 0,
-  "plat": "unreachable"
+  "base": "https://alfrensia.com",
+  "home": 200,
+  "plat": "woocommerce",
+  "sm": [
+   "https://alfrensia.com/sitemap_index.xml"
+  ],
+  "method": "woo_feed",
+  "n": 268
  },
  {
   "domain": "alroaaya.com",
@@ -189,8 +188,8 @@
   "sm": [
    "https://altyseer.com/wp-sitemap.xml"
   ],
-  "method": "woo_feed",
-  "n": 8
+  "method": "woo_feed+jsonld",
+  "n": 0
  },
  {
   "domain": "aluurastore.com",
@@ -395,7 +394,8 @@
    "https://clickstoreeg.com/sitemap-blog.xml",
    "https://clickstoreeg.com/sitemap-articles.xml",
    "https://clickstoreeg.com/merchant-feed.xml",
-   "https://clickstoreeg.com/google/merchant-feed.xml"
+   "https://clickstoreeg.com/google/merchant-feed.xml",
+   "https://clickstoreeg.com/daily-services-sitemap.xml"
   ],
   "method": "jsonld",
   "n": 35
@@ -464,7 +464,7 @@
    "https://www.compumarts.com/sitemap.xml"
   ],
   "method": "shopify_feed",
-  "n": 421
+  "n": 422
  },
  {
   "domain": "computecheg.com",
@@ -475,7 +475,7 @@
    "https://computecheg.com/sitemap_index.xml"
   ],
   "method": "woo_feed",
-  "n": 12
+  "n": 11
  },
  {
   "domain": "compuwaystore.com",
@@ -585,13 +585,8 @@
  {
   "domain": "eg.megastorecomputer.com",
   "base": "https://eg.megastorecomputer.com",
-  "home": 200,
-  "plat": "other",
-  "sm": [
-   "https://eg.megastorecomputer.com/sitemap.xml"
-  ],
-  "method": "jsonld",
-  "n": 0
+  "home": 502,
+  "plat": "blocked"
  },
  {
   "domain": "eg.opensooq.com",
@@ -778,14 +773,9 @@
  },
  {
   "domain": "elyamamastore.com",
-  "base": "https://elyamamastore.com",
-  "home": 200,
-  "plat": "shopify",
-  "sm": [
-   "https://elyamamastore.com/sitemap.xml"
-  ],
-  "method": "shopify_feed",
-  "n": 21
+  "base": "https://www.elyamamastore.com",
+  "home": 0,
+  "plat": "unreachable"
  },
  {
   "domain": "elyounes.myeasyorders.com",
@@ -1023,9 +1013,9 @@
  },
  {
   "domain": "iplusegypt.com",
-  "base": "https://iplusegypt.com",
-  "home": 429,
-  "plat": "blocked"
+  "base": "https://www.iplusegypt.com",
+  "home": 0,
+  "plat": "unreachable"
  },
  {
   "domain": "iqraa-eg.com",
@@ -1171,7 +1161,7 @@
    "https://kimostore.net/sitemap.xml"
   ],
   "method": "shopify_feed",
-  "n": 229
+  "n": 228
  },
  {
   "domain": "knownstore.com",
@@ -1422,8 +1412,8 @@
   "sm": [
    "https://microsystemeg.com/wp-sitemap.xml"
   ],
-  "method": "woo_feed",
-  "n": 1
+  "method": "woo_feed+jsonld",
+  "n": 45
  },
  {
   "domain": "microtech-co.com",
@@ -1490,7 +1480,7 @@
    "https://mobilemasr.com/sitemap.xml"
   ],
   "method": "jsonld",
-  "n": 8
+  "n": 6
  },
  {
   "domain": "mobileshop.com.eg",
@@ -1521,7 +1511,7 @@
    "https://montagstore.com/sitemap.xml"
   ],
   "method": "shopify_feed",
-  "n": 95
+  "n": 100
  },
  {
   "domain": "moreshopping.com",
@@ -1579,8 +1569,7 @@
    "https://nileshopper.com/products/sitemap/3.xml",
    "https://nileshopper.com/products/sitemap/4.xml",
    "https://nileshopper.com/products/sitemap/5.xml",
-   "https://nileshopper.com/products/sitemap/6.xml",
-   "https://nileshopper.com/products/sitemap/7.xml"
+   "https://nileshopper.com/products/sitemap/6.xml"
   ],
   "method": "shopify_feed+jsonld",
   "n": 0
@@ -1721,7 +1710,7 @@
    "https://priceteq.com/pt-sitemap.xml"
   ],
   "method": "jsonld",
-  "n": 0
+  "n": 7
  },
  {
   "domain": "prieq.com",
@@ -1798,15 +1787,9 @@
  },
  {
   "domain": "qualityeg.com",
-  "base": "https://qualityeg.com",
-  "home": 200,
-  "plat": "other",
-  "sm": [
-   "https://www.qualityeg.com/sitemap.xml",
-   "https://www.qualityeg.com/sitemap.xml"
-  ],
-  "method": "jsonld",
-  "n": 0
+  "base": "https://www.qualityeg.com",
+  "home": 0,
+  "plat": "unreachable"
  },
  {
   "domain": "ram-egypt.com",
@@ -2312,7 +2295,7 @@
    "https://www.tsb-eg.com/sitemap.xml"
   ],
   "method": "woo_feed+jsonld",
-  "n": 19
+  "n": 20
  },
  {
   "domain": "tv-it.com",
