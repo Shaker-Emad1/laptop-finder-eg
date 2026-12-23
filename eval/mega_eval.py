@@ -130,7 +130,8 @@ if os.environ.get("SAVE_FAILS"):
 # run recording: one JSON per run (summary + failing keys) so runs can be diffed and replayed
 if os.environ.get("RECORD_RUN"):
     os.makedirs("eval/runs", exist_ok=True)
-    rec = {"ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "base": BASE, "rows": len(res), "pass": ok,
+    # No colons: upload-artifact rejects ":" in filenames, which failed every run.
+    rec = {"ts": time.strftime("%Y-%m-%dT%H-%M-%S"), "base": BASE, "rows": len(res), "pass": ok,
            "fails": sorted(f"{r['step']}|{r['user_text']}" for r, g, _ in res if not g)}
     json.dump(rec, open(f"eval/runs/{rec['ts']}.json", "w"), ensure_ascii=False)
     print("RUN RECORDED:", rec["ts"], "pass", ok, "/", len(res))
