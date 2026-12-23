@@ -16,7 +16,15 @@ jobs:
         with:
           python-version: "3.12"
       - name: Gate (regression + safety)
-        run: sh eval/gate.sh https://laptop-finder-eg.pages.dev
+        # Print each eval's own report when the gate fails, so the log says which
+        # check failed instead of only the exit code.
+        run: |
+          if ! sh eval/gate.sh https://laptop-finder-eg.pages.dev; then
+            echo "::group::gate reports"
+            for f in /tmp/gate_*.txt; do echo "== $f"; cat "$f"; echo; done
+            echo "::endgroup::"
+            exit 1
+          fi
       - name: Mega run (recorded)
         run: |
           RECORD_RUN=1 python3 eval/mega_eval.py https://laptop-finder-eg.pages.dev | tee mega.txt
