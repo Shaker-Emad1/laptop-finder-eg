@@ -231,9 +231,14 @@ def ar_title(raw, brand='', kind='', sub=''):
     if ar >= 6 and ar / max(len(t), 1) > 0.30:
         # already Arabic: keep the shop's wording, just tidy it
         head = re.split(r'\s+\|\s+', t)[0]
+        for w in ('متوفر', 'متاح', 'ضمان', 'سعر', 'بالضمان'):
+            i = head.find(' ' + w)
+            if i > 10:
+                head = head[:i]
         if PRICE_NOISE.search(head) and '،' in head:
             head = head.split('،')[0]
-        return _trim(head)
+        if len(AR.findall(head)) / max(len(head), 1) > 0.30:
+            return _trim(head)
     b = _brand(t, brand)
     noun = NOUN.get(kind, '')
     if kind in ('acc', 'part', 'spare'):
