@@ -8,6 +8,8 @@ if _ex:
     _seen={(r['store'],r['url']) for r in rows}
     rows+=[r for r in csv.DictReader(gzip.open(_ex[-1],'rt',encoding='utf-8')) if (r['store'],r['url']) not in _seen]
 ACC=re.compile(r'case|cover|protector|glass|charger|cable|adapter|holder|stand|strap|band|skin|lens|film|power ?bank|earbud|headphone|airpods|watch|pencil|keyboard|mount|grip|wallet|sleeve|magsafe|magclick|dock|hub|pouch|bag|ring|tripod|speaker|mouse|stylus|uniq|nillkin|defender|spigen|laut|ringke|otterbox|حافظة|جراب|كفر|شاحن',re.I)
+# a video game is not a PC case, a spare part or an accessory
+GAME=re.compile(r'\b(?:ps[345]|playstation|xbox|nintendo|joy-?con|switch 2|switch oled|steam deck|game ?pass|vr case files|video ?game|pc game|digital (?:code|key|download)|gift card)\b|(?<!ga)game\b',re.I)
 PHX=re.compile(r'\bfor\b|compatible|kick|dbramante|elevation|bundle accessories|replacement|housing|motherboard|refurb',re.I)
 PHB=[('apple',r'iphone|apple'),('samsung',r'samsung|galaxy'),('xiaomi',r'xiaomi|redmi|poco|mi \d'),('oppo',r'oppo'),('realme',r'realme'),('honor',r'honor'),('vivo',r'vivo'),('infinix',r'infinix'),('tecno',r'tecno'),('huawei',r'huawei'),('nokia',r'nokia'),('motorola',r'motorola|moto '),('oneplus',r'oneplus'),('google',r'pixel'),('itel',r'itel'),('nothing',r'nothing phone')]
 COL=r'\b(black|white|blue|red|green|pink|gold|silver|grey|gray|purple|titanium|natural|desert|midnight|starlight|graphite|sage|lilac|burgundy|yellow|orange|teal|ultramarine|lavender|cream|beige|brown|space|sky|stellar|parrot|mist|cosmic|polar|pebble|charcoal|obsidian|onyx|violet|mint|coral)\b'
@@ -61,13 +63,14 @@ def attrs(t):
     return a
 phones=[];tabs=[];parts=[];spares=[];accs=[]
 PHONEACC=re.compile(r'(case|cover|جراب|كفر)\b.*\b(iphone|samsung|galaxy|oppo|vivo|redmi|xiaomi|realme|infinix|honor|tecno|poco|huawei|nokia|itel|pixel|motorola|ipad|a\d{2}|s\d{2})\b|\b(tpu|silicone|leather|magsafe)\b.*\bcase\b|\bcase\b.*\b(tpu|silicone|leather|magsafe)\b',re.I)
-SPACC=re.compile(r'power ?bank|wireless|magsafe|car charger|iphone|galaxy|redmi|xiaomi|oppo|vivo|realme|infinix|earbud|headphone|speaker|\bhdmi|cable|\bgan\b|\bpd\b|type-c|باور ?بانك|شاحن (موبايل|سيارة|لاسلكي)',re.I)
+SPACC=re.compile(r'power ?bank|wireless|magsafe|car charger|iphone|galaxy|redmi|xiaomi|oppo|vivo|realme|infinix|earbud|headphone|speaker|\bhdmi|cable|\bgan\b|\bpd\b|type-c|bluetooth|dongle|usb adapter|wireless adapter|network adapter|wi-?fi adapter|displayport|\bdvi\b|\bvg[ae]\b|card reader|usb hub|باور ?بانك|شاحن (موبايل|سيارة|لاسلكي)',re.I)
 LAPW=re.compile(r'laptop|notebook|macbook|لاب|thinkpad|ideapad|vivobook|zenbook|latitude|inspiron|probook|elitebook|thinkbook|predator|hinge|palmrest|so-?dimm|\b(dell|hp|lenovo|asus|acer|msi|toshiba|fujitsu|surface)\b|\b19(.5)?v\b|4.5 ?mm|7.4 ?mm',re.I)
 PARTCATS={'cpu','gpu','motherboard','ssd_hdd','psu','ram','case','monitor','prebuilt_pc','cooler'}
 for x in rows:
     ns=x['in_stock']!='1'
     if ns and x['category']!='phone':continue
     t=x['title'];p=pnum(x['price_egp']);c=x['category']
+    if GAME.search(t):continue  # games are not hardware
     if p<=0:continue
     isacc=bool(ACC.search(t))
     # phone cases are not PC cases; chargers/adapters/cables not meant for laptops are accessories, not laptop spare parts
@@ -89,7 +92,7 @@ for x in rows:
 def pk(z):
     k=key(z['t']);st=z.get('a',{}).get('st','');return k+'|'+str(st)
 def tk(z):return re.sub(r'\s+',' ',re.sub(r'[^a-z0-9 ]',' ',z['t'].lower()))[:80]
-ACCK=[('headphones',r'headphone|earbud|airpods|headset|earphone|buds|سماعة'),('chargers',r'charger|adapter|power ?bank|شاحن'),('cables',r'cable|كابل|hub|dock'),('cases',r'case|cover|protector|glass|screen|film|حافظة|جراب'),('watches',r'watch|band|strap|ساعة'),('mouse_keyboard',r'mouse|keyboard|ماوس|كيبورد'),('speakers',r'speaker|soundbar'),('bags',r'bag|backpack|sleeve|شنطة')]
+ACCK=[('other',r'bluetooth|wi-?fi|network adapter|usb adapter|usb to |dongle|displayport|\bdvi\b|\bvg[ae]\b|card reader|usb hub|hub adapter'),('headphones',r'headphone|earbud|airpods|headset|earphone|buds|سماعة'),('chargers',r'charger|adapter|power ?bank|شاحن'),('cables',r'cable|كابل|hub|dock'),('cases',r'case|cover|protector|glass|screen|film|حافظة|جراب'),('watches',r'watch|band|strap|ساعة'),('mouse_keyboard',r'mouse|keyboard|ماوس|كيبورد'),('speakers',r'speaker|soundbar'),('bags',r'bag|backpack|sleeve|شنطة')]
 SPK=[('battery',r'batter|بطاري'),('screen',r'screen|display|lcd|شاشة'),('keyboard',r'keyboard|كيبورد'),('charger',r'charger|adapter|شاحن'),('fan',r'fan|cooling|مروحة'),('memory',r'\bram\b|ssd|hdd|nvme|ذاكرة|هارد'),('other','.')]
 def sub(items,table):
     for z in items:
