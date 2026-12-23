@@ -27,6 +27,10 @@ def infer_screen(t,brand):
     return None,0
 """Builds the static site data: joins listings with the newest prices, adds price history from data/prices/*.csv.gz."""
 import csv,gzip,glob,json,os,collections
+try:
+    from title_ar import ar_title
+except Exception:  # display helper only: never break the daily build
+    def ar_title(*a, **k): return ""
 L={x["id"]:x for x in csv.DictReader(gzip.open("data/listings.csv.gz","rt",encoding="utf-8"))}
 days=sorted(glob.glob("data/prices/*.csv.gz"));hist=collections.defaultdict(dict);last={}
 for f in days:
@@ -39,7 +43,7 @@ for i,r in last.items():
     x=L.get(i)
     if not x or x["price_flag"]: continue
     if str(r.get("in_stock","1"))=="0": continue  # sold out at the store: never shown as available
-    out.append({"id":i,"s":x["store"],"u":x["url"],"t":x["title"],"b":x["brand"],"m":x["model_id"],"c":x["condition"],"cpu":x["cpu"],"g":x["cpu_gen"],"r":x["ram_gb"],"st":x["storage"],"gpu":x["gpu"],"sc":(x["screen_in"] if x["screen_in"] else (lambda r:r[0])(infer_screen(x["title"],x["brand"])) or ""),"sci":0 if x["screen_in"] else (1 if infer_screen(x["title"],x["brand"])[0] else 0),"p":float(r["price"]),"o":r["compare_at"],"im":x["image"],"h":hist[i]})
+    out.append({"id":i,"s":x["store"],"u":x["url"],"t":x["title"],"ta":ar_title(x["title"],x["brand"],"laptop"),"b":x["brand"],"m":x["model_id"],"c":x["condition"],"cpu":x["cpu"],"g":x["cpu_gen"],"r":x["ram_gb"],"st":x["storage"],"gpu":x["gpu"],"sc":(x["screen_in"] if x["screen_in"] else (lambda r:r[0])(infer_screen(x["title"],x["brand"])) or ""),"sci":0 if x["screen_in"] else (1 if infer_screen(x["title"],x["brand"])[0] else 0),"p":float(r["price"]),"o":r["compare_at"],"im":x["image"],"h":hist[i]})
 # drop duplicate (store,title) rows, keep the cheapest
 _best={}
 for x in out:

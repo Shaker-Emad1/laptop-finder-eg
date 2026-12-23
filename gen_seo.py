@@ -12,12 +12,12 @@ for x in d['items']:
 for m,a in g.items():
     a.sort(key=lambda y:y['p']);x=a[0]
     if not x.get('im') or x['im'] in bad:continue
-    items.append(('l'+m,x['t'],x['im'],[(y['s'],y['u'],y['p']) for y in a],'لابتوب'))
+    items.append(('l'+m,x.get('ta') or x['t'],x['im'],[(y['s'],y['u'],y['p']) for y in a],'لابتوب'))
 for k,lab in(('phone','موبايل'),('tablet','تابلت')):
     for x in json.load(open(f'site/cat_{k}.json'))['items']:
         if x.get('na') or not x.get('of') or not x.get('im') or x['im'] in bad:continue
         of=sorted([o for o in x['of'] if not o.get('ns')],key=lambda o:o['p'])
-        if of:items.append(('c'+x['id'],x['t'],x['im'],[(o['s'],o['u'],o['p']) for o in of],lab))
+        if of:items.append(('c'+x['id'],x.get('ta') or x['t'],x['im'],[(o['s'],o['u'],o['p']) for o in of],lab))
 shutil.rmtree('site/m',ignore_errors=True);os.makedirs('site/m')
 for id_,t,im,of,lab in items:
     t=' '.join(t.split())[:110];lo=of[0][2]

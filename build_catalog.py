@@ -98,6 +98,14 @@ def sub(items,table):
         else:z['k']='other'
 sub(accs,ACCK);sub(spares,SPK)
 out={'phone':group(phones,pk),'tablet':group(tabs,pk),'part':group(parts,tk),'spare':group(spares,tk),'acc':group(accs,tk)}
+try:
+    from title_ar import ar_title
+except Exception:  # display helper only
+    def ar_title(*a, **k): return ''
+for _k,_lst in out.items():
+    for _g in _lst:
+        try: _g['ta']=ar_title(_g.get('t',''),_g.get('b',''),_k,_g.get('k',''))
+        except Exception: _g['ta']=''
 import os,json as _j
 _ps=_j.load(open('data/phones/page_specs.json')) if os.path.exists('data/phones/page_specs.json') else {}
 for g in out['phone']:
