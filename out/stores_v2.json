@@ -130,7 +130,7 @@
    "https://albetarstore.com/sitemap.xml"
   ],
   "method": "jsonld",
-  "n": 50
+  "n": 52
  },
  {
   "domain": "alexstore-eg.com",
@@ -145,9 +145,9 @@
  },
  {
   "domain": "alfrensia.com",
-  "base": "https://www.alfrensia.com",
-  "home": 0,
-  "plat": "unreachable"
+  "base": "https://alfrensia.com",
+  "home": 403,
+  "plat": "blocked"
  },
  {
   "domain": "alroaaya.com",
@@ -390,20 +390,12 @@
   "plat": "other",
   "sm": [
    "https://clickstoreeg.com/sitemap-index.xml",
-   "https://clickstoreeg.com/sitemap.xml",
-   "https://clickstoreeg.com/sitemap-products.xml",
-   "https://clickstoreeg.com/sitemap-categories.xml",
-   "https://clickstoreeg.com/sitemap-pages.xml",
-   "https://clickstoreeg.com/sitemap-blog.xml",
-   "https://clickstoreeg.com/sitemap-articles.xml",
-   "https://clickstoreeg.com/merchant-feed.xml",
-   "https://clickstoreeg.com/google/merchant-feed.xml",
+   "https://clickstoreeg.com/sitemap-software.xml",
    "https://clickstoreeg.com/gold-sitemap.xml",
-   "https://clickstoreeg.com/daily-services-sitemap.xml",
-   "https://clickstoreeg.com/currency-sitemap.xml"
+   "https://clickstoreeg.com/daily-services-sitemap.xml"
   ],
   "method": "jsonld",
-  "n": 13
+  "n": 16
  },
  {
   "domain": "clixeg.com",
@@ -469,7 +461,7 @@
    "https://www.compumarts.com/sitemap.xml"
   ],
   "method": "shopify_feed",
-  "n": 422
+  "n": 426
  },
  {
   "domain": "computecheg.com",
@@ -660,7 +652,7 @@
   "plat": "woocommerce",
   "sm": [],
   "method": "woo_feed+jsonld",
-  "n": 8
+  "n": 3
  },
  {
   "domain": "elbadrgroupeg.store",
@@ -948,18 +940,13 @@
    "https://www.i-techegypt.com/wp-sitemap.xml"
   ],
   "method": "woo_feed+jsonld",
-  "n": 1
+  "n": 0
  },
  {
   "domain": "ict-store.com",
-  "base": "https://ict-store.com",
-  "home": 200,
-  "plat": "woocommerce",
-  "sm": [
-   "https://ict-store.com/sitemap_index.xml"
-  ],
-  "method": "woo_feed",
-  "n": 6
+  "base": "https://www.ict-store.com",
+  "home": 0,
+  "plat": "unreachable"
  },
  {
   "domain": "ictechdistribution.com",
@@ -1013,11 +1000,11 @@
   "domain": "ipalacestore.com",
   "base": "https://ipalacestore.com",
   "home": 200,
-  "plat": "shopify",
+  "plat": "woocommerce",
   "sm": [
-   "https://ipalacestore.com/sitemap.xml"
+   "https://ipalacestore.com/wp-sitemap.xml"
   ],
-  "method": "shopify_feed",
+  "method": "woo_feed+jsonld",
   "n": 11
  },
  {
@@ -1118,8 +1105,13 @@
  {
   "domain": "jehazk.com",
   "base": "https://jehazk.com",
-  "home": 500,
-  "plat": "blocked"
+  "home": 200,
+  "plat": "woocommerce",
+  "sm": [
+   "https://jehazk.com/sitemap_index.xml"
+  ],
+  "method": "woo_feed+jsonld",
+  "n": 2
  },
  {
   "domain": "jent-egy.com",
@@ -1436,10 +1428,10 @@
   "home": 200,
   "plat": "woocommerce",
   "sm": [
-   "https://milanstores.com/wp-sitemap.xml"
+   "https://milanstores.com/wp-content/uploads/page-sitemap64.xml"
   ],
   "method": "woo_feed+jsonld",
-  "n": 5
+  "n": 0
  },
  {
   "domain": "mine-ie.com",
@@ -1573,7 +1565,8 @@
    "https://nileshopper.com/products/sitemap/3.xml",
    "https://nileshopper.com/products/sitemap/4.xml",
    "https://nileshopper.com/products/sitemap/5.xml",
-   "https://nileshopper.com/products/sitemap/6.xml"
+   "https://nileshopper.com/products/sitemap/6.xml",
+   "https://nileshopper.com/products/sitemap/7.xml"
   ],
   "method": "shopify_feed+jsonld",
   "n": 0
@@ -1635,14 +1628,9 @@
  },
  {
   "domain": "payer-eg.com",
-  "base": "https://payer-eg.com",
-  "home": 200,
-  "plat": "woocommerce",
-  "sm": [
-   "https://payer-eg.com/wp-sitemap.xml"
-  ],
-  "method": "woo_feed+jsonld",
-  "n": 0
+  "base": "https://www.payer-eg.com",
+  "home": 0,
+  "plat": "unreachable"
  },
  {
   "domain": "pctech-eg.com",
@@ -2298,9 +2286,14 @@
  },
  {
   "domain": "tsb-eg.com",
-  "base": "https://www.tsb-eg.com",
-  "home": 0,
-  "plat": "unreachable"
+  "base": "https://tsb-eg.com",
+  "home": 200,
+  "plat": "woocommerce",
+  "sm": [
+   "https://www.tsb-eg.com/sitemap.xml"
+  ],
+  "method": "woo_feed+jsonld",
+  "n": 19
  },
  {
   "domain": "tv-it.com",
@@ -2383,10 +2376,10 @@
   "domain": "wb.com.eg",
   "base": "https://wb.com.eg",
   "home": 200,
-  "plat": "other",
+  "plat": "woocommerce",
   "sm": [],
-  "method": "jsonld",
-  "n": 35
+  "method": "woo_feed",
+  "n": 9
  },
  {
   "domain": "yallasoq.com",
@@ -2441,8 +2434,8 @@
   "sm": [
    "https://zoka.co/sitemap.xml"
   ],
-  "method": "shopify_feed+jsonld",
-  "n": 0
+  "method": "shopify_feed",
+  "n": 6
  },
  {
   "domain": "zonetecheg.com",
